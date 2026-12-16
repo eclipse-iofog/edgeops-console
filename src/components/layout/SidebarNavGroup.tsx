@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
+import { sidebarLinkBase, sidebarLinkInactive } from "./SidebarNavItem";
 
 type SidebarNavGroupProps = {
   label: string;
@@ -53,11 +54,11 @@ export default function SidebarNavGroup({
   }, [flyoutOpen]);
 
   const groupButtonClass = [
-    "flex w-full items-center gap-x-3 rounded-lg px-3 py-2 text-sm transition-colors",
+    sidebarLinkBase,
     collapsed ? "justify-center px-2" : "",
     childActive
-      ? "text-white"
-      : "text-gray-300 hover:bg-gray-800 hover:text-white",
+      ? "text-ds-text font-semibold hover:bg-ds-surface-raised"
+      : sidebarLinkInactive,
   ]
     .filter(Boolean)
     .join(" ");
@@ -74,7 +75,12 @@ export default function SidebarNavGroup({
           onClick={() => setFlyoutOpen((value) => !value)}
         >
           {icon ? (
-            <span className="shrink-0 text-gray-400 [&>svg]:size-[18px]">
+            <span
+              className={[
+                "shrink-0 [&>svg]:size-5 [&>img]:size-6",
+                childActive ? "text-ds-accent" : "text-ds-text-subtle",
+              ].join(" ")}
+            >
               {icon}
             </span>
           ) : null}
@@ -83,9 +89,10 @@ export default function SidebarNavGroup({
         {flyoutOpen ? (
           <div
             role="menu"
-            className="absolute left-full top-0 z-50 ml-1 min-w-[220px] rounded-lg border border-gray-600 bg-gray-800 py-1 shadow-lg"
+            className="absolute left-full top-0 z-50 ml-1 min-w-[220px] rounded-ds-md border border-ds-border bg-ds-surface-raised py-1"
+            style={{ boxShadow: "var(--ds-shadow-overlay)" }}
           >
-            <div className="border-b border-gray-600 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
+            <div className="ds-label-sm border-b border-ds-border px-3 py-2">
               {label}
             </div>
             <div className="flex flex-col gap-0.5 p-1">
@@ -94,7 +101,10 @@ export default function SidebarNavGroup({
                   return child;
                 }
                 return React.cloneElement(
-                  child as React.ReactElement<{ collapsed?: boolean; nested?: boolean }>,
+                  child as React.ReactElement<{
+                    collapsed?: boolean;
+                    nested?: boolean;
+                  }>,
                   { collapsed: false, nested: false },
                 );
               })}
@@ -114,12 +124,19 @@ export default function SidebarNavGroup({
         onClick={() => setOpen((value) => !value)}
       >
         {icon ? (
-          <span className="shrink-0 text-gray-400 [&>svg]:size-[18px]">{icon}</span>
+          <span
+            className={[
+              "shrink-0 [&>svg]:size-5 [&>img]:size-6",
+              childActive ? "text-ds-accent" : "text-ds-text-subtle",
+            ].join(" ")}
+          >
+            {icon}
+          </span>
         ) : null}
         <span className="flex-1 truncate text-left">{label}</span>
         <ChevronDown
           className={[
-            "size-4 shrink-0 text-gray-400 transition-transform",
+            "size-4 shrink-0 text-ds-text-subtle transition-transform",
             open ? "rotate-180" : "",
           ].join(" ")}
         />

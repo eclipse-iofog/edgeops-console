@@ -19,7 +19,7 @@ function isRunningSample(row: MicroserviceRow) {
 
 export function MicroserviceCpuCell({ row }: { row: MicroserviceRow }) {
   if (!isRunningSample(row)) {
-    return <span className="text-xs text-gray-500">—</span>;
+    return <span className="text-xs text-ds-text-subtle">—</span>;
   }
 
   const usage = Number(row.status?.cpuUsage ?? 0);
@@ -27,7 +27,7 @@ export function MicroserviceCpuCell({ row }: { row: MicroserviceRow }) {
 
   if (maxUnits == null) {
     return (
-      <span className="text-xs text-gray-300 whitespace-nowrap">
+      <span className="text-xs text-ds-text-muted whitespace-nowrap">
         {formatCpuCores(usage)}
       </span>
     );
@@ -40,7 +40,7 @@ export function MicroserviceCpuCell({ row }: { row: MicroserviceRow }) {
 
 export function MicroserviceMemoryCell({ row }: { row: MicroserviceRow }) {
   if (!isRunningSample(row)) {
-    return <span className="text-xs text-gray-500">—</span>;
+    return <span className="text-xs text-ds-text-subtle">—</span>;
   }
 
   const usageBytes = Number(row.status?.memoryUsage ?? 0);
@@ -48,7 +48,7 @@ export function MicroserviceMemoryCell({ row }: { row: MicroserviceRow }) {
 
   if (limitBytes == null) {
     return (
-      <span className="text-xs text-gray-300 whitespace-nowrap">
+      <span className="text-xs text-ds-text-muted whitespace-nowrap">
         {formatMicroserviceMemory(usageBytes, undefined)}
       </span>
     );

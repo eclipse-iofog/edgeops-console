@@ -1,7 +1,6 @@
-import { Container, Cpu, Network, Waypoints } from "lucide-react";
 import React from "react";
 
-import KubernetesIcon from "@/components/icons/KubernetesIcon";
+import PlatformIcon, { type PlatformIconName } from "@/components/ui/PlatformIcon";
 import {
   DEFAULT_NATS_HUB_ID,
   DEFAULT_ROUTER_ID,
@@ -56,29 +55,31 @@ type TopologyNodeIconProps = {
   className?: string;
 };
 
+const PLATFORM_ICON_FOR: Record<TopologyIconId, PlatformIconName> = {
+  kubernetes: "control-plane",
+  container: "control-plane",
+  "router-interior": "router",
+  "router-spoke": "edgelet-node",
+  "nats-server": "nats",
+  "nats-spoke": "edgelet-node",
+};
+
+/** dds platform icon for a graph node (dds has no third-party logos). */
 export function TopologyNodeIcon({
   node,
   layer,
-  size = 18,
+  size = 16,
   className,
 }: TopologyNodeIconProps) {
   const iconId = getTopologyNodeIcon(node, layer);
-
-  switch (iconId) {
-    case "kubernetes":
-      return <KubernetesIcon size={size} className={className} />;
-    case "container":
-      return <Container size={size} className={className} strokeWidth={2} />;
-    case "router-interior":
-      return <Waypoints size={size} className={className} strokeWidth={2} />;
-    case "router-spoke":
-      return <Network size={size} className={className} strokeWidth={2} />;
-    case "nats-server":
-      return <Waypoints size={size} className={className} strokeWidth={2} />;
-    case "nats-spoke":
-    default:
-      return <Cpu size={size} className={className} strokeWidth={2} />;
-  }
+  const name: PlatformIconName = isDefaultHubNode(node)
+    ? layer === "router"
+      ? "router"
+      : "nats"
+    : PLATFORM_ICON_FOR[iconId];
+  return (
+    <PlatformIcon name={name} size={size >= 20 ? 24 : 16} className={className} />
+  );
 }
 
 export function shouldOpenAgentSlideOver(node: TopologyNodeBase): boolean {

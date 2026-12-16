@@ -26,7 +26,7 @@ export function microserviceImagePullSlideoverFields(
       label: "Image Pull Status",
       render: (data: { status?: unknown }) =>
         isImagePullFailed(data?.status) ? (
-          <span className="text-amber-300">failed</span>
+          <span className="text-ds-warning">failed</span>
         ) : null,
     },
   ];

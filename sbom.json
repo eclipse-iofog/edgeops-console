@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "name": "edgeops-console",
+    "purl": "pkg:npm/edgeops-console",
+    "license": "EPL-2.0",
+    "note": "Source tree of the console. This document does not describe one build."
+  },
+  "namespace": "https://github.com/eclipse-iofog/edgeops-console/sbom/",
+  "propPrefix": "edgeops-console:",
+  "npm": [{"dir": ""}],
+  "components": [
+    {
+      "name": "Geist",
+      "version": "1.900",
+      "purl": "pkg:generic/geist@1.900",
+      "type": "library",
+      "scope": "required",
+      "license": "OFL-1.1",
+      "notice": "src/dds/fonts/OFL.txt",
+      "note": "Variable font vendored in src/dds/fonts and bundled into the build."
+    },
+    {
+      "name": "Geist Mono",
+      "version": "1.900",
+      "purl": "pkg:generic/geist-mono@1.900",
+      "type": "library",
+      "scope": "required",
+      "license": "OFL-1.1",
+      "notice": "src/dds/fonts/OFL.txt",
+      "note": "Variable font vendored in src/dds/fonts and bundled into the build."
+    }
+  ],
+  "text": {
+    "intro": [
+      "This file describes the **source tree** of the console: which npm packages `package-lock.json` resolves, at which versions, under which licenses, plus the fonts vendored in `src/dds/fonts`.",
+      "`sbom.cdx.json` and `sbom.spdx.json` list every component below that has a version."
+    ],
+    "scopes": {
+      "required": "A runtime dependency in `package-lock.json`, or a vendored font. The production build bundles what the app imports from these.",
+      "optional": "A development dependency: build, lint and test tooling. It is not shipped in the build.",
+      "excluded": "Not used here"
+    }
+  }
+}

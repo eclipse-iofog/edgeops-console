@@ -150,7 +150,6 @@ export function createNetworkTopologyStore(deps: StoreDeps): NetworkTopologyStor
     layerFetchInFlight[layer] = (async () => {
       try {
         let nodesTotal = 0;
-        let connectionsTotal = 0;
 
         const nodes = await fetchTopologyNodes(
           deps.request,
@@ -177,7 +176,6 @@ export function createNetworkTopologyStore(deps: StoreDeps): NetworkTopologyStor
           deps.request,
           layer,
           (loaded, total) => {
-            connectionsTotal = total;
             setSnapshot({
               ...snapshot,
               [layer]: {

@@ -31,10 +31,10 @@ export function isCriticalAgent(
 }
 
 export const CRITICAL_AGENT_VERSION_WARNING =
-  "This agent hosts system or controller workloads. You may not reach the controller during this operation.";
+  "This Edgelet hosts system or Controller workloads. You may lose access to the Controller during this operation.";
 
 export const CRITICAL_AGENT_DELETE_WARNING =
-  "Warning: This is a system or controller agent. Deleting it will break the entire cluster/system.";
+  "Warning: this Edgelet runs system or Controller workloads. Deleting it breaks the whole cluster.";
 
 export type VersionCommand = "upgrade" | "rollback";
 
@@ -50,7 +50,7 @@ export function buildVersionCommandConfirmMessage(
   const action = config.versionCommand === "upgrade" ? "Upgrade" : "Rollback";
   const target = config.semver?.trim();
   if (target) {
-    return `${action} agent "${agentName}" to ${target}?`;
+    return `${action} Edgelet "${agentName}" to ${target}?`;
   }
-  return `${action} agent "${agentName}"?`;
+  return `${action} Edgelet "${agentName}"?`;
 }

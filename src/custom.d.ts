@@ -54,3 +54,6 @@ interface ControllerConfig {
 interface Window {
   controllerConfig?: ControllerConfig;
 }
+
+/** The console version from package.json, set at build time. */
+declare const __CONSOLE_VERSION__: string;

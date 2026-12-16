@@ -17,23 +17,23 @@ type EdgePalette = {
 };
 
 const PEER_MESH = {
-  normal: "#f97316",
-  highlight: "#fb923c",
+  normal: "#D79626", // dds amber-400
+  highlight: "#EAB974", // amber-300
 } as const;
 
 const SPOKE_TO_MID = {
-  normal: "#10b981",
-  highlight: "#34d399",
+  normal: "#32A155", // dds green-500
+  highlight: "#61BC77", // green-400
 } as const;
 
 const MID_TO_HUB = {
-  normal: "#a855f7",
-  highlight: "#c084fc",
+  normal: "#498FC7", // dds navy-500 (violet is reserved for Edge AI)
+  highlight: "#6EABDD", // navy-400
 } as const;
 
 const SPOKE_TO_HUB = {
-  normal: "#14b8a6",
-  highlight: "#2dd4bf",
+  normal: "#0E9F9A", // dds teal-500
+  highlight: "#48B9B3", // teal-400
 } as const;
 
 export const EDGE_PALETTE: Record<EdgeKind, EdgePalette> = {
@@ -62,8 +62,8 @@ export const EDGE_PALETTE: Record<EdgeKind, EdgePalette> = {
     label: "Leaf",
   },
   other: {
-    normal: "#64748b",
-    highlight: "#94a3b8",
+    normal: "#848A92", // dds neutral-500
+    highlight: "#A0A5AC", // neutral-400
     label: "Other",
   },
 };

@@ -1,6 +1,6 @@
 import React from "react";
 import { Info } from "lucide-react";
-import { getTextColor } from "@/lib/formatting";
+import { badgeClassForColor } from "@/lib/constants/Enums/statusBadge";
 import { PlatformPhaseColor, ProvisioningStatusColor } from "./colors";
 import type { PlatformPhase, ProvisioningStatus } from "./types";
 import {
@@ -20,11 +20,9 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   color,
   title,
 }) => {
-  const textColor = getTextColor(color);
   return (
     <span
-      className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold"
-      style={{ backgroundColor: color, color: textColor }}
+      className={badgeClassForColor(color)}
       title={title}
     >
       {label}
@@ -62,7 +60,7 @@ export const ProvisioningStatusBadge: React.FC<{
       />
       {status === "ready" && showHubTooltip && (
         <span title={HUB_READY_TOOLTIP} aria-label={HUB_READY_TOOLTIP}>
-          <Info size={14} className="text-gray-400 shrink-0" />
+          <Info size={14} className="text-ds-text-muted shrink-0" />
         </span>
       )}
     </span>

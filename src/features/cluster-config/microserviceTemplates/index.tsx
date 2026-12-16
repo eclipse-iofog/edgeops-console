@@ -227,7 +227,7 @@ function MicroserviceTemplates() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -272,7 +272,7 @@ function MicroserviceTemplates() {
               return (
                 <>
                   {formatDistanceToNow(date, { addSuffix: true })} <br />
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-ds-text-muted">
                     {format(date, "PPpp")}
                   </span>
                 </>
@@ -290,7 +290,7 @@ function MicroserviceTemplates() {
               return (
                 <>
                   {formatDistanceToNow(date, { addSuffix: true })} <br />
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-ds-text-muted">
                     {format(date, "PPpp")}
                   </span>
                 </>
@@ -312,7 +312,7 @@ function MicroserviceTemplates() {
 
         if (!Array.isArray(variables) || variables.length === 0) {
           return (
-            <div className="text-sm text-gray-400">No variables available.</div>
+            <div className="text-sm text-ds-text-muted">No variables available.</div>
           );
         }
 
@@ -329,14 +329,14 @@ function MicroserviceTemplates() {
                 key: "key",
                 header: "Key",
                 formatter: ({ row }: any) => (
-                  <span className="text-white">{row.key}</span>
+                  <span className="text-ds-text">{row.key}</span>
                 ),
               },
               {
                 key: "description",
                 header: "Description",
                 formatter: ({ row }: any) => (
-                  <span className="text-white">{row.description || "-"}</span>
+                  <span className="text-ds-text">{row.description || "-"}</span>
                 ),
               },
               {
@@ -346,10 +346,10 @@ function MicroserviceTemplates() {
                   const value = row.defaultValue;
                   if (value === null || value === undefined || value === "") {
                     return (
-                      <span className="text-gray-400 italic">No default</span>
+                      <span className="text-ds-text-muted italic">No default</span>
                     );
                   }
-                  return <span className="text-white">{String(value)}</span>;
+                  return <span className="text-ds-text">{String(value)}</span>;
                 },
               },
             ]}
@@ -370,13 +370,13 @@ function MicroserviceTemplates() {
           open={true}
           message="Fetching MS Template List"
           spinnerSize="lg"
-          spinnerColor="text-green-500"
+          spinnerColor="text-ds-success"
           overlayOpacity={60}
         />
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Microservice Templates
             </h1>
 

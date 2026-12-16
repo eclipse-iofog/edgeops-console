@@ -47,7 +47,7 @@ export const BadgeList: React.FC<BadgeListProps> = ({
   if (normalizedItems.length === 0) {
     return (
       <span
-        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700 text-gray-300 ${className}`}
+        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-ds-surface-raised text-ds-text-muted ${className}`}
       >
         {emptyLabel}
       </span>
@@ -64,7 +64,7 @@ export const BadgeList: React.FC<BadgeListProps> = ({
       {displayItems.map((item, index) => (
         <span
           key={index}
-          className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-900/50 text-blue-200 border border-blue-700/50"
+          className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-ds-info-bg text-ds-info border border-ds-info/40"
         >
           {item}
         </span>
@@ -84,18 +84,18 @@ export const VerbBadge: React.FC<VerbBadgeProps> = ({ verb }) => {
   const getVerbColor = (v: string) => {
     const lowerVerb = v.toLowerCase();
     if (lowerVerb === "*") {
-      return "bg-purple-900/50 text-purple-200 border-purple-700/50";
+      return "bg-ds-edge-ai-bg text-ds-edge-ai border-ds-edge-ai/40";
     }
     if (["get", "list"].includes(lowerVerb)) {
-      return "bg-green-900/50 text-green-200 border-green-700/50";
+      return "bg-ds-success-bg text-ds-success border-ds-success/40";
     }
     if (["create", "update", "patch"].includes(lowerVerb)) {
-      return "bg-yellow-900/50 text-yellow-200 border-yellow-700/50";
+      return "bg-ds-warning-bg text-ds-warning border-ds-warning/40";
     }
     if (lowerVerb === "delete") {
-      return "bg-red-900/50 text-red-200 border-red-700/50";
+      return "bg-ds-error-bg text-ds-error border-ds-error/40";
     }
-    return "bg-gray-700 text-gray-300 border-gray-600";
+    return "bg-ds-surface-raised text-ds-text-muted border-ds-border-strong";
   };
 
   return (
@@ -124,7 +124,7 @@ export const VerbList: React.FC<VerbListProps> = ({
   if (!verbs || verbs.length === 0) {
     return (
       <span
-        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700 text-gray-300 ${className}`}
+        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-ds-surface-raised text-ds-text-muted ${className}`}
       >
         {emptyLabel}
       </span>
@@ -159,7 +159,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
   if (!resources || resources.length === 0) {
     return (
       <span
-        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700 text-gray-300 ${className}`}
+        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-ds-surface-raised text-ds-text-muted ${className}`}
       >
         {emptyLabel}
       </span>
@@ -174,14 +174,14 @@ export const ResourceList: React.FC<ResourceListProps> = ({
       {displayResources.map((resource, index) => (
         <span
           key={index}
-          className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-900/50 text-indigo-200 border border-indigo-700/50 max-w-xs truncate"
+          className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-ds-info-bg text-ds-info border border-ds-info/40 max-w-xs truncate"
           title={resource}
         >
           {resource}
         </span>
       ))}
       {remainingCount > 0 && (
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-ds-surface-raised text-ds-text-muted">
           +{remainingCount} more
         </span>
       )}
@@ -204,29 +204,29 @@ export const SubjectBadge: React.FC<SubjectBadgeProps> = ({ subject }) => {
   const getSubjectColor = (kind: string) => {
     const lowerKind = kind.toLowerCase();
     if (lowerKind === "user") {
-      return "bg-cyan-900/50 text-cyan-200 border-cyan-700/50";
+      return "bg-ds-accent/15 text-ds-accent-strong border-ds-accent/40";
     }
     if (lowerKind === "group") {
-      return "bg-teal-900/50 text-teal-200 border-teal-700/50";
+      return "bg-ds-accent/15 text-ds-accent-strong border-ds-accent/40";
     }
     if (lowerKind === "serviceaccount") {
-      return "bg-orange-900/50 text-orange-200 border-orange-700/50";
+      return "bg-ds-warning-bg text-ds-warning border-ds-warning/40";
     }
-    return "bg-gray-700 text-gray-300 border-gray-600";
+    return "bg-ds-surface-raised text-ds-text-muted border-ds-border-strong";
   };
 
   return (
-    <div className="bg-gray-800 rounded-lg p-3 border border-gray-700">
+    <div className="bg-ds-surface rounded-lg p-3 border border-ds-border">
       <div className="flex items-center gap-2 mb-2">
         <span
           className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${getSubjectColor(subject.kind)}`}
         >
           {subject.kind}
         </span>
-        <span className="text-sm font-medium text-white">{subject.name}</span>
+        <span className="text-sm font-medium text-ds-text">{subject.name}</span>
       </div>
       {subject.apiGroup && (
-        <div className="text-xs text-gray-400">
+        <div className="text-xs text-ds-text-muted">
           API Group: {subject.apiGroup}
         </div>
       )}

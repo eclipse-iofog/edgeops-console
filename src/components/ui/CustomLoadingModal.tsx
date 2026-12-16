@@ -22,7 +22,7 @@ const CustomLoadingModal = ({
   message = "Loading...",
   overlayOpacity = 50,
   spinnerSize = "md",
-  spinnerColor = "text-blue-500",
+  spinnerColor = "text-ds-link",
   className = "",
 }: CustomLoadingModalProps) => {
   return (
@@ -40,7 +40,7 @@ const CustomLoadingModal = ({
           <div
             className="fixed inset-0"
             style={{
-              backgroundColor: `rgb(0 0 0 / ${overlayOpacity / 100})`,
+              backgroundColor: `color-mix(in srgb, var(--ds-navy-950) ${overlayOpacity}%, transparent)`,
             }}
           />
         </Transition.Child>
@@ -48,7 +48,7 @@ const CustomLoadingModal = ({
         <div className="fixed inset-0 flex items-center justify-center p-4">
           <Dialog.Panel
             className={classNames(
-              "flex flex-col items-center justify-center space-y-4 p-6 rounded-lg bg-white shadow-xl",
+              "flex flex-col items-center justify-center space-y-4 p-6 rounded-ds-lg border border-ds-border bg-ds-surface-raised shadow-[var(--ds-shadow-overlay)]",
               className,
             )}
           >
@@ -76,7 +76,7 @@ const CustomLoadingModal = ({
                 d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
               />
             </svg>
-            {message && <p className="text-sm text-gray-700">{message}</p>}
+            {message && <p className="text-sm text-ds-text">{message}</p>}
           </Dialog.Panel>
         </div>
       </Dialog>

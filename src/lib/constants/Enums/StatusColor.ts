@@ -28,32 +28,50 @@ export enum StatusType {
   NOT_OK = "NOT_OK",
 }
 
+/**
+ * Status colours from the dds palette (tokens.css). Mid tones read on both the
+ * dark and the light theme. Violet is reserved for Edge AI in dds, so no status
+ * uses it. Green: running; blue: provisioning or in progress; amber: waiting or
+ * warning; red: stopped or failed; neutral: unknown or offline.
+ */
+const DDS = {
+  green: "#32A155", // green-500
+  blue: "#188CEB", // blue-500
+  amber: "#D79626", // amber-400
+  amberDeep: "#B77B00", // amber-500
+  red: "#E94740", // red-500
+  redDeep: "#C92928", // red-600
+  neutral: "#A0A5AC", // neutral-400
+  neutralMid: "#848A92", // neutral-500
+  neutralDeep: "#6B7078", // neutral-600
+} as const;
+
 export const StatusColor: Record<StatusType, string> = {
-  // Agent statuses
-  [StatusType.UNKNOWN]: "#9CA3AF",
-  [StatusType.RUNNING]: "#16A34A",
-  [StatusType.STOPPED]: "#EF4444",
-  [StatusType.WAITING]: "#FBBF24",
-  [StatusType.WARNING]: "#F59E0B",
-  [StatusType.DEPROVISIONED]: "#6B7280",
-  [StatusType.ERROR]: "#DC2626",
-  [StatusType.NOT_PROVISIONED]: "#3B82F6",
-  [StatusType.OFFLINE]: "#7A3BFF",
+  // Edgelet statuses
+  [StatusType.UNKNOWN]: DDS.neutral,
+  [StatusType.RUNNING]: DDS.green,
+  [StatusType.STOPPED]: DDS.red,
+  [StatusType.WAITING]: DDS.amber,
+  [StatusType.WARNING]: DDS.amberDeep,
+  [StatusType.DEPROVISIONED]: DDS.neutralDeep,
+  [StatusType.ERROR]: DDS.redDeep,
+  [StatusType.NOT_PROVISIONED]: DDS.blue,
+  [StatusType.OFFLINE]: DDS.neutralMid,
 
   // Microservice statuses
-  [StatusType.STARTED]: "#16A34A",
-  [StatusType.PULLING]: "#16A34A",
-  [StatusType.QUEUED]: "#16A34A",
-  [StatusType.STARTING]: "#16A34A",
-  [StatusType.STOPPING]: "#7A3BFF",
+  [StatusType.STARTED]: DDS.green,
+  [StatusType.PULLING]: DDS.blue,
+  [StatusType.QUEUED]: DDS.blue,
+  [StatusType.STARTING]: DDS.blue,
+  [StatusType.STOPPING]: DDS.amber,
 
   // Exec statuses
-  [StatusType.NORMAL]: "#16A34A",
-  [StatusType.ACTIVE]: "#16A34A",
-  [StatusType.INACTIVE]: "#EF4444",
-  [StatusType.PENDING]: "#FBBF24",
+  [StatusType.NORMAL]: DDS.green,
+  [StatusType.ACTIVE]: DDS.green,
+  [StatusType.INACTIVE]: DDS.red,
+  [StatusType.PENDING]: DDS.amber,
 
   // Security statuses
-  [StatusType.OK]: "#16A34A",
-  [StatusType.NOT_OK]: "#EF4444",
+  [StatusType.OK]: DDS.green,
+  [StatusType.NOT_OK]: DDS.red,
 };

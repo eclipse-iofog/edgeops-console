@@ -1,6 +1,10 @@
 import React, { useMemo, useCallback, useRef } from "react";
 import { useLogViewer } from "@/app/providers";
 import ResizableBottomDrawer from "./ResizableBottomDrawer";
+import {
+  SIDEBAR_WIDTH_COLLAPSED,
+  SIDEBAR_WIDTH_EXPANDED,
+} from "@/components/layout/sidebarConstants";
 import LogViewer from "./LogViewer";
 
 type LogViewerDrawerProps = {
@@ -109,7 +113,7 @@ const LogViewerDrawer = ({
     return null;
   }
 
-  const sidebarWidth = measuredSidebarWidth ?? (sidebarCollapsed ? 80 : 270);
+  const sidebarWidth = measuredSidebarWidth ?? (sidebarCollapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH_EXPANDED);
 
   return (
     <ResizableBottomDrawer

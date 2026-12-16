@@ -13,11 +13,13 @@ type SidebarNavItemProps = {
   children: ReactNode;
 };
 
-const linkBase =
-  "flex items-center gap-x-3 rounded-lg px-3 py-2 text-sm transition-colors w-full";
-const linkActive = "bg-gray-700 text-white font-semibold";
-const linkInactive =
-  "text-gray-300 hover:bg-gray-800 hover:text-white focus:outline-none focus:bg-gray-800";
+// dds side nav: ds-text-muted links, ds-surface-raised on hover, the current
+// page bold on ds-selected-bg, a 2px ds-focus ring.
+export const sidebarLinkBase =
+  "flex items-center gap-x-3 rounded-ds-sm px-3 py-[7px] text-sm leading-[22px] transition-colors w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-focus";
+const linkActive = "bg-ds-selected-bg text-ds-text font-semibold";
+export const sidebarLinkInactive =
+  "text-ds-text-muted hover:bg-ds-surface-raised hover:text-ds-text";
 
 const DOUBLE_CLICK_DELAY_MS = 250;
 
@@ -35,7 +37,9 @@ export default function SidebarNavItem({
 
   const isItemActive =
     activePath != null &&
-    (end ? activePath === to : activePath === to || activePath.startsWith(`${to}/`));
+    (end
+      ? activePath === to
+      : activePath === to || activePath.startsWith(`${to}/`));
 
   const handleNavigate = (pinned: boolean) => {
     onNavigate?.(to, { pinned });
@@ -68,11 +72,12 @@ export default function SidebarNavItem({
         handleNavigate(true);
       }}
       title={collapsed ? String(children) : undefined}
+      aria-current={isItemActive ? "page" : undefined}
       className={[
-        linkBase,
-        nested && !collapsed ? "pl-10" : "",
+        sidebarLinkBase,
+        nested && !collapsed ? "pl-8" : "",
         collapsed ? "justify-center px-2" : "",
-        isItemActive ? linkActive : linkInactive,
+        isItemActive ? linkActive : sidebarLinkInactive,
       ]
         .filter(Boolean)
         .join(" ")}
@@ -80,8 +85,8 @@ export default function SidebarNavItem({
       {icon ? (
         <span
           className={[
-            "shrink-0 [&>svg]:size-[18px]",
-            isItemActive ? "text-white" : "text-gray-400",
+            "shrink-0 [&>svg]:size-5",
+            isItemActive ? "text-ds-accent" : "text-ds-text-subtle",
           ].join(" ")}
         >
           {icon}

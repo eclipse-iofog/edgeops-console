@@ -41,11 +41,17 @@ type MeshGraphLayerTabProps = {
   layerData: TopologyLayerSnapshot;
 };
 
-function setsEqual(a: Set<string>, b: string[]): boolean {
-  if (a.size !== b.length) {
+function setsEqual<T>(a: Set<T>, b: Iterable<T>): boolean {
+  const items = Array.from(b);
+  if (a.size !== items.length) {
     return false;
   }
-  return b.every((id) => a.has(id));
+  return items.every((id) => a.has(id));
+}
+
+/** Keep the current Set when the contents are the same, so the graph does not rebuild. */
+function keepIfSame<T>(next: Set<T>) {
+  return (current: Set<T>) => (setsEqual(current, next) ? current : next);
 }
 
 export default function MeshGraphLayerTab({
@@ -178,9 +184,9 @@ export default function MeshGraphLayerTab({
   const applyInteractionFocus = useCallback(
     (nodeId: string | null, connections = groupedView.displayConnections) => {
       if (!nodeId) {
-        setHighlightedEdgeIds(new Set());
-        setPathTraceEdgeIds(new Set());
-        setNeighborNodeIds(new Set());
+        setHighlightedEdgeIds(keepIfSame(new Set<number>()));
+        setPathTraceEdgeIds(keepIfSame(new Set<number>()));
+        setNeighborNodeIds(keepIfSame(new Set<string>()));
         return;
       }
 
@@ -206,9 +212,9 @@ export default function MeshGraphLayerTab({
         }
       }
 
-      setHighlightedEdgeIds(highlightedIds);
-      setPathTraceEdgeIds(traced);
-      setNeighborNodeIds(neighborIds);
+      setHighlightedEdgeIds(keepIfSame(highlightedIds));
+      setPathTraceEdgeIds(keepIfSame(traced));
+      setNeighborNodeIds(keepIfSame(neighborIds));
     },
     [groupedView.displayConnections, groupedView.groupNodes, hubId, layer],
   );
@@ -382,11 +388,11 @@ export default function MeshGraphLayerTab({
 
       <div className="relative flex-1 min-h-0">
         {isLoading ? (
-          <div className="flex h-full flex-col items-center justify-center gap-3 text-gray-300">
-            <RefreshCw className="h-8 w-8 animate-spin text-cyan-400" />
+          <div className="flex h-full flex-col items-center justify-center gap-3 text-ds-text-muted">
+            <RefreshCw className="h-8 w-8 animate-spin text-ds-accent" />
             <div className="text-sm">Loading topology…</div>
             {progress ? (
-              <div className="text-xs text-gray-500">
+              <div className="text-xs text-ds-text-subtle">
                 Nodes {progress.nodes}
                 {progress.nodesTotal ? ` / ${progress.nodesTotal}` : ""} ·
                 Connections {progress.connections}
@@ -398,17 +404,17 @@ export default function MeshGraphLayerTab({
           </div>
         ) : layerData.error ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-            <p className="text-sm text-red-300">{layerData.error}</p>
+            <p className="text-sm text-ds-error">{layerData.error}</p>
             <button
               type="button"
-              className="rounded-lg bg-cyan-600 px-4 py-2 text-sm text-white hover:bg-cyan-500"
+              className="ds-btn ds-btn--primary ds-btn--sm"
               onClick={() => void store.fetchLayer(layer)}
             >
               Retry
             </button>
           </div>
         ) : groupedView.displayNodes.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-sm text-gray-400">
+          <div className="flex h-full items-center justify-center text-sm text-ds-text-muted">
             No nodes match the current filters.
           </div>
         ) : (
@@ -435,7 +441,7 @@ export default function MeshGraphLayerTab({
         )}
 
         {isRefreshing ? (
-          <div className="absolute right-4 top-4 z-20 rounded-lg border border-gray-700 bg-gray-900/90 px-3 py-1.5 text-xs text-gray-300">
+          <div className="absolute right-4 top-4 z-20 rounded-lg border border-ds-border bg-ds-bg/90 px-3 py-1.5 text-xs text-ds-text-muted">
             Refreshing…
           </div>
         ) : null}

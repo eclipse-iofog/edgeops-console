@@ -80,12 +80,12 @@ describe("agent fog status fields", () => {
   it("shows none-found copy for empty parsed arrays", () => {
     renderField("Applied Runtime Classes", { runtimeClasses: "[]" });
     expect(
-      screen.getByText("No runtime classes found for this agent."),
+      screen.getByText("No runtime classes found on this Edgelet."),
     ).toBeInTheDocument();
 
     renderLabeled("Available CDI devices", { availableCdiDevices: "[]" });
     expect(
-      screen.getByText("No CDI devices found for this agent."),
+      screen.getByText("No CDI devices found on this Edgelet."),
     ).toBeInTheDocument();
   });
 
@@ -126,12 +126,12 @@ describe("agent fog status fields", () => {
   it("shows none-found copy for empty Knowledge status", () => {
     renderField("AI Knowledge status", { knowledgeStatus: "[]" });
     expect(
-      screen.getByText("No Knowledge found for this agent."),
+      screen.getByText("No Knowledge found on this Edgelet."),
     ).toBeInTheDocument();
 
     renderField("AI Knowledge status", { knowledgeStatus: "not-json" });
     expect(
-      screen.getAllByText("No Knowledge found for this agent.").length,
+      screen.getAllByText("No Knowledge found on this Edgelet.").length,
     ).toBeGreaterThan(0);
   });
 

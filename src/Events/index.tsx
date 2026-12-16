@@ -471,7 +471,7 @@ function Events() {
     return (
       <span
         className={`inline-block px-1.5 py-0.5 text-xs rounded ${
-          isSuccess ? "bg-green-600 text-white" : "bg-red-600 text-white"
+          isSuccess ? "bg-ds-success text-ds-text-on-brand" : "bg-ds-error text-ds-text-on-brand"
         }`}
       >
         {status}
@@ -524,10 +524,10 @@ function Events() {
       width: "200px",
       render: (row: AuditEvent) => (
         <div>
-          <div className="font-medium text-white text-sm">
+          <div className="font-medium text-ds-text text-sm">
             {formatRelativeTime(row.timestamp)}
           </div>
-          <div className="text-xs text-gray-400 mt-0.5">
+          <div className="text-xs text-ds-text-muted mt-0.5">
             {formatTimestamp(row.timestamp)}
           </div>
         </div>
@@ -539,19 +539,19 @@ function Events() {
       width: "400px",
       render: (row: AuditEvent) => (
         <div className="min-w-0">
-          <div className="font-medium text-white flex items-center gap-2 flex-wrap">
-            <span className="text-blue-400 text-sm">
+          <div className="font-medium text-ds-text flex items-center gap-2 flex-wrap">
+            <span className="text-ds-link text-sm">
               {formatActionSummary(row)}
             </span>
             {row.resourceType && (
-              <span className="text-xs text-gray-300 bg-gray-700 px-1.5 py-0.5 rounded flex-shrink-0">
+              <span className="text-xs text-ds-text-muted bg-ds-surface-raised px-1.5 py-0.5 rounded flex-shrink-0">
                 {row.resourceType}
               </span>
             )}
           </div>
           {row.endpointPath && (
             <div
-              className="text-xs text-gray-400 mt-1 truncate max-w-full"
+              className="text-xs text-ds-text-muted mt-1 truncate max-w-full"
               title={row.endpointPath}
               style={{ maxWidth: "380px" }}
             >
@@ -570,7 +570,7 @@ function Events() {
         return (
           <div className="flex items-center gap-2 min-w-0">
             <div
-              className={`text-white font-medium text-xs ${
+              className={`text-ds-text font-medium text-xs ${
                 actor.isEmail ? "" : "font-mono"
               } truncate`}
               title={actor.full}
@@ -579,7 +579,7 @@ function Events() {
               {actor.display}
             </div>
             {row.endpointType && (
-              <span className="text-xs text-gray-400 capitalize whitespace-nowrap flex-shrink-0">
+              <span className="text-xs text-ds-text-muted capitalize whitespace-nowrap flex-shrink-0">
                 {row.endpointType}
               </span>
             )}
@@ -595,7 +595,7 @@ function Events() {
         <div className="flex items-center gap-2">
           {getStatusBadge(row.status)}
           {row.statusCode && (
-            <span className="text-xs text-gray-400">{row.statusCode}</span>
+            <span className="text-xs text-ds-text-muted">{row.statusCode}</span>
           )}
         </div>
       ),
@@ -617,7 +617,7 @@ function Events() {
       render: (event: AuditEvent) => (
         <div>
           <div>{formatTimestamp(event.timestamp)}</div>
-          <div className="text-xs text-gray-400 mt-1">
+          <div className="text-xs text-ds-text-muted mt-1">
             {formatRelativeTime(event.timestamp)}
           </div>
         </div>
@@ -706,21 +706,21 @@ function Events() {
           open={true}
           message="Fetching Events"
           spinnerSize="lg"
-          spinnerColor="text-green-500"
+          spinnerColor="text-ds-success"
           overlayOpacity={60}
         />
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Events
             </h1>
 
             {/* Filters */}
-            <div className="mb-4 p-4 bg-gray-800 rounded-lg border border-gray-700">
+            <div className="mb-4 p-4 bg-ds-surface rounded-lg border border-ds-border">
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-ds-text-muted mb-1">
                     Event Type
                   </label>
                   <select
@@ -738,7 +738,7 @@ function Events() {
                       }));
                       setCurrentPage(1);
                     }}
-                    className="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
                   >
                     <option value="">All</option>
                     <option value="HTTP">HTTP</option>
@@ -748,7 +748,7 @@ function Events() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-ds-text-muted mb-1">
                     Endpoint Type
                   </label>
                   <select
@@ -765,16 +765,16 @@ function Events() {
                       }));
                       setCurrentPage(1);
                     }}
-                    className="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
                   >
                     <option value="">All</option>
                     <option value="user">User</option>
-                    <option value="agent">Agent</option>
+                    <option value="agent">Edgelet</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-ds-text-muted mb-1">
                     Status
                   </label>
                   <select
@@ -791,7 +791,7 @@ function Events() {
                       }));
                       setCurrentPage(1);
                     }}
-                    className="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
                   >
                     <option value="">All</option>
                     <option value="SUCCESS">Success</option>
@@ -800,7 +800,7 @@ function Events() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-ds-text-muted mb-1">
                     Method
                   </label>
                   <select
@@ -817,7 +817,7 @@ function Events() {
                       }));
                       setCurrentPage(1);
                     }}
-                    className="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
                   >
                     <option value="">All</option>
                     <option value="POST">POST</option>
@@ -829,7 +829,7 @@ function Events() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-ds-text-muted mb-1">
                     Limit
                   </label>
                   <select
@@ -844,7 +844,7 @@ function Events() {
                       }));
                       setCurrentPage(1);
                     }}
-                    className="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
                   >
                     <option value="50">50</option>
                     <option value="100">100</option>
@@ -857,7 +857,7 @@ function Events() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-ds-text-muted mb-1">
                     Resource Type
                   </label>
                   <input
@@ -869,13 +869,13 @@ function Events() {
                         e.target.value || undefined,
                       )
                     }
-                    placeholder="e.g., microservice, agent"
-                    className="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="For example: microservice, agent (Edgelet)"
+                    className="w-full px-3 py-2 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-ds-text-muted mb-1">
                     Actor ID
                   </label>
                   <input
@@ -887,13 +887,13 @@ function Events() {
                         e.target.value || undefined,
                       )
                     }
-                    placeholder="Username or agent UUID"
-                    className="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Username or Edgelet UUID"
+                    className="w-full px-3 py-2 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-ds-text-muted mb-1">
                     Start Time
                   </label>
                   <input
@@ -903,12 +903,12 @@ function Events() {
                       const timestamp = parseDateTimeLocal(e.target.value);
                       handleFilterInputChange("startTime", timestamp);
                     }}
-                    className="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-ds-text-muted mb-1">
                     End Time
                   </label>
                   <input
@@ -918,7 +918,7 @@ function Events() {
                       const timestamp = parseDateTimeLocal(e.target.value);
                       handleFilterInputChange("endTime", timestamp);
                     }}
-                    className="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
                   />
                 </div>
               </div>
@@ -926,19 +926,19 @@ function Events() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={applyFilters}
-                  className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-500 transition font-medium"
+                  className="px-4 py-2 bg-ds-brand text-ds-text-on-brand rounded hover:bg-ds-brand/90 transition font-medium"
                 >
                   Filter
                 </button>
                 <button
                   onClick={clearFilters}
-                  className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-500 transition"
+                  className="px-4 py-2 bg-ds-border-strong text-ds-text rounded hover:bg-gray-500 transition"
                 >
                   Clear Filters
                 </button>
                 <button
                   onClick={fetchEvents}
-                  className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-500 transition flex items-center gap-2"
+                  className="px-4 py-2 bg-ds-success text-ds-text-on-brand rounded hover:bg-green-500 transition flex items-center gap-2"
                   title="Refresh events with current filters"
                 >
                   <RefreshIcon fontSize="small" />
@@ -948,7 +948,7 @@ function Events() {
                   <button
                     onClick={() => setShowExportMenu(!showExportMenu)}
                     disabled={exporting}
-                    className="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-500 transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 bg-purple-600 text-ds-text rounded hover:bg-purple-500 transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     title="Export events"
                   >
                     <GetAppIcon fontSize="small" />
@@ -960,14 +960,14 @@ function Events() {
                         className="fixed inset-0 z-10"
                         onClick={() => setShowExportMenu(false)}
                       />
-                      <div className="absolute left-0 mt-1 w-36 bg-gray-800 border border-gray-700 rounded shadow-lg z-20">
+                      <div className="absolute left-0 mt-1 w-36 bg-ds-surface border border-ds-border rounded shadow-lg z-20">
                         <button
                           onClick={() => {
                             setShowExportMenu(false);
                             exportToCSV();
                           }}
                           disabled={exporting}
-                          className="w-full px-3 py-2 text-left text-sm text-white hover:bg-gray-700 rounded-t disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                          className="w-full px-3 py-2 text-left text-sm text-ds-text hover:bg-ds-surface-raised rounded-t disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                         >
                           <GetAppIcon fontSize="small" />
                           Export CSV
@@ -978,7 +978,7 @@ function Events() {
                             exportToJSON();
                           }}
                           disabled={exporting}
-                          className="w-full px-3 py-2 text-left text-sm text-white hover:bg-gray-700 rounded-b disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 border-t border-gray-700"
+                          className="w-full px-3 py-2 text-left text-sm text-ds-text hover:bg-ds-surface-raised rounded-b disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 border-t border-ds-border"
                         >
                           <GetAppIcon fontSize="small" />
                           Export JSON
@@ -989,7 +989,7 @@ function Events() {
                 </div>
                 <button
                   onClick={() => setShowDeleteModal(true)}
-                  className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-500 transition"
+                  className="px-4 py-2 bg-ds-error text-ds-text-on-brand rounded hover:bg-red-500 transition"
                 >
                   Delete Old Events
                 </button>
@@ -997,7 +997,7 @@ function Events() {
             </div>
 
             {/* Pagination Info */}
-            <div className="mb-4 text-sm text-gray-400">
+            <div className="mb-4 text-sm text-ds-text-muted">
               Showing {events.length} of {totalCount} events
               {totalPages > 1 && (
                 <span className="ml-4">
@@ -1008,7 +1008,7 @@ function Events() {
 
             <div className="w-full overflow-x-auto">
               <table
-                className="w-full text-sm text-gray-300"
+                className="w-full text-sm text-ds-text-muted"
                 style={{ tableLayout: "fixed", minWidth: "100%" }}
               >
                 <colgroup>
@@ -1022,12 +1022,12 @@ function Events() {
                     />
                   ))}
                 </colgroup>
-                <thead className="bg-gray-800 border-b-2 border-gray-700">
+                <thead className="bg-ds-surface border-b-2 border-ds-border">
                   <tr>
                     {columns.map((col, index) => (
                       <th
                         key={col.key + index}
-                        className="px-4 py-2 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider"
+                        className="px-4 py-2 text-left text-xs font-semibold text-ds-text-muted uppercase tracking-wider"
                         style={{
                           width: col.width === "auto" ? "auto" : col.width,
                           minWidth: col.width === "auto" ? "300px" : col.width,
@@ -1038,7 +1038,7 @@ function Events() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="bg-gray-900 divide-y divide-gray-700">
+                <tbody className="bg-ds-bg divide-y divide-ds-border">
                   {events && events.length > 0 ? (
                     events.map((row) => {
                       const rowKey =
@@ -1047,7 +1047,7 @@ function Events() {
                       return (
                         <tr
                           key={rowKey}
-                          className="hover:bg-gray-800/50 transition-colors cursor-pointer border-b border-gray-700/50"
+                          className="hover:bg-ds-surface/50 transition-colors cursor-pointer border-b border-ds-border/50"
                           onClick={() => handleRowClick(row)}
                         >
                           {columns.map((col, index) => (
@@ -1081,7 +1081,7 @@ function Events() {
                     <tr>
                       <td
                         colSpan={columns.length}
-                        className="text-center py-12 text-gray-400"
+                        className="text-center py-12 text-ds-text-muted"
                       >
                         No events found
                       </td>
@@ -1097,7 +1097,7 @@ function Events() {
                 <button
                   onClick={() => handlePageChange(1)}
                   disabled={currentPage === 1}
-                  className="px-3 py-2 bg-gray-700 text-white rounded hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                  className="px-3 py-2 bg-ds-surface-raised text-ds-text rounded hover:bg-ds-surface-raised disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                   title="First page"
                 >
                   First
@@ -1105,12 +1105,12 @@ function Events() {
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className="px-3 py-2 bg-gray-700 text-white rounded hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                  className="px-3 py-2 bg-ds-surface-raised text-ds-text rounded hover:bg-ds-surface-raised disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                 >
                   Previous
                 </button>
                 <div className="flex items-center gap-2">
-                  <span className="text-gray-300 text-sm">Page</span>
+                  <span className="text-ds-text-muted text-sm">Page</span>
                   <input
                     type="number"
                     min="1"
@@ -1119,12 +1119,12 @@ function Events() {
                     onChange={(e) => handlePageInputChange(e.target.value)}
                     onKeyPress={handlePageInputKeyPress}
                     placeholder={currentPage.toString()}
-                    className="w-16 px-2 py-1 border border-gray-600 bg-gray-700 text-gray-200 rounded text-sm text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-16 px-2 py-1 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded text-sm text-center focus:outline-none focus:ring-2 focus:ring-ds-focus"
                   />
-                  <span className="text-gray-300 text-sm">of {totalPages}</span>
+                  <span className="text-ds-text-muted text-sm">of {totalPages}</span>
                   <button
                     onClick={handlePageInputSubmit}
-                    className="px-2 py-1 bg-blue-600 text-white rounded hover:bg-blue-500 transition text-sm"
+                    className="px-2 py-1 bg-ds-brand text-ds-text-on-brand rounded hover:bg-ds-brand/90 transition text-sm"
                     title="Go to page"
                   >
                     Go
@@ -1133,14 +1133,14 @@ function Events() {
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage >= totalPages}
-                  className="px-3 py-2 bg-gray-700 text-white rounded hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                  className="px-3 py-2 bg-ds-surface-raised text-ds-text rounded hover:bg-ds-surface-raised disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                 >
                   Next
                 </button>
                 <button
                   onClick={() => handlePageChange(totalPages)}
                   disabled={currentPage >= totalPages}
-                  className="px-3 py-2 bg-gray-700 text-white rounded hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                  className="px-3 py-2 bg-ds-surface-raised text-ds-text rounded hover:bg-ds-surface-raised disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                   title="Last page"
                 >
                   Last
@@ -1175,25 +1175,25 @@ function Events() {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-black/50 z-[110]" />
+            <div className="fixed inset-0 bg-[var(--console-scrim)] z-[110]" />
           </Transition.Child>
 
           <div className="fixed inset-0 flex items-center justify-center p-4 z-[110]">
-            <Dialog.Panel className="w-full max-w-md rounded-lg bg-gray-800 text-white shadow-xl p-6 border border-gray-700">
+            <Dialog.Panel className="w-full max-w-md rounded-lg bg-ds-surface text-ds-text shadow-xl p-6 border border-ds-border">
               <Dialog.Title className="text-lg font-semibold mb-4">
                 Delete Events
               </Dialog.Title>
-              <div className="mt-2 text-sm text-gray-300 mb-4">
+              <div className="mt-2 text-sm text-ds-text-muted mb-4">
                 This will permanently delete events. This action cannot be
                 undone.
-                <div className="mt-2 text-xs text-yellow-400 font-medium">
+                <div className="mt-2 text-xs text-ds-warning font-medium">
                   ⚠️ Enter <strong>0</strong> to delete <strong>ALL</strong>{" "}
                   events, or enter a number (1-365) to delete events older than
                   that many days.
                 </div>
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-ds-text-muted mb-2">
                   Days (0 = delete all, 1-365 = delete older than X days)
                 </label>
                 <input
@@ -1216,13 +1216,13 @@ function Events() {
                       }
                     }
                   }}
-                  className="w-full px-3 py-2 border border-gray-600 bg-gray-700 text-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-ds-border-strong bg-ds-surface-raised text-ds-text rounded focus:outline-none focus:ring-2 focus:ring-ds-focus"
                 />
-                <div className="text-xs text-gray-400 mt-1">
+                <div className="text-xs text-ds-text-muted mt-1">
                   Range: 0 (all events) to 365 days
                 </div>
                 {deleteDays === 0 && (
-                  <div className="text-xs text-red-400 mt-1 font-medium">
+                  <div className="text-xs text-ds-error mt-1 font-medium">
                     ⚠️ Warning: This will delete ALL events in the system!
                   </div>
                 )}
@@ -1230,13 +1230,13 @@ function Events() {
               <div className="mt-4 flex justify-end space-x-2">
                 <button
                   onClick={() => setShowDeleteModal(false)}
-                  className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-500 transition"
+                  className="px-4 py-2 bg-ds-border-strong text-ds-text rounded hover:bg-gray-500 transition"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleDeleteEvents}
-                  className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-500 transition"
+                  className="px-4 py-2 bg-ds-error text-ds-text-on-brand rounded hover:bg-red-500 transition"
                 >
                   Delete
                 </button>

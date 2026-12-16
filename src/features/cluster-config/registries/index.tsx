@@ -208,7 +208,7 @@ function Registries() {
       header: "URL",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.url || "-"}
@@ -253,8 +253,8 @@ function Registries() {
       isFullSection: true,
       render: (row: any) => (
         <div className="py-3 flex flex-col">
-          <div className="text-sm font-medium text-gray-300 mb-1">Password</div>
-          <div className="text-sm text-white break-all bg-gray-800 rounded px-2 py-1">
+          <div className="text-sm font-medium text-ds-text-muted mb-1">Password</div>
+          <div className="text-sm text-ds-text break-all bg-ds-surface rounded px-2 py-1">
             <CryptoTextBox data={row?.password ?? ""} mode="plain" />
           </div>
         </div>
@@ -275,8 +275,8 @@ function Registries() {
       isFullSection: true,
       render: (row: any) => (
         <div className="py-3 flex flex-col">
-          <div className="text-sm font-medium text-gray-300 mb-1">CA</div>
-          <div className="text-sm text-white break-all bg-gray-800 rounded px-2 py-1">
+          <div className="text-sm font-medium text-ds-text-muted mb-1">CA</div>
+          <div className="text-sm text-ds-text break-all bg-ds-surface rounded px-2 py-1">
             {row?.ca ? <RegistryCaTextBox data={row.ca} /> : "N/A"}
           </div>
         </div>
@@ -294,14 +294,14 @@ function Registries() {
             open={true}
             message="Fetching Registries"
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Registries
             </h1>
 

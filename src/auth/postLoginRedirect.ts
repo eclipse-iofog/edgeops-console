@@ -59,6 +59,28 @@ export function resolvePostLoginRoute(
   return "/dashboard";
 }
 
+const SIGN_IN_ROUTES = new Set(["/", "/login", "/login/oauth"]);
+
+/**
+ * Route to show when the signed-in app starts. A sign-in or a captured deep
+ * link resolves as after login; a reload or pasted link of a signed-in user
+ * keeps the page in the address bar instead of falling back to Overview.
+ */
+export function resolveSessionStartRoute(
+  profile: AuthProfile,
+  pendingRedirect: string | null,
+  currentRoute: string,
+): string {
+  const gate = resolvePostLoginGateRoute(profile);
+  if (gate) {
+    return gate;
+  }
+  if (pendingRedirect || SIGN_IN_ROUTES.has(currentRoute)) {
+    return resolvePostLoginRoute(profile, pendingRedirect);
+  }
+  return currentRoute;
+}
+
 export function navigateToHashRoute(route: string): void {
   const path = route.startsWith("#") ? route : `#${route}`;
   window.location.replace(

@@ -63,14 +63,14 @@ const YamlUploadDropzone: React.FC<Props> = ({ onUpload }) => {
         px-4 py-3 sm:py-2 sm:px-4
         cursor-pointer text-center
         transition-colors
-        ${isDragging ? "border-blue-300 bg-blue-50" : "border-gray-600 bg-gray-800"}
+        ${isDragging ? "border-ds-focus bg-ds-selected-bg" : "border-ds-border-strong bg-ds-surface"}
       `}
     >
-      <div className="flex flex-col sm:flex-row items-center gap-2 text-gray-400 text-sm text-center">
-        <CloudUploadRounded fontSize="small" className="text-white" />
-        <span className="text-white">
+      <div className="flex flex-col sm:flex-row items-center gap-2 text-ds-text-muted text-sm text-center">
+        <CloudUploadRounded fontSize="small" className="text-ds-text" />
+        <span className="text-ds-text">
           Drag YAML here or{" "}
-          <span className="underline text-blue-300">upload</span>
+          <span className="underline text-ds-link">upload</span>
         </span>
       </div>
       <input

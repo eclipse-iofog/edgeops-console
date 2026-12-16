@@ -12,13 +12,13 @@ function TopologyClusterNodeComponent({ data }: NodeProps) {
   return (
     <div
       className={[
-        "relative h-full w-full rounded-2xl border border-violet-400/45 bg-violet-500/10",
+        "relative h-full w-full rounded-2xl border border-ds-info/50 bg-ds-info-bg/40",
         cluster.dimmed ? "opacity-20" : "opacity-100",
       ].join(" ")}
       style={{ pointerEvents: "none" }}
     >
-      <div className="absolute left-3 right-3 top-2 truncate text-[11px] font-semibold tracking-wide text-violet-100">
-        <span className="mr-2 text-[10px] uppercase tracking-wider text-violet-200/70">
+      <div className="absolute left-3 right-3 top-2 truncate text-[11px] font-semibold tracking-wide text-ds-text">
+        <span className="mr-2 text-[10px] uppercase tracking-wider text-ds-text-muted">
           Cluster
         </span>
         {cluster.jsDomain ? `JetStream Domain: ${cluster.jsDomain}` : null}
@@ -26,7 +26,7 @@ function TopologyClusterNodeComponent({ data }: NodeProps) {
       <Handle
         type="target"
         position={Position.Bottom}
-        className="!h-2 !w-2 !border-0 !bg-violet-300 !opacity-0"
+        className="!h-2 !w-2 !border-0 !bg-ds-info !opacity-0"
       />
     </div>
   );

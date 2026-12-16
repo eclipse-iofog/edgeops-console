@@ -13,7 +13,7 @@ import UnsavedChangesModal from "@/components/ui/UnsavedChangesModal";
 import CustomActionModal from "@/components/ui/CustomActionModal";
 import AceEditor from "react-ace";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import CustomLoadingModal from "@/components/ui/CustomLoadingModal";
 import SlideOver from "@/components/ui/SlideOver";
@@ -312,7 +312,7 @@ function AppTemplates() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -348,7 +348,7 @@ function AppTemplates() {
         return (
           <>
             {formatDistanceToNow(date, { addSuffix: true })} <br />
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-ds-text-muted">
               {format(date, "PPpp")}
             </span>
           </>
@@ -363,7 +363,7 @@ function AppTemplates() {
         return (
           <>
             {formatDistanceToNow(date, { addSuffix: true })} <br />
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-ds-text-muted">
               {format(date, "PPpp")}
             </span>
           </>
@@ -383,7 +383,7 @@ function AppTemplates() {
 
         if (!Array.isArray(microservices) || microservices.length === 0) {
           return (
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-ds-text-muted">
               No microservices available.
             </div>
           );
@@ -399,7 +399,7 @@ function AppTemplates() {
             key: "name",
             header: "Name",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.name}</span>
+              <span className="text-ds-text">{row.name}</span>
             ),
           },
         ];
@@ -426,7 +426,7 @@ function AppTemplates() {
 
         if (!Array.isArray(variables) || variables.length === 0) {
           return (
-            <div className="text-sm text-gray-400">No variables available.</div>
+            <div className="text-sm text-ds-text-muted">No variables available.</div>
           );
         }
 
@@ -443,14 +443,14 @@ function AppTemplates() {
             key: "key",
             header: "Key",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.key}</span>
+              <span className="text-ds-text">{row.key}</span>
             ),
           },
           {
             key: "description",
             header: "Description",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.description}</span>
+              <span className="text-ds-text">{row.description}</span>
             ),
           },
           {
@@ -459,9 +459,9 @@ function AppTemplates() {
             formatter: ({ row }: any) => {
               const value = row.defaultValue;
               if (value === null || value === undefined || value === "") {
-                return <span className="text-gray-400 italic">No default</span>;
+                return <span className="text-ds-text-muted italic">No default</span>;
               }
-              return <span className="text-white">{value}</span>;
+              return <span className="text-ds-text">{value}</span>;
             },
           },
         ];
@@ -487,14 +487,14 @@ function AppTemplates() {
             open={true}
             message="Fetching Application Templates"
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Application Templates
             </h1>
 
@@ -550,7 +550,7 @@ function AppTemplates() {
               <div className="w-full h-[70vh] min-h-[400px]">
                 <AceEditor
                   mode="yaml"
-                  theme="tomorrow"
+                  theme="tomorrow_night"
                   value={
                     selectedApplicationTemplate
                       ? yaml.dump(selectedApplicationTemplate)
@@ -582,7 +582,7 @@ function AppTemplates() {
             open={loading}
             message={loadingMessage}
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>

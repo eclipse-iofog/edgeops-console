@@ -6,7 +6,7 @@ import SlideOver from "@/components/ui/SlideOver";
 import CryptoTextBox from "@/components/ui/CustomCryptoTextBox";
 import { useLocation } from "react-router-dom";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import yaml from "js-yaml";
 import CustomLoadingModal from "@/components/ui/CustomLoadingModal";
@@ -202,7 +202,7 @@ function Secrets() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -258,10 +258,10 @@ function Secrets() {
               }
               return (
                 <div key={index} className="py-3 flex flex-col">
-                  <div className="text-sm font-medium text-gray-300 mb-1">
+                  <div className="text-sm font-medium text-ds-text-muted mb-1">
                     {key}
                   </div>
-                  <div className="text-sm text-white break-all bg-gray-800 rounded px-2 py-1">
+                  <div className="text-sm text-ds-text break-all bg-ds-surface rounded px-2 py-1">
                     <CryptoTextBox
                       data={parsed}
                       mode={node.type === "tls" ? "encrypted" : "plain"}
@@ -286,14 +286,14 @@ function Secrets() {
             open={true}
             message="Fetching Secret Details"
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Secrets
             </h1>
 

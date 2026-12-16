@@ -14,6 +14,11 @@ export default function WorkbenchRouteBridge() {
   const locationRef = useRef(location);
   locationRef.current = location;
   const navigate = useNavigate();
+  // useNavigate returns a new function after every location change. Read it
+  // through a ref so a URL change alone never re-runs the tab -> URL sync,
+  // which would send the browser back to the previous tab (deep link bug).
+  const navigateRef = useRef(navigate);
+  navigateRef.current = navigate;
   const { tabs, activeTabId, openTab } = useWorkbench();
 
   useEffect(() => {
@@ -31,7 +36,12 @@ export default function WorkbenchRouteBridge() {
     const activeTab = tabs.find((tab) => tab.id === activeTabId);
 
     if (!activeTab) {
-      if (tabs.length === 0) {
+      // Fall back to Overview only when the address bar names no workbench
+      // page; otherwise the first effect is already opening that page.
+      if (
+        tabs.length === 0 &&
+        !isWorkbenchEligible(locationRef.current.pathname)
+      ) {
         openTab({ path: DASHBOARD_PATH });
       }
       return;
@@ -43,9 +53,9 @@ export default function WorkbenchRouteBridge() {
 
     const target = getTabNavigateTarget(activeTab, locationRef.current);
     if (target) {
-      navigate(target);
+      navigateRef.current(target);
     }
-  }, [activeTabId, tabs, navigate, openTab]);
+  }, [activeTabId, tabs, openTab]);
 
   return null;
 }

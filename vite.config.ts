@@ -75,6 +75,9 @@ function jsxInJs() {
 }
 
 export default defineConfig({
+  define: {
+    __CONSOLE_VERSION__: JSON.stringify(appVersion),
+  },
   plugins: [
     controllerConfigCacheBust(),
     distributionBranding(),

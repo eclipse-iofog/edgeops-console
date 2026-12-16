@@ -53,6 +53,8 @@ import TopologySpokeGroupNode from "./TopologySpokeGroupNode";
 import TopologyMeshNode, {
   type TopologyFlowNodeData,
 } from "./TopologyMeshNode";
+import { useColorTheme } from "@/hooks/useColorTheme";
+import { readToken } from "@/lib/theme/tokens";
 
 const CLUSTER_NODE_WIDTH = 200;
 const CLUSTER_NODE_HEIGHT = 120;
@@ -429,6 +431,20 @@ function TopologyGraphInner({
   allNodes,
 }: TopologyGraphProps) {
   const { fitView, setCenter, getViewport } = useReactFlow();
+  const [colorTheme] = useColorTheme();
+  const canvasColors = useMemo(
+    () => ({
+      grid: readToken("--ds-border-strong", "#2C4560"),
+      cluster: "#498FC7", // dds navy-500
+      group: "#32A155", // dds green-500
+      hub: readToken("--ds-accent", "#48B9B3"),
+      node: readToken("--ds-text-subtle", "#848A92"),
+      mask: `${readToken("--ds-bg", "#001426")}BF`,
+    }),
+    // colorTheme: re-read the dds tokens after a theme switch
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [colorTheme],
+  );
   const nodeLookup = useMemo(() => buildNodeLookup(allNodes), [allNodes]);
   const savedPositionsRef = useRef<Record<string, { x: number; y: number }>>({});
   const lastFocusTokenRef = useRef<number | null>(null);
@@ -472,6 +488,8 @@ function TopologyGraphInner({
       savedPositionsRef.current,
       computed,
     );
+    // positionsSeed is bumped to re-read the saved positions after a reset.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nodes, connections, layer, positionsSeed]);
 
   const graphInput = useMemo(
@@ -717,29 +735,29 @@ function TopologyGraphInner({
         maxZoom={2}
         onlyRenderVisibleElements
         proOptions={{ hideAttribution: true }}
-        className="bg-gray-950/40"
+        className="bg-ds-bg/40"
       >
         <ZoomWatcher onZoomChange={setZoom} />
-        <Background gap={20} size={1} color="#334155" />
+        <Background gap={20} size={1} color={canvasColors.grid} />
         <Controls
           showInteractive={false}
-          className="!bg-gray-900/90 !border-gray-700 !shadow-lg [&>button]:!border-gray-700 [&>button]:!bg-gray-800 [&>button]:!text-white [&>button:hover]:!bg-gray-700"
+          className="!bg-ds-bg/90 !border-ds-border !shadow-lg [&>button]:!border-ds-border [&>button]:!bg-ds-surface [&>button]:!text-ds-text [&>button:hover]:!bg-ds-surface-raised"
         />
         <MiniMap
-          className="!bg-gray-900/80 !border-gray-700"
+          className="!bg-ds-bg/80 !border-ds-border"
           nodeColor={(node) => {
             if (node.type === "topologyCluster") {
-              return "#7c3aed";
+              return canvasColors.cluster;
             }
             if (node.type === "topologySpokeGroup") {
-              return "#10b981";
+              return canvasColors.group;
             }
             const data = node.data as TopologyFlowNodeData;
             return data?.node?.role === "default" || data?.node?.role === "hub"
-              ? "#06b6d4"
-              : "#64748b";
+              ? canvasColors.hub
+              : canvasColors.node;
           }}
-          maskColor="rgba(15, 23, 42, 0.75)"
+          maskColor={canvasColors.mask}
         />
       </ReactFlow>
 
@@ -747,11 +765,11 @@ function TopologyGraphInner({
         <button
           type="button"
           onClick={handleResetLayout}
-          className="rounded-lg border border-gray-700 bg-gray-900/90 px-3 py-1.5 text-xs text-gray-200 shadow-lg hover:bg-gray-800"
+          className="rounded-lg border border-ds-border bg-ds-bg/90 px-3 py-1.5 text-xs text-ds-text shadow-lg hover:bg-ds-surface-raised"
         >
           Reset layout
         </button>
-        <span className="rounded-lg border border-gray-700/60 bg-gray-900/70 px-2 py-1 text-[10px] uppercase tracking-wide text-gray-400">
+        <span className="rounded-lg border border-ds-border/60 bg-ds-bg/70 px-2 py-1 text-[10px] uppercase tracking-wide text-ds-text-muted">
           Free drag · {zoomLevel}
         </span>
       </div>

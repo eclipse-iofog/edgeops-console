@@ -36,30 +36,30 @@ const UnsavedChangesModal = ({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black/50 z-[110]" />
+          <div className="fixed inset-0 bg-[var(--console-scrim)] z-[110]" />
         </Transition.Child>
 
         <div className="fixed inset-0 flex items-center justify-center p-4 z-[110]">
-          <Dialog.Panel className="w-full max-w-md rounded bg-white text-black shadow-xl p-6">
+          <Dialog.Panel className="w-full max-w-md rounded bg-ds-surface-raised text-ds-text shadow-xl p-6">
             <Dialog.Title className="text-lg font-semibold">
               {title}
             </Dialog.Title>
             {warning ? (
-              <p className="mt-2 text-sm font-bold text-red-700">{warning}</p>
+              <p className="mt-2 text-sm font-bold text-ds-error">{warning}</p>
             ) : null}
-            <div className="mt-2 text-sm text-gray-700 whitespace-pre-line">
+            <div className="mt-2 text-sm text-ds-text whitespace-pre-line">
               {message}
             </div>
             <div className="mt-4 flex justify-end space-x-2">
               <button
                 onClick={onCancel}
-                className="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded"
+                className="px-4 py-2 border border-ds-border-strong bg-transparent text-ds-text hover:bg-ds-surface-raised rounded"
               >
                 {cancelLabel}
               </button>
               <button
                 onClick={onConfirm}
-                className={`px-4 py-2 ${confirmColor ? confirmColor + "-600" : "bg-red-600"} text-white hover:${confirmColor ? confirmColor + "-700" : "bg-red-700"} rounded`}
+                className={`px-4 py-2 ${confirmColor ? confirmColor + "-600" : "bg-ds-error"} text-ds-text-on-brand hover:${confirmColor ? confirmColor + "-700" : "bg-ds-error"} rounded`}
               >
                 {confirmLabel}
               </button>

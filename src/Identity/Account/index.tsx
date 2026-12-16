@@ -26,10 +26,10 @@ function ProfileField({
 }) {
   return (
     <div>
-      <dt className="text-xs font-medium text-gray-400 uppercase tracking-wide">
+      <dt className="text-xs font-medium text-ds-text-muted uppercase tracking-wide">
         {label}
       </dt>
-      <dd className="mt-1 text-sm text-white">{children}</dd>
+      <dd className="mt-1 text-sm text-ds-text">{children}</dd>
     </div>
   );
 }
@@ -182,17 +182,17 @@ function IdentityAccountPage() {
   };
 
   return (
-    <div className="bg-gray-900 text-white p-4">
+    <div className="bg-ds-bg text-ds-text p-4">
       <div className="max-w-3xl mx-auto space-y-6">
-        <div className="border-b border-gray-700 pb-2">
-          <h1 className="text-2xl font-bold text-white">My Account</h1>
-          <p className="text-sm text-gray-400 mt-1">
+        <div className="border-b border-ds-border pb-2">
+          <h1 className="text-2xl font-bold text-ds-text">My Account</h1>
+          <p className="text-sm text-ds-text-muted mt-1">
             Manage your profile, password, and two-factor authentication.
           </p>
         </div>
 
-        <section className="rounded-lg border border-gray-700 bg-gray-800/50 p-4">
-          <h2 className="text-lg font-semibold text-white mb-4">Profile</h2>
+        <section className="rounded-lg border border-ds-border bg-ds-surface/50 p-4">
+          <h2 className="text-lg font-semibold text-ds-text mb-4">Profile</h2>
           <dl className="grid gap-4 sm:grid-cols-2">
             <ProfileField label="Email">{displayEmail}</ProfileField>
             {profile?.preferred_username &&
@@ -210,7 +210,7 @@ function IdentityAccountPage() {
                   Enabled
                 </span>
               ) : (
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-700 text-gray-300 border border-gray-600">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-ds-surface-raised text-ds-text-muted border border-ds-border-strong">
                   Disabled
                 </span>
               )}
@@ -218,11 +218,11 @@ function IdentityAccountPage() {
           </dl>
         </section>
 
-        <section className="rounded-lg border border-gray-700 bg-gray-800/50 p-4">
-          <h2 className="text-lg font-semibold text-white mb-2">
+        <section className="rounded-lg border border-ds-border bg-ds-surface/50 p-4">
+          <h2 className="text-lg font-semibold text-ds-text mb-2">
             Change password
           </h2>
-          <p className="text-sm text-gray-400 mb-4">
+          <p className="text-sm text-ds-text-muted mb-4">
             Update your sign-in password. You will stay signed in after changing
             it here.
           </p>
@@ -231,7 +231,7 @@ function IdentityAccountPage() {
             <div>
               <label
                 htmlFor="account-current-password"
-                className="block text-sm font-medium text-gray-300 mb-1"
+                className="block text-sm font-medium text-ds-text-muted mb-1"
               >
                 Current password
               </label>
@@ -249,7 +249,7 @@ function IdentityAccountPage() {
             <div>
               <label
                 htmlFor="account-new-password"
-                className="block text-sm font-medium text-gray-300 mb-1"
+                className="block text-sm font-medium text-ds-text-muted mb-1"
               >
                 New password
               </label>
@@ -267,7 +267,7 @@ function IdentityAccountPage() {
             <div>
               <label
                 htmlFor="account-confirm-password"
-                className="block text-sm font-medium text-gray-300 mb-1"
+                className="block text-sm font-medium text-ds-text-muted mb-1"
               >
                 Confirm new password
               </label>
@@ -290,21 +290,21 @@ function IdentityAccountPage() {
                 !newPassword ||
                 !confirmPassword
               }
-              className="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm"
+              className="px-4 py-2 rounded bg-ds-brand hover:bg-ds-brand/90 disabled:opacity-60 text-ds-text-on-brand text-sm"
             >
               {passwordSaving ? "Updating…" : "Update password"}
             </button>
           </form>
         </section>
 
-        <section className="rounded-lg border border-gray-700 bg-gray-800/50 p-4">
-          <h2 className="text-lg font-semibold text-white mb-2">
+        <section className="rounded-lg border border-ds-border bg-ds-surface/50 p-4">
+          <h2 className="text-lg font-semibold text-ds-text mb-2">
             Two-factor authentication
           </h2>
 
           {mfaEnabled ? (
             <div className="space-y-3 max-w-md">
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-ds-text-muted">
                 MFA is active on your account. To turn it off, confirm with a
                 code from your authenticator app.
               </p>
@@ -313,7 +313,7 @@ function IdentityAccountPage() {
                 <button
                   type="button"
                   onClick={() => setShowDisableForm(true)}
-                  className="px-4 py-2 rounded bg-red-700 hover:bg-red-800 text-white text-sm"
+                  className="px-4 py-2 rounded bg-ds-error hover:bg-ds-error/90 text-ds-text-on-brand text-sm"
                 >
                   Disable MFA
                 </button>
@@ -322,7 +322,7 @@ function IdentityAccountPage() {
                   <div>
                     <label
                       htmlFor="account-disable-mfa-code"
-                      className="block text-sm font-medium text-gray-300 mb-1"
+                      className="block text-sm font-medium text-ds-text-muted mb-1"
                     >
                       Verification code
                     </label>
@@ -333,7 +333,7 @@ function IdentityAccountPage() {
                       autoComplete="one-time-code"
                       value={disableCode}
                       onChange={(e) => setDisableCode(e.target.value)}
-                      className="w-full border border-gray-600 rounded bg-gray-900 text-white px-2 py-1.5 text-sm"
+                      className="w-full border border-ds-border-strong rounded bg-ds-bg text-ds-text px-2 py-1.5 text-sm"
                       disabled={disableLoading}
                       required
                     />
@@ -342,7 +342,7 @@ function IdentityAccountPage() {
                     <button
                       type="submit"
                       disabled={disableLoading || !disableCode.trim()}
-                      className="px-4 py-2 rounded bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white text-sm"
+                      className="px-4 py-2 rounded bg-ds-error hover:bg-ds-error/90 disabled:opacity-60 text-ds-text-on-brand text-sm"
                     >
                       {disableLoading ? "Disabling…" : "Confirm disable"}
                     </button>
@@ -353,7 +353,7 @@ function IdentityAccountPage() {
                         setDisableCode("");
                       }}
                       disabled={disableLoading}
-                      className="px-4 py-2 rounded bg-gray-700 hover:bg-gray-600 text-white text-sm"
+                      className="px-4 py-2 rounded bg-ds-surface-raised hover:bg-ds-surface-raised text-ds-text text-sm"
                     >
                       Cancel
                     </button>
@@ -363,7 +363,7 @@ function IdentityAccountPage() {
             </div>
           ) : enrollState ? (
             <form onSubmit={handleConfirmEnroll} className="space-y-3 max-w-md">
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-ds-text-muted">
                 Scan the QR code with your authenticator app, or enter the
                 secret manually, then confirm with a verification code.
               </p>
@@ -374,18 +374,18 @@ function IdentityAccountPage() {
                 </div>
               ) : null}
 
-              <div className="rounded border border-gray-600 bg-gray-900 p-3">
-                <p className="text-xs font-medium text-gray-400 mb-1">
+              <div className="rounded border border-ds-border-strong bg-ds-bg p-3">
+                <p className="text-xs font-medium text-ds-text-muted mb-1">
                   Secret key
                 </p>
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 break-all text-sm text-white">
+                  <code className="flex-1 break-all text-sm text-ds-text">
                     {enrollState.secret}
                   </code>
                   <button
                     type="button"
                     onClick={() => copySecret(enrollState.secret)}
-                    className="text-gray-400 hover:text-white"
+                    className="text-ds-text-muted hover:text-ds-text"
                     title="Copy secret"
                   >
                     {copiedSecret ? (
@@ -400,7 +400,7 @@ function IdentityAccountPage() {
               <div>
                 <label
                   htmlFor="account-enroll-mfa-code"
-                  className="block text-sm font-medium text-gray-300 mb-1"
+                  className="block text-sm font-medium text-ds-text-muted mb-1"
                 >
                   Verification code
                 </label>
@@ -411,7 +411,7 @@ function IdentityAccountPage() {
                   autoComplete="one-time-code"
                   value={enrollCode}
                   onChange={(e) => setEnrollCode(e.target.value)}
-                  className="w-full border border-gray-600 rounded bg-gray-900 text-white px-2 py-1.5 text-sm"
+                  className="w-full border border-ds-border-strong rounded bg-ds-bg text-ds-text px-2 py-1.5 text-sm"
                   disabled={enrollLoading}
                   required
                 />
@@ -421,7 +421,7 @@ function IdentityAccountPage() {
                 <button
                   type="submit"
                   disabled={enrollLoading || !enrollCode.trim()}
-                  className="px-4 py-2 rounded bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white text-sm"
+                  className="px-4 py-2 rounded bg-ds-success hover:bg-ds-success/90 disabled:opacity-60 text-ds-text-on-brand text-sm"
                 >
                   {enrollLoading ? "Confirming…" : "Confirm MFA"}
                 </button>
@@ -429,7 +429,7 @@ function IdentityAccountPage() {
                   type="button"
                   onClick={cancelEnroll}
                   disabled={enrollLoading}
-                  className="px-4 py-2 rounded bg-gray-700 hover:bg-gray-600 text-white text-sm"
+                  className="px-4 py-2 rounded bg-ds-surface-raised hover:bg-ds-surface-raised text-ds-text text-sm"
                 >
                   Cancel
                 </button>
@@ -437,7 +437,7 @@ function IdentityAccountPage() {
             </form>
           ) : (
             <div className="space-y-3 max-w-md">
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-ds-text-muted">
                 Protect your account with a time-based code from an authenticator
                 app.
               </p>
@@ -445,7 +445,7 @@ function IdentityAccountPage() {
                 type="button"
                 onClick={() => void handleStartEnroll()}
                 disabled={enrollLoading || !token}
-                className="px-4 py-2 rounded bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white text-sm"
+                className="px-4 py-2 rounded bg-ds-success hover:bg-ds-success/90 disabled:opacity-60 text-ds-text-on-brand text-sm"
               >
                 {enrollLoading ? "Starting…" : "Enable MFA"}
               </button>

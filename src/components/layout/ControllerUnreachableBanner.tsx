@@ -11,10 +11,10 @@ export default function ControllerUnreachableBanner() {
   return (
     <div
       role="alert"
-      className="mb-4 rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-100"
+      className="mb-4 rounded-ds-md border border-ds-error bg-ds-error-bg px-4 py-3 text-sm text-ds-text"
     >
-      Controller unreachable — data refresh is paused while connectivity is
-      restored.
+      The Controller is unreachable. Data refresh is paused until the connection
+      is back.
     </div>
   );
 }

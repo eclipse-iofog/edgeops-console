@@ -15,6 +15,8 @@ const listClusterControllers = (request) => async () =>
     },
   );
 
-export default {
+const clusterControllerManager = {
   listClusterControllers,
 };
+
+export default clusterControllerManager;

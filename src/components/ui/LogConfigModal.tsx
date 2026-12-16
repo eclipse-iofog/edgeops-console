@@ -184,7 +184,7 @@ const LogConfigModal: React.FC<LogConfigModalProps> = ({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black/50 z-[110]" />
+          <div className="fixed inset-0 bg-[var(--console-scrim)] z-[110]" />
         </Transition.Child>
 
         <div className="fixed inset-0 flex items-center justify-center p-4 z-[110]">
@@ -197,20 +197,22 @@ const LogConfigModal: React.FC<LogConfigModalProps> = ({
             leaveFrom="scale-100 opacity-100"
             leaveTo="scale-95 opacity-0"
           >
-            <Dialog.Panel className="w-full max-w-md rounded bg-white text-black shadow-xl p-6 relative">
+            <Dialog.Panel className="w-full max-w-md rounded bg-ds-surface-raised text-ds-text shadow-xl p-6 relative">
               <div className="flex justify-between items-start mb-4">
                 <Dialog.Title className="text-xl font-semibold">
                   Configure Log Viewing
                 </Dialog.Title>
                 <button
                   onClick={onClose}
-                  className="text-gray-500 hover:text-gray-800 transition"
+                  type="button"
+                  aria-label="Close"
+                  className="text-ds-text-subtle hover:text-ds-text transition"
                 >
                   <CloseOutlinedIcon fontSize="small" />
                 </button>
               </div>
 
-              <div className="mb-4 text-sm text-gray-600">
+              <div className="mb-4 text-sm text-ds-text-subtle">
                 Viewing logs for: <strong>{logSourceName}</strong>
               </div>
 
@@ -227,11 +229,11 @@ const LogConfigModal: React.FC<LogConfigModalProps> = ({
                     value={tail}
                     onChange={(e) => setTail(parseInt(e.target.value) || 100)}
                     className={`w-full px-3 py-2 border rounded ${
-                      errors.tail ? "border-red-500" : "border-gray-300"
+                      errors.tail ? "border-ds-error" : "border-ds-border-input"
                     }`}
                   />
                   {errors.tail && (
-                    <p className="text-red-500 text-xs mt-1">{errors.tail}</p>
+                    <p className="text-ds-error text-xs mt-1">{errors.tail}</p>
                   )}
                 </div>
 
@@ -253,13 +255,13 @@ const LogConfigModal: React.FC<LogConfigModalProps> = ({
                 <div>
                   <button
                     onClick={() => setShowAdvanced(!showAdvanced)}
-                    className="text-sm text-blue-600 hover:text-blue-800 mb-2"
+                    className="text-sm text-ds-link hover:underline mb-2"
                   >
                     {showAdvanced ? "▼" : "▶"} Advanced Options
                   </button>
 
                   {showAdvanced && (
-                    <div className="mt-2 space-y-4 pl-4 border-l-2 border-gray-200">
+                    <div className="mt-2 space-y-4 pl-4 border-l-2 border-ds-border">
                       <div>
                         <label className="block text-sm font-medium mb-1">
                           Since (optional)
@@ -269,11 +271,11 @@ const LogConfigModal: React.FC<LogConfigModalProps> = ({
                           value={formatDateTimeLocal(since)}
                           onChange={handleSinceChange}
                           className={`w-full px-3 py-2 border rounded ${
-                            errors.since ? "border-red-500" : "border-gray-300"
+                            errors.since ? "border-ds-error" : "border-ds-border-input"
                           }`}
                         />
                         {errors.since && (
-                          <p className="text-red-500 text-xs mt-1">
+                          <p className="text-ds-error text-xs mt-1">
                             {errors.since}
                           </p>
                         )}
@@ -288,11 +290,11 @@ const LogConfigModal: React.FC<LogConfigModalProps> = ({
                           value={formatDateTimeLocal(until)}
                           onChange={handleUntilChange}
                           className={`w-full px-3 py-2 border rounded ${
-                            errors.until ? "border-red-500" : "border-gray-300"
+                            errors.until ? "border-ds-error" : "border-ds-border-input"
                           }`}
                         />
                         {errors.until && (
-                          <p className="text-red-500 text-xs mt-1">
+                          <p className="text-ds-error text-xs mt-1">
                             {errors.until}
                           </p>
                         )}
@@ -309,25 +311,25 @@ const LogConfigModal: React.FC<LogConfigModalProps> = ({
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => applyPreset("100")}
-                      className="px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-100"
+                      className="px-3 py-2 text-sm border border-ds-border-input rounded hover:bg-ds-surface-raised"
                     >
                       Last 100 lines
                     </button>
                     <button
                       onClick={() => applyPreset("1000")}
-                      className="px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-100"
+                      className="px-3 py-2 text-sm border border-ds-border-input rounded hover:bg-ds-surface-raised"
                     >
                       Last 1000 lines
                     </button>
                     <button
                       onClick={() => applyPreset("hour")}
-                      className="px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-100"
+                      className="px-3 py-2 text-sm border border-ds-border-input rounded hover:bg-ds-surface-raised"
                     >
                       Last hour
                     </button>
                     <button
                       onClick={() => applyPreset("all")}
-                      className="px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-100"
+                      className="px-3 py-2 text-sm border border-ds-border-input rounded hover:bg-ds-surface-raised"
                     >
                       All logs
                     </button>
@@ -338,13 +340,15 @@ const LogConfigModal: React.FC<LogConfigModalProps> = ({
               <div className="flex justify-end space-x-2">
                 <button
                   onClick={onClose}
-                  className="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded"
+                  type="button"
+                  aria-label="Close"
+                  className="px-4 py-2 border border-ds-border-strong bg-transparent text-ds-text hover:bg-ds-surface-raised rounded"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleConfirm}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded"
+                  className="px-4 py-2 bg-ds-brand hover:bg-ds-brand/90 text-ds-text-on-brand rounded"
                 >
                   View Logs
                 </button>

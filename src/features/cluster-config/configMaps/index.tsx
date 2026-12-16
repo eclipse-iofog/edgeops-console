@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useEffect, useState } from "react";
 import CustomDataTable from "@/components/ui/CustomDataTable";
 import {
@@ -10,7 +9,7 @@ import { FeedbackContext } from "@/app/providers";
 import SlideOver from "@/components/ui/SlideOver";
 import AceEditor from "react-ace";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import yaml from "js-yaml";
 import { useLocation } from "react-router-dom";
@@ -413,7 +412,7 @@ function ConfigMaps() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -503,7 +502,7 @@ function ConfigMaps() {
               return (
                 <div key={index}>
                   <div className="flex justify-between">
-                    <h2 className="text-sm font-semibold text-gray-300 mb-2">
+                    <h2 className="text-sm font-semibold text-ds-text-muted mb-2">
                       {key}
                     </h2>
                     <div className="flex space-x-2">
@@ -516,7 +515,7 @@ function ConfigMaps() {
                               [key]: false,
                             }));
                           }}
-                          className="hover:text-green-600 hover:bg-white rounded"
+                          className="hover:text-ds-success hover:bg-ds-surface-raised rounded"
                         >
                           <EditOutlinedIcon fontSize="small" />
                         </button>
@@ -525,7 +524,7 @@ function ConfigMaps() {
                         onClick={() => {
                           handleDelete(key);
                         }}
-                        className="hover:text-red-600 hover:bg-white rounded"
+                        className="hover:text-ds-error hover:bg-ds-surface-raised rounded"
                       >
                         <DeleteOutlineIcon fontSize="small" />
                       </button>
@@ -534,7 +533,7 @@ function ConfigMaps() {
 
                   <AceEditor
                     mode="yaml"
-                    theme="tomorrow"
+                    theme="tomorrow_night"
                     name={`editor-${key}`}
                     value={displayValue}
                     showPrintMargin={false}
@@ -575,14 +574,14 @@ function ConfigMaps() {
             open={true}
             message="Fetching Service Details"
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Config Maps List
             </h1>
 

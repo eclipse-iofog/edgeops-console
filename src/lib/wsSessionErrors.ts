@@ -6,7 +6,7 @@ const closeReasonMessages: Record<string, string> = {
   "Maximum of 3 concurrent log sessions allowed":
     "Maximum log sessions reached for this resource.",
   "Timeout waiting for agent connection":
-    "Agent did not connect — retry.",
+    "The Edgelet did not connect. Try again.",
   "Authentication failed":
     "Authentication failed. Please check your credentials and try again.",
   "Microservice is not running":

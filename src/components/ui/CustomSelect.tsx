@@ -67,23 +67,24 @@ export default function CustomSelect({
       styles={{
         control: (provided) => ({
           ...provided,
-          backgroundColor: "white",
-          color: "black",
+          backgroundColor: "var(--ds-surface)",
+          borderColor: "var(--ds-border-input)",
+          color: "var(--ds-text)",
         }),
         menu: (provided) => ({
           ...provided,
-          backgroundColor: "white",
-          color: "black",
+          backgroundColor: "var(--ds-surface-raised)",
+          color: "var(--ds-text)",
         }),
-        singleValue: (provided) => ({ ...provided, color: "black" }),
+        singleValue: (provided) => ({ ...provided, color: "var(--ds-text)" }),
+        input: (provided) => ({ ...provided, color: "var(--ds-text)" }),
         option: (provided, state) => ({
           ...provided,
-          backgroundColor: state.isDisabled
-            ? "white"
-            : state.isFocused
-              ? "#f0f0f0"
-              : "white",
-          color: state.isDisabled ? "#9CA3AF" : "black",
+          backgroundColor:
+            state.isFocused && !state.isDisabled
+              ? "var(--ds-bg-subtle)"
+              : "transparent",
+          color: state.isDisabled ? "var(--ds-text-subtle)" : "var(--ds-text)",
           cursor: state.isDisabled ? "not-allowed" : "default",
         }),
       }}

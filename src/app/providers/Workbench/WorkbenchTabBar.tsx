@@ -1,9 +1,12 @@
 import { X } from "lucide-react";
 
 import { useWorkbench } from "./useWorkbench";
+import PlatformIcon from "@/components/ui/PlatformIcon";
+import { routeIcon } from "@/config/routeIcons";
 
 export default function WorkbenchTabBar() {
-  const { tabs, activeTabId, previewTabId, focusTab, closeTab } = useWorkbench();
+  const { tabs, activeTabId, previewTabId, focusTab, closeTab } =
+    useWorkbench();
 
   if (tabs.length === 0) {
     return null;
@@ -11,12 +14,12 @@ export default function WorkbenchTabBar() {
 
   return (
     <div
-      className="mb-4 border-b border-gray-700"
+      className="mb-4 border-b border-ds-border"
       role="tablist"
       aria-label="Workbench tabs"
     >
       <div
-        className="flex items-center overflow-x-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800"
+        className="flex items-center overflow-x-auto"
         style={{ scrollbarWidth: "thin" }}
       >
         <div className="flex items-center gap-1 pb-0">
@@ -30,18 +33,26 @@ export default function WorkbenchTabBar() {
                 role="tab"
                 aria-selected={isActive}
                 className={[
-                  "group flex max-w-[220px] items-center gap-2 rounded-t-md px-3 py-2 text-sm transition-colors flex-shrink-0 cursor-pointer",
+                  "group flex max-w-[220px] items-center gap-2 rounded-t-ds-sm border-b-2 px-3 py-2 text-sm transition-colors flex-shrink-0 cursor-pointer",
                   isActive
-                    ? "bg-gray-800 text-white border-b-2 border-yellow-400"
-                    : "bg-gray-800/60 text-gray-300 hover:bg-gray-800 hover:text-white",
+                    ? "border-ds-accent bg-ds-surface text-ds-text"
+                    : "border-transparent text-ds-text-muted hover:bg-ds-surface hover:text-ds-text",
                 ].join(" ")}
                 onClick={() => focusTab(tab.id)}
               >
+                {routeIcon(tab.path) ? (
+                  <PlatformIcon name={routeIcon(tab.path)!} size={16} />
+                ) : null}
                 <span
                   className={[
                     "truncate",
-                    isPreview ? "italic text-gray-400" : "font-medium",
+                    isPreview ? "italic" : "font-medium",
                   ].join(" ")}
+                  title={
+                    isPreview
+                      ? "Preview tab: it closes first when the tab limit is reached."
+                      : undefined
+                  }
                 >
                   {tab.title}
                 </span>
@@ -49,8 +60,10 @@ export default function WorkbenchTabBar() {
                   type="button"
                   aria-label={`Close ${tab.title}`}
                   className={[
-                    "rounded p-0.5 text-gray-400 transition-colors hover:bg-gray-700 hover:text-white",
-                    isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100",
+                    "rounded-ds-sm p-0.5 text-ds-text-subtle transition-colors hover:bg-ds-surface-raised hover:text-ds-text focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ds-focus",
+                    isActive
+                      ? "opacity-100"
+                      : "opacity-0 group-hover:opacity-100",
                   ].join(" ")}
                   onClick={(event) => {
                     event.stopPropagation();

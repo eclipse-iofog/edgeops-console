@@ -154,7 +154,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         return;
       }
 
-      pushFeedback({ message: "Agent Rebooted", type: "success" });
+      pushFeedback({ message: "Edgelet rebooted", type: "success" });
       setShowResetConfirmModal(false);
     } catch (e: any) {
       pushFeedback({ message: e.message, type: "error", uuid: "error" });
@@ -173,7 +173,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         return;
       }
 
-      pushFeedback({ message: "Agent Deleted", type: "success" });
+      pushFeedback({ message: "Edgelet deleted", type: "success" });
       setShowDeleteConfirmModal(false);
     } catch (e: any) {
       pushFeedback({ message: e.message, type: "error", uuid: "error" });
@@ -192,7 +192,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         return;
       }
 
-      pushFeedback({ message: "Agent Pruned", type: "success" });
+      pushFeedback({ message: "Edgelet pruned", type: "success" });
       setShowCleanConfirmModal(false);
     } catch (e: any) {
       pushFeedback({ message: e.message, type: "error", uuid: "error" });
@@ -324,7 +324,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         });
 
         addTerminalSession({
-          title: `Agent Shell: ${selectedNode?.name}`,
+          title: `Edgelet shell: ${selectedNode?.name}`,
           socketUrl: "",
           authToken: auth?.user?.access_token,
           microserviceUuid: selectedNode.uuid,
@@ -490,7 +490,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
     const yamlString = dumpAgentYAML(selectedNode);
 
     addYamlSession({
-      title: `AgentConfig YAML: ${selectedNode?.name}`,
+      title: `Edgelet config YAML: ${selectedNode?.name}`,
       content: yamlString,
       isDirty: false,
       onSave: async (content: string) => {
@@ -504,7 +504,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
       <SlideOver
         open={open}
         onClose={onClose}
-        title={selectedNode?.name || "Agent Details"}
+        title={selectedNode?.name || "Edgelet details"}
         data={selectedNode}
         fields={slideOverFields}
         onRestart={() => setShowResetConfirmModal(true)}
@@ -525,7 +525,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         onCancel={() => setShowResetConfirmModal(false)}
         onConfirm={handleRestart}
         title={`Restart ${selectedNode?.name}`}
-        message={"This action will restart the agent node."}
+        message={"This action restarts the Edgelet node."}
         cancelLabel={"Cancel"}
         confirmLabel={"Restart"}
         confirmColor="bg-blue"
@@ -534,12 +534,12 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         open={showDeleteConfirmModal}
         onCancel={() => setShowDeleteConfirmModal(false)}
         onConfirm={handleDelete}
-        title={`Deleting Agent ${selectedNode?.name}`}
+        title={`Deleting Edgelet ${selectedNode?.name}`}
         warning={
           selectedNodeIsCritical ? CRITICAL_AGENT_DELETE_WARNING : undefined
         }
         message={
-          "This action will remove the agent from the system. All microservices and applications running on this agent will be deleted. This is not reversible."
+          "This action removes the Edgelet from the cluster. All microservices and applications running on this Edgelet are deleted. This cannot be undone."
         }
         cancelLabel={"Cancel"}
         confirmLabel={"Delete"}
@@ -576,7 +576,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         open={showCleanConfirmModal}
         onCancel={() => setShowCleanConfirmModal(false)}
         onConfirm={handleClean}
-        title={`Pruning Agent ${selectedNode?.name}`}
+        title={`Pruning Edgelet ${selectedNode?.name}`}
         message={AGENT_PRUNE_CONFIRM_MESSAGE}
         cancelLabel={"Cancel"}
         confirmLabel={"Prune"}
@@ -595,7 +595,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
           loadingProvisionKey ? (
             <div className="flex items-center justify-center py-8">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-              <span className="ml-3 text-gray-700">
+              <span className="ml-3 text-ds-text">
                 Loading provision key...
               </span>
             </div>
@@ -603,10 +603,10 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
             <div className="space-y-6">
               {provisionKeyData.expirationTime && (
                 <div>
-                  <div className="text-sm font-medium text-gray-700 mb-2">
+                  <div className="text-sm font-medium text-ds-text mb-2">
                     Expiration Time
                   </div>
-                  <div className="text-sm text-gray-600">
+                  <div className="text-sm text-ds-text-subtle">
                     {new Date(provisionKeyData.expirationTime).toLocaleString()}
                   </div>
                 </div>
@@ -614,12 +614,12 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <div className="text-sm font-medium text-gray-700">
+                  <div className="text-sm font-medium text-ds-text">
                     Provision Key
                   </div>
                   <button
                     onClick={() => handleCopyItem(provisionKeyData.key, "key")}
-                    className="text-gray-400 hover:text-gray-600"
+                    className="text-ds-text-muted hover:text-ds-text"
                     title={
                       copiedItem === "key" ? "Copied!" : "Copy to clipboard"
                     }
@@ -631,7 +631,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
                     )}
                   </button>
                 </div>
-                <div className="bg-gray-800 rounded px-2 py-1">
+                <div className="bg-ds-surface rounded px-2 py-1">
                   <CryptoTextBox
                     data={provisionKeyData.key || ""}
                     mode="plain"
@@ -642,14 +642,14 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
               {provisionKeyData.caCert && (
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <div className="text-sm font-medium text-gray-700">
+                    <div className="text-sm font-medium text-ds-text">
                       CA Certificate (Base64)
                     </div>
                     <button
                       onClick={() =>
                         handleCopyItem(provisionKeyData.caCert, "caCert")
                       }
-                      className="text-gray-400 hover:text-gray-600"
+                      className="text-ds-text-muted hover:text-ds-text"
                       title={
                         copiedItem === "caCert"
                           ? "Copied!"
@@ -663,7 +663,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
                       )}
                     </button>
                   </div>
-                  <div className="bg-gray-800 rounded px-2 py-1">
+                  <div className="bg-ds-surface rounded px-2 py-1">
                     <CryptoTextBox
                       data={provisionKeyData.caCert}
                       mode="encrypted"
@@ -674,12 +674,12 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <div className="text-sm font-medium text-gray-700">
+                  <div className="text-sm font-medium text-ds-text">
                     Provision Commands
                   </div>
                   <button
                     onClick={() => setCommandsVisible(!commandsVisible)}
-                    className="text-gray-400 hover:text-gray-600"
+                    className="text-ds-text-muted hover:text-ds-text"
                     title={commandsVisible ? "Hide commands" : "Show commands"}
                   >
                     {commandsVisible ? (
@@ -689,19 +689,19 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
                     )}
                   </button>
                 </div>
-                <div className="bg-gray-100 rounded p-3 space-y-2">
+                <div className="bg-ds-surface-raised rounded p-3 space-y-2">
                   {commandsVisible ? (
                     generateProvisionCommands().map((cmd, index) => (
                       <div
                         key={index}
-                        className="flex items-center justify-between bg-white rounded px-3 py-2"
+                        className="flex items-center justify-between bg-ds-surface-raised rounded px-3 py-2"
                       >
-                        <code className="text-sm text-gray-800 font-mono flex-1 break-all">
+                        <code className="text-sm text-ds-text font-mono flex-1 break-all">
                           {cmd}
                         </code>
                         <button
                           onClick={() => handleCopyItem(cmd, `cmd-${index}`)}
-                          className="ml-2 text-gray-400 hover:text-gray-600 flex-shrink-0"
+                          className="ml-2 text-ds-text-muted hover:text-ds-text flex-shrink-0"
                           title={
                             copiedItem === `cmd-${index}`
                               ? "Copied!"
@@ -717,8 +717,8 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
                       </div>
                     ))
                   ) : (
-                    <div className="bg-white rounded px-3 py-2">
-                      <code className="text-sm text-gray-400 font-mono">
+                    <div className="bg-ds-surface-raised rounded px-3 py-2">
+                      <code className="text-sm text-ds-text-muted font-mono">
                         Click to view commands
                       </code>
                     </div>
@@ -727,7 +727,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
               </div>
             </div>
           ) : (
-            <div className="text-center py-8 text-gray-600">
+            <div className="text-center py-8 text-ds-text-subtle">
               No provision key data available
             </div>
           )

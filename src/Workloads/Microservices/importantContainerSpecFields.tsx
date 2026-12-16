@@ -1,7 +1,7 @@
 import ResourceLink from "@/components/ui/ResourceLink";
 
 function na() {
-  return <span className="text-gray-400">N/A</span>;
+  return <span className="text-ds-text-muted">N/A</span>;
 }
 
 function isSet(value: unknown): boolean {
@@ -133,7 +133,7 @@ export function importantContainerSpecFields() {
             {devices.map((device) => (
               <span
                 key={device}
-                className="inline-block bg-blue-600 text-white text-xs px-2 py-1 rounded"
+                className="inline-block bg-ds-brand text-ds-text-on-brand text-xs px-2 py-1 rounded"
               >
                 {device}
               </span>

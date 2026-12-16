@@ -1,11 +1,7 @@
 import React from "react";
 import { HashRouter, useLocation } from "react-router-dom";
 
-import {
-  useController,
-  useTerminal,
-  WorkbenchProvider,
-} from "@/app/providers";
+import { useController, WorkbenchProvider } from "@/app/providers";
 import RuntimePollingBridge from "@/app/providers/RuntimePollingBridge";
 import ResourceStorePollingBridge from "@/app/providers/ResourceStorePollingBridge";
 import WorkbenchPanelStack from "@/app/providers/Workbench/WorkbenchPanelStack";
@@ -16,7 +12,9 @@ import PostLoginGate from "@/auth/PostLoginGate";
 import AppRoutes from "@/app/routes";
 import { isWorkbenchEligible } from "@/config/navigation";
 import GlobalTerminalDrawer from "@/components/terminal/GlobalTerminalDrawer";
+import { MOBILE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import AppSidebar from "./AppSidebar";
+import MobileTopBar from "./MobileTopBar";
 import IamExternalBanner from "./IamExternalBanner";
 import ControllerUnreachableBanner from "./ControllerUnreachableBanner";
 import {
@@ -50,12 +48,15 @@ export default function AppLayout() {
   const { status, request } = useController();
   const authMode = getAuthMode();
   const isEmbeddedAuth = authMode === "embedded";
-  const { isDrawerOpen } = useTerminal();
   const [collapsed, setCollapsed] = React.useState(true);
   const [isPinned, setIsPinned] = React.useState(false);
   const [isNatsEnabled, setIsNatsEnabled] = React.useState(false);
+  const isMobile = useMediaQuery(MOBILE_QUERY);
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const sidebarRef = React.useRef<HTMLDivElement>(null);
-  const [sidebarWidth, setSidebarWidth] = React.useState(SIDEBAR_WIDTH_COLLAPSED);
+  const [sidebarWidth, setSidebarWidth] = React.useState(
+    SIDEBAR_WIDTH_COLLAPSED,
+  );
 
   const returnHome = () => {
     if (returnHomeCbRef.current) {
@@ -129,6 +130,19 @@ export default function AppLayout() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [auth?.isAuthenticated, auth?.user?.access_token]);
 
+  React.useEffect(() => {
+    if (!isMobile) setIsMenuOpen(false);
+  }, [isMobile]);
+
+  React.useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
+
   if (auth.isLoading) {
     return null;
   }
@@ -144,51 +158,86 @@ export default function AppLayout() {
         <RuntimePollingBridge />
         <ResourceStorePollingBridge />
         <WorkbenchRouteBridge />
-        <div className="min-h-screen flex flex-col text-gray-900 dark:bg-gray-900 dark:text-white">
-        <div className="flex">
-          <AppSidebar
-            sidebarRef={sidebarRef}
-            collapsed={collapsed}
-            isPinned={isPinned}
-            isNatsEnabled={isNatsEnabled}
-            isEmbeddedAuth={isEmbeddedAuth}
-            onMouseEnter={() => !isPinned && setCollapsed(false)}
-            onMouseLeave={() => !isPinned && setCollapsed(true)}
-            onTogglePin={handleTogglePin}
-            onLogout={handleLogout}
-            onReturnHome={returnHome}
-            controllerVersion={status?.versions.controller}
-            consoleVersion={status?.versions.ecnViewer}
-            accessToken={auth?.user?.access_token}
-          />
+        <div className="min-h-screen flex flex-col bg-ds-bg text-ds-text">
+          <div className="flex">
+            {isMobile ? (
+              isMenuOpen ? (
+                <>
+                  <div
+                    className="fixed inset-0 z-40 bg-[var(--console-scrim)]"
+                    aria-hidden="true"
+                    onClick={() => setIsMenuOpen(false)}
+                  />
+                  <AppSidebar
+                    variant="drawer"
+                    sidebarRef={sidebarRef}
+                    collapsed={false}
+                    isPinned={false}
+                    onMouseEnter={() => undefined}
+                    onMouseLeave={() => undefined}
+                    onClose={() => setIsMenuOpen(false)}
+                    isNatsEnabled={isNatsEnabled}
+                    isEmbeddedAuth={isEmbeddedAuth}
+                    onTogglePin={handleTogglePin}
+                    onLogout={handleLogout}
+                    onReturnHome={returnHome}
+                    controllerVersion={status?.versions.controller}
+                    consoleVersion={__CONSOLE_VERSION__}
+                    accessToken={auth?.user?.access_token}
+                  />
+                </>
+              ) : null
+            ) : (
+              <AppSidebar
+                sidebarRef={sidebarRef}
+                collapsed={collapsed}
+                isPinned={isPinned}
+                onMouseEnter={() => !isPinned && setCollapsed(false)}
+                onMouseLeave={() => !isPinned && setCollapsed(true)}
+                isNatsEnabled={isNatsEnabled}
+                isEmbeddedAuth={isEmbeddedAuth}
+                onTogglePin={handleTogglePin}
+                onLogout={handleLogout}
+                onReturnHome={returnHome}
+                controllerVersion={status?.versions.controller}
+                consoleVersion={__CONSOLE_VERSION__}
+                accessToken={auth?.user?.access_token}
+              />
+            )}
 
-          <div
-            className="flex flex-col flex-1 min-h-0 px-5 pt-6 bg-gray-900 overflow-hidden"
-            style={{
-              height: isDrawerOpen
-                ? "calc(100vh - var(--terminal-drawer-height, 40px))"
-                : "100vh",
-              maxHeight: isDrawerOpen
-                ? "calc(100vh - var(--terminal-drawer-height, 40px))"
-                : "100vh",
-            }}
-          >
-            <IamExternalBanner />
-            <ControllerUnreachableBanner />
-            <PostLoginGate>
-              <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
-                <MainContent collapsed={collapsed} />
-              </div>
-            </PostLoginGate>
+            <div
+              className="flex flex-col flex-1 min-w-0 min-h-0 px-3 pt-0 md:px-5 md:pt-6 bg-ds-bg overflow-hidden"
+              style={{
+                // The bottom drawer (exec terminal or logs) publishes its height;
+                // 0px when closed. Shrinking here keeps the last table rows reachable.
+                height: "calc(100dvh - var(--terminal-drawer-height, 0px))",
+                maxHeight: "calc(100dvh - var(--terminal-drawer-height, 0px))",
+              }}
+            >
+              {isMobile ? (
+                <MobileTopBar
+                  isMenuOpen={isMenuOpen}
+                  onOpenMenu={() => setIsMenuOpen(true)}
+                />
+              ) : null}
+              <IamExternalBanner />
+              <ControllerUnreachableBanner />
+              <PostLoginGate>
+                <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
+                  <MainContent collapsed={collapsed} />
+                </div>
+              </PostLoginGate>
+            </div>
           </div>
-        </div>
-        <GlobalTerminalDrawer
-          sidebarCollapsed={collapsed}
-          sidebarWidth={
-            sidebarWidth ||
-            (collapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH_EXPANDED)
-          }
-        />
+          <GlobalTerminalDrawer
+            sidebarCollapsed={collapsed}
+            sidebarWidth={
+              isMobile
+                ? 0
+                : sidebarWidth ||
+                  (collapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH_EXPANDED)
+            }
+          />
         </div>
       </WorkbenchProvider>
     </HashRouter>

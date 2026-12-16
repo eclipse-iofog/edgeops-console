@@ -27,11 +27,11 @@ function groupApiPath(name: string): string {
 
 function MfaRequiredBadge({ value }: { value?: boolean }) {
   return value ? (
-    <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-900/50 text-blue-200 border border-blue-700/50">
+    <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-ds-info-bg text-ds-info border border-ds-info/40">
       Required
     </span>
   ) : (
-    <span className="text-gray-400">—</span>
+    <span className="text-ds-text-muted">—</span>
   );
 }
 
@@ -54,10 +54,10 @@ function MfaRequiredToggle({
         className="mt-0.5"
       />
       <span>
-        <span className="block text-sm font-medium text-gray-700">
+        <span className="block text-sm font-medium text-ds-text">
           Require MFA at login
         </span>
-        <span className="block text-xs text-gray-500 mt-0.5">
+        <span className="block text-xs text-ds-text-subtle mt-0.5">
           When enabled, users in this group must enroll TOTP and enter a code
           each sign-in. Bootstrap admin is exempt.
         </span>
@@ -354,7 +354,7 @@ function IdentityGroupsList() {
 
   const groupFormFields = (readOnlyMfa = false) => (
     <>
-      <label className="block text-sm font-medium text-gray-700 mb-1">
+      <label className="block text-sm font-medium text-ds-text mb-1">
         Name
       </label>
       <input
@@ -382,7 +382,7 @@ function IdentityGroupsList() {
       render: (row: IdentityGroup) => (
         <button
           type="button"
-          className="cursor-pointer text-blue-400 hover:underline text-left"
+          className="cursor-pointer text-ds-link hover:underline text-left"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -401,11 +401,11 @@ function IdentityGroupsList() {
       header: "System",
       render: (row: IdentityGroup) =>
         row.isSystem ? (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-900/50 text-amber-200 border border-amber-700/50">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-ds-warning-bg text-ds-warning border border-ds-warning/40">
             Yes
           </span>
         ) : (
-          <span className="text-gray-400">—</span>
+          <span className="text-ds-text-muted">—</span>
         ),
     },
   ];
@@ -441,11 +441,11 @@ function IdentityGroupsList() {
                 saving ||
                 systemMfaRequired === (group.mfaRequired === true)
               }
-              className="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm"
+              className="px-3 py-1.5 rounded bg-ds-brand hover:bg-ds-brand/90 disabled:opacity-60 text-ds-text-on-brand text-sm"
             >
               {saving ? "Saving…" : "Save MFA policy"}
             </button>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-ds-text-muted">
               System group names cannot be changed. MFA policy can be updated.
             </p>
           </div>
@@ -462,20 +462,20 @@ function IdentityGroupsList() {
             <button
               type="button"
               onClick={openEditModal}
-              className="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm"
+              className="px-3 py-1.5 rounded bg-ds-brand hover:bg-ds-brand/90 text-ds-text-on-brand text-sm"
             >
               Edit group
             </button>
             <button
               type="button"
               onClick={() => setShowDeleteModal(true)}
-              className="px-3 py-1.5 rounded bg-red-700 hover:bg-red-800 text-white text-sm"
+              className="px-3 py-1.5 rounded bg-ds-error hover:bg-ds-error/90 text-ds-text-on-brand text-sm"
             >
               Delete group
             </button>
           </div>
         ) : (
-          <span className="text-sm text-gray-400">
+          <span className="text-sm text-ds-text-muted">
             You do not have permission to edit groups.
           </span>
         ),
@@ -491,18 +491,18 @@ function IdentityGroupsList() {
           open
           message="Loading groups"
           spinnerSize="lg"
-          spinnerColor="text-green-500"
+          spinnerColor="text-ds-success"
           overlayOpacity={60}
         />
       ) : null}
 
-      <div className="bg-gray-900 text-white p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-gray-700 pb-2">
-          <h1 className="text-2xl font-bold text-white">Identity Groups</h1>
+      <div className="bg-ds-bg text-ds-text p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-ds-border pb-2">
+          <h1 className="text-2xl font-bold text-ds-text">Identity Groups</h1>
           <div className="flex gap-2">
             <button
               type="button"
-              className="px-3 py-2 rounded bg-gray-700 hover:bg-gray-600 text-white text-sm"
+              className="px-3 py-2 rounded bg-ds-surface-raised hover:bg-ds-surface-raised text-ds-text text-sm"
               onClick={() => {
                 void identityGroupsStore.fetch({ silent: true });
               }}
@@ -512,7 +512,7 @@ function IdentityGroupsList() {
             {canEdit ? (
               <button
                 type="button"
-                className="px-3 py-2 rounded bg-green-600 hover:bg-green-700 text-white text-sm"
+                className="px-3 py-2 rounded bg-ds-success hover:bg-ds-success/90 text-ds-text-on-brand text-sm"
                 onClick={openCreateModal}
               >
                 Create group

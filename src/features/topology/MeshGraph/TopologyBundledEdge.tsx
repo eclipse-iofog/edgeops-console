@@ -80,7 +80,7 @@ export default function TopologyBundledEdge({
         interactionWidth={20}
       />
       {edgeData.flowActive ? (
-        <circle r={3} fill={String(style?.stroke ?? "#94a3b8")}>
+        <circle r={3} fill={String(style?.stroke ?? "#A0A5AC")}>
           <animateMotion dur="2.5s" repeatCount="indefinite" path={bundledPath} />
         </circle>
       ) : null}

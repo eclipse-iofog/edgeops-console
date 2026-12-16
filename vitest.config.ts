@@ -1,6 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig, mergeConfig } from "vitest/config";
+import { configDefaults, defineConfig, mergeConfig } from "vitest/config";
 import viteConfig from "./vite.config";
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
@@ -12,6 +12,8 @@ export default mergeConfig(
       globals: true,
       environment: "jsdom",
       setupFiles: ["./src/setupTests.js"],
+      // The docs skill pack under .claude/ carries its own node:test suite.
+      exclude: [...configDefaults.exclude, ".claude/**"],
       env: {
         VITE_DISTRIBUTION: "datasance",
       },

@@ -151,7 +151,6 @@ function NatsUserRules() {
         handleRowClick(found);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ruleName, rules]);
 
   const refreshFunctions = React.useMemo(() => {
@@ -279,7 +278,7 @@ function NatsUserRules() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -325,7 +324,7 @@ function NatsUserRules() {
       label: "",
       isFullSection: true,
       render: (rule: any) => (
-        <pre className="text-xs whitespace-pre-wrap break-all bg-gray-800 p-3 rounded border border-gray-700">
+        <pre className="text-xs whitespace-pre-wrap break-all bg-ds-surface p-3 rounded border border-ds-border">
           {JSON.stringify(getRuleSpec(rule), null, 2)}
         </pre>
       ),
@@ -341,12 +340,12 @@ function NatsUserRules() {
           open={true}
           message="Fetching NATS User Rules"
           spinnerSize="lg"
-          spinnerColor="text-green-500"
+          spinnerColor="text-ds-success"
           overlayOpacity={60}
         />
       ) : (
-        <div className="bg-gray-900 text-white p-4">
-          <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+        <div className="bg-ds-bg text-ds-text p-4">
+          <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
             NATS User Rules
           </h1>
 

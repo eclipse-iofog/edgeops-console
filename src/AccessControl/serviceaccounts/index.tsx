@@ -9,7 +9,7 @@ import { FeedbackContext } from "@/app/providers";
 import SlideOver from "@/components/ui/SlideOver";
 import { useLocation } from "react-router-dom";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import yaml from "js-yaml";
 import CustomLoadingModal from "@/components/ui/CustomLoadingModal";
@@ -237,7 +237,7 @@ function ServiceAccounts() {
         const appName = row?.applicationName ?? row?.application?.name ?? "-";
         return (
           <span
-            className="cursor-pointer text-blue-400 hover:underline"
+            className="cursor-pointer text-ds-link hover:underline"
             onClick={() => handleRowClick(row)}
           >
             {appName}
@@ -250,7 +250,7 @@ function ServiceAccounts() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -301,22 +301,22 @@ function ServiceAccounts() {
         const roleRef = saData?.roleRef;
         if (roleRef) {
           return (
-            <div className="bg-gray-800 rounded-lg p-4 border border-gray-700">
+            <div className="bg-ds-surface rounded-lg p-4 border border-ds-border">
               <div className="space-y-2 text-sm">
                 <div>
-                  <span className="text-gray-400 font-medium">Kind: </span>
-                  <span className="text-white">{roleRef.kind || "N/A"}</span>
+                  <span className="text-ds-text-muted font-medium">Kind: </span>
+                  <span className="text-ds-text">{roleRef.kind || "N/A"}</span>
                 </div>
                 <div>
-                  <span className="text-gray-400 font-medium">Name: </span>
-                  <span className="text-white">{roleRef.name || "N/A"}</span>
+                  <span className="text-ds-text-muted font-medium">Name: </span>
+                  <span className="text-ds-text">{roleRef.name || "N/A"}</span>
                 </div>
                 {roleRef.apiGroup && (
                   <div>
-                    <span className="text-gray-400 font-medium">
+                    <span className="text-ds-text-muted font-medium">
                       API Group:{" "}
                     </span>
-                    <span className="text-white">{roleRef.apiGroup}</span>
+                    <span className="text-ds-text">{roleRef.apiGroup}</span>
                   </div>
                 )}
               </div>
@@ -324,7 +324,7 @@ function ServiceAccounts() {
           );
         }
         return (
-          <div className="text-sm text-gray-400">No role reference defined</div>
+          <div className="text-sm text-ds-text-muted">No role reference defined</div>
         );
       },
     },
@@ -338,14 +338,14 @@ function ServiceAccounts() {
             open={true}
             message="Fetching ServiceAccount Details"
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Service Accounts
             </h1>
 

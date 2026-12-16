@@ -300,7 +300,7 @@ const LogViewer: React.FC<LogViewerProps> = ({
       style={{
         height: "100%",
         width: "100%",
-        background: "#0d1117",
+        background: "var(--console-code-bg)",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
@@ -310,8 +310,8 @@ const LogViewer: React.FC<LogViewerProps> = ({
       <div
         style={{
           padding: "12px 16px",
-          borderBottom: "1px solid #30363d",
-          background: "#161b22",
+          borderBottom: "1px solid var(--console-code-border)",
+          background: "var(--console-code-raised)",
           display: "flex",
           flexDirection: "column",
           gap: "8px",
@@ -324,11 +324,11 @@ const LogViewer: React.FC<LogViewerProps> = ({
             alignItems: "center",
           }}
         >
-          <div style={{ color: "#f0f6fc", fontSize: "14px" }}>
-            <span style={{ color: "#8b949e" }}>
+          <div style={{ color: "var(--console-code-text)", fontSize: "14px" }}>
+            <span style={{ color: "var(--console-code-muted)" }}>
               Displaying logs from {getSourceTypeLabel()}:{" "}
             </span>
-            <span style={{ color: "#58a6ff" }}>{resourceName}</span>
+            <span style={{ color: "var(--console-code-link)" }}>{resourceName}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             {/* Connection Status */}
@@ -337,10 +337,10 @@ const LogViewer: React.FC<LogViewerProps> = ({
                 fontSize: "12px",
                 color:
                   connectionStatus === "connected"
-                    ? "#7ee787"
+                    ? "var(--console-code-ok)"
                     : connectionStatus === "connecting"
-                      ? "#f2cc60"
-                      : "#ff7b72",
+                      ? "var(--console-code-warn)"
+                      : "var(--console-code-error)",
               }}
             >
               {connectionStatus === "connected" && "● Connected"}
@@ -349,12 +349,12 @@ const LogViewer: React.FC<LogViewerProps> = ({
               {connectionStatus === "error" && "● Error"}
             </div>
             {errorMessage && (
-              <div style={{ fontSize: "12px", color: "#ff7b72" }}>
+              <div style={{ fontSize: "12px", color: "var(--console-code-error)" }}>
                 {errorMessage}
               </div>
             )}
             {warningMessage && (
-              <div style={{ fontSize: "12px", color: "#f2cc60" }}>
+              <div style={{ fontSize: "12px", color: "var(--console-code-warn)" }}>
                 {warningMessage}
               </div>
             )}
@@ -362,10 +362,10 @@ const LogViewer: React.FC<LogViewerProps> = ({
               onClick={handleDownload}
               style={{
                 padding: "4px 8px",
-                background: "#21262d",
-                border: "1px solid #30363d",
+                background: "var(--console-code-raised)",
+                border: "1px solid var(--console-code-border)",
                 borderRadius: "4px",
-                color: "#f0f6fc",
+                color: "var(--console-code-text)",
                 cursor: "pointer",
                 display: "flex",
                 alignItems: "center",
@@ -385,10 +385,10 @@ const LogViewer: React.FC<LogViewerProps> = ({
             display: "flex",
             alignItems: "center",
             gap: "8px",
-            background: "#0d1117",
+            background: "var(--console-code-bg)",
             padding: "6px 8px",
             borderRadius: "4px",
-            border: "1px solid #30363d",
+            border: "1px solid var(--console-code-border)",
           }}
         >
           <input
@@ -403,7 +403,7 @@ const LogViewer: React.FC<LogViewerProps> = ({
               flex: 1,
               background: "transparent",
               border: "none",
-              color: "#f0f6fc",
+              color: "var(--console-code-text)",
               fontSize: "13px",
               outline: "none",
             }}
@@ -412,14 +412,15 @@ const LogViewer: React.FC<LogViewerProps> = ({
             onClick={() => setCaseSensitive(!caseSensitive)}
             style={{
               padding: "4px 8px",
-              background: caseSensitive ? "#58a6ff" : "transparent",
-              border: "1px solid #30363d",
+              background: caseSensitive ? "var(--console-code-link)" : "transparent",
+              border: "1px solid var(--console-code-border)",
               borderRadius: "4px",
-              color: "#f0f6fc",
+              color: caseSensitive ? "var(--console-code-bg)" : "var(--console-code-text)",
               cursor: "pointer",
               fontSize: "11px",
             }}
             title="Case sensitive"
+            aria-pressed={caseSensitive}
           >
             Aa
           </button>
@@ -427,20 +428,21 @@ const LogViewer: React.FC<LogViewerProps> = ({
             onClick={() => setUseRegex(!useRegex)}
             style={{
               padding: "4px 8px",
-              background: useRegex ? "#58a6ff" : "transparent",
-              border: "1px solid #30363d",
+              background: useRegex ? "var(--console-code-link)" : "transparent",
+              border: "1px solid var(--console-code-border)",
               borderRadius: "4px",
-              color: "#f0f6fc",
+              color: useRegex ? "var(--console-code-bg)" : "var(--console-code-text)",
               cursor: "pointer",
               fontSize: "11px",
             }}
             title="Use regex"
+            aria-pressed={useRegex}
           >
             .*
           </button>
           {searchQuery && matches.length > 0 && (
             <>
-              <span style={{ color: "#8b949e", fontSize: "12px" }}>
+              <span style={{ color: "var(--console-code-muted)", fontSize: "12px" }}>
                 {currentMatchIndex + 1}/{matches.length}
               </span>
               <button
@@ -448,9 +450,9 @@ const LogViewer: React.FC<LogViewerProps> = ({
                 style={{
                   padding: "4px",
                   background: "transparent",
-                  border: "1px solid #30363d",
+                  border: "1px solid var(--console-code-border)",
                   borderRadius: "4px",
-                  color: "#f0f6fc",
+                  color: "var(--console-code-text)",
                   cursor: "pointer",
                 }}
                 title="Previous match"
@@ -462,9 +464,9 @@ const LogViewer: React.FC<LogViewerProps> = ({
                 style={{
                   padding: "4px",
                   background: "transparent",
-                  border: "1px solid #30363d",
+                  border: "1px solid var(--console-code-border)",
                   borderRadius: "4px",
-                  color: "#f0f6fc",
+                  color: "var(--console-code-text)",
                   cursor: "pointer",
                 }}
                 title="Next match"
@@ -488,18 +490,18 @@ const LogViewer: React.FC<LogViewerProps> = ({
             '"Fira Code", "JetBrains Mono", "Cascadia Code", "SF Mono", "Monaco", "Inconsolata", "Roboto Mono", "Source Code Pro", monospace',
           fontSize: "14px",
           lineHeight: "1.5",
-          color: "#f0f6fc",
+          color: "var(--console-code-text)",
           whiteSpace: "pre-wrap",
           wordBreak: "break-word",
         }}
       >
         {logs.length === 0 && connectionStatus === "connected" && (
-          <div style={{ color: "#8b949e", fontStyle: "italic" }}>
+          <div style={{ color: "var(--console-code-muted)", fontStyle: "italic" }}>
             Waiting for logs...
           </div>
         )}
         {logs.length === 0 && connectionStatus === "connecting" && (
-          <div style={{ color: "#8b949e", fontStyle: "italic" }}>
+          <div style={{ color: "var(--console-code-muted)", fontStyle: "italic" }}>
             Connecting to log stream...
           </div>
         )}
@@ -523,7 +525,7 @@ const LogViewer: React.FC<LogViewerProps> = ({
                         regex.test(part) ? (
                           <span
                             key={partIndex}
-                            style={{ background: "#f2cc60", color: "#0d1117" }}
+                            style={{ background: "var(--console-code-warn)", color: "var(--console-code-bg)" }}
                           >
                             {part}
                           </span>
@@ -546,7 +548,7 @@ const LogViewer: React.FC<LogViewerProps> = ({
                   data-log-index={index}
                   style={{
                     marginBottom: "2px",
-                    background: isHighlighted ? "#264f78" : "transparent",
+                    background: isHighlighted ? "var(--console-code-highlight)" : "transparent",
                     padding: isHighlighted ? "2px 4px" : "0",
                   }}
                 >

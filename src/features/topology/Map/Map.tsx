@@ -99,8 +99,8 @@ const Map: React.FC<CustomLeafletProps> = ({ collapsed }) => {
           options={selectOptions}
           setSelected={setSelectedAgentItem}
           isClearable
-          placeholder="Select an agent..."
-          className="!absolute top-3 left-16 w-[250px] z-[50] bg-white rounded shadow"
+          placeholder="Select an Edgelet..."
+          className="!absolute top-3 left-16 w-[250px] z-[50] bg-ds-surface-raised rounded shadow"
         />
       </div>
 

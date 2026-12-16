@@ -5,6 +5,7 @@ import {
   isTerminalViewportMeasurable,
   resizeControlPayload,
   takeExecStatusNotice,
+  execStatusLabel,
 } from "./terminalSession";
 
 describe("terminal session geometry", () => {
@@ -58,8 +59,23 @@ describe("terminal session geometry", () => {
   it("opens only http and https links", () => {
     expect(isSafeTerminalLink("https://example.com/docs")).toBe(true);
     expect(isSafeTerminalLink("http://10.0.0.8:8080")).toBe(true);
+    // eslint-disable-next-line no-script-url -- the test checks that script URLs are refused
     expect(isSafeTerminalLink("javascript:alert(1)")).toBe(false);
     expect(isSafeTerminalLink("file:///etc/passwd")).toBe(false);
     expect(isSafeTerminalLink("not a url")).toBe(false);
+  });
+});
+
+describe("execStatusLabel", () => {
+  it("shows Edgelet wording for controller notices", () => {
+    expect(
+      execStatusLabel(
+        "Waiting for agent connection. Interactive exec will begin once the agent connects.",
+      ),
+    ).toContain("Edgelet");
+    expect(execStatusLabel("Agent connected. Interactive exec is ready.")).toBe(
+      "Edgelet connected. Interactive exec is ready.",
+    );
+    expect(execStatusLabel("other")).toBe("other");
   });
 });

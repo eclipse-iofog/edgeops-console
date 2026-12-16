@@ -40,7 +40,7 @@ const CustomActionModal = ({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black/50 z-[110]" />
+          <div className="fixed inset-0 bg-[var(--console-scrim)] z-[110]" />
         </Transition.Child>
 
         {/* Centered panel */}
@@ -54,7 +54,7 @@ const CustomActionModal = ({
             leaveFrom="scale-100 opacity-100"
             leaveTo="scale-95 opacity-0"
           >
-            <Dialog.Panel className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded bg-white text-black shadow-xl p-6 relative">
+            <Dialog.Panel className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded bg-ds-surface-raised text-ds-text shadow-xl p-6 relative">
               {/* Title & Close Icon */}
               {(title || onCancel) && (
                 <div className="flex justify-between items-start mb-4">
@@ -66,7 +66,7 @@ const CustomActionModal = ({
                   {onCancel && (
                     <button
                       onClick={onCancel}
-                      className="text-gray-500 hover:text-gray-800 transition"
+                      className="text-ds-text-subtle hover:text-ds-text transition"
                     >
                       <CloseOutlinedIcon fontSize="small" />
                     </button>
@@ -83,7 +83,7 @@ const CustomActionModal = ({
                   {onCancel && (
                     <button
                       onClick={onCancel}
-                      className="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded"
+                      className="px-4 py-2 border border-ds-border-strong bg-transparent text-ds-text hover:bg-ds-surface-raised rounded"
                     >
                       {cancelLabel}
                     </button>
@@ -94,8 +94,8 @@ const CustomActionModal = ({
                       className={`px-4 py-2 ${
                         confirmColor
                           ? `bg-${confirmColor}-600 hover:bg-${confirmColor}-700`
-                          : "bg-red-600 hover:bg-red-700"
-                      } text-white rounded`}
+                          : "bg-ds-error hover:bg-ds-error/90"
+                      } text-ds-text-on-brand rounded`}
                     >
                       {confirmLabel}
                     </button>

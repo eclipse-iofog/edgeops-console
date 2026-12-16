@@ -1,25 +1,31 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import {
-  Settings as MiscellaneousServicesIcon,
   LogOut as ExitToAppIcon,
   LayoutDashboard as DashboardIcon,
   ChevronLeft as ChevronLeftSharp,
   ChevronRight as ChevronRightSharp,
-  Network as Hub,
-  Database as StorageRounded,
-  Layers as LayersRounded,
   Calendar as EventIcon,
   SlidersHorizontal as TuneIcon,
-  ShieldCheck as AccessControlIcon,
-  Waypoints as MessageBusIcon,
   UserCircle as UserCircleIcon,
-  Users as UsersIcon,
+  X as CloseIcon,
+  Sun as SunIcon,
+  Moon as MoonIcon,
 } from "lucide-react";
 
 import { getApiV3BaseUrl } from "@/auth/api";
-import { LOGO_ALT_TEXT, sidebarLogomark, DOCS_URL, GITHUB_URL, LICENSE_URL } from "@/config/distribution";
-import { getRouteTitle,
+import {
+  COPYRIGHT_HOLDER,
+  COPYRIGHT_URL,
+  DOCS_URL,
+  GITHUB_URL,
+  LICENSE_URL,
+  LOGO_ALT_TEXT,
+  PRODUCT_NAME,
+  sidebarLogomark,
+} from "@/config/distribution";
+import {
+  getRouteTitle,
   getSidebarGroupPaths,
   SIDEBAR_ACCOUNT_STANDALONE_PATH,
   SIDEBAR_BOTTOM_PATHS,
@@ -30,6 +36,9 @@ import { getRouteTitle,
 import { useWorkbench } from "@/app/providers";
 import { buildResourceSearch } from "@/components/ui/ResourceLink";
 import SidebarNavButton from "./SidebarNavButton";
+import { useColorTheme } from "@/hooks/useColorTheme";
+import PlatformIcon from "@/components/ui/PlatformIcon";
+import { GROUP_ICONS } from "@/config/routeIcons";
 import SidebarNavGroup from "./SidebarNavGroup";
 import SidebarNavItem from "./SidebarNavItem";
 import {
@@ -51,27 +60,35 @@ type AppSidebarProps = {
   controllerVersion?: string;
   consoleVersion?: string;
   accessToken?: string;
+  /** "rail" sits beside the content; "drawer" is the phone overlay. */
+  variant?: "rail" | "drawer";
+  onClose?: () => void;
 };
 
-const SIDEBAR_GROUP_ICONS: Record<
-  SidebarNavGroupDef["id"],
-  React.ReactNode
-> = {
-  nodes: <StorageRounded size={18} />,
-  workloads: <LayersRounded size={18} />,
-  config: <MiscellaneousServicesIcon size={18} />,
-  network: <Hub size={18} />,
-  messagebus: <MessageBusIcon size={18} />,
-  "access-control": <AccessControlIcon size={18} />,
-  iam: <UsersIcon size={18} />,
-};
+const SIDEBAR_GROUP_ICONS: Record<SidebarNavGroupDef["id"], React.ReactNode> =
+  Object.fromEntries(
+    Object.entries(GROUP_ICONS).map(([id, name]) => [
+      id,
+      <PlatformIcon key={id} name={name} size={24} />,
+    ]),
+  ) as Record<SidebarNavGroupDef["id"], React.ReactNode>;
 
 const SIDEBAR_STANDALONE_ICONS: Partial<Record<string, React.ReactNode>> = {
-  "/dashboard": <DashboardIcon size={18} />,
-  "/events": <EventIcon size={18} />,
-  "/config/pollingSettings": <TuneIcon size={18} />,
-  [SIDEBAR_ACCOUNT_STANDALONE_PATH]: <UserCircleIcon size={18} />,
+  "/dashboard": <DashboardIcon size={20} strokeWidth={1.5} />,
+  "/events": <EventIcon size={20} strokeWidth={1.5} />,
+  "/config/pollingSettings": <TuneIcon size={20} strokeWidth={1.5} />,
+  [SIDEBAR_ACCOUNT_STANDALONE_PATH]: (
+    <UserCircleIcon size={20} strokeWidth={1.5} />
+  ),
 };
+
+/** Shows a version as "v1.2.3", whether or not the source already has the "v". */
+export function formatVersion(version: string): string {
+  return `v${version.trim().replace(/^v/i, "")}`;
+}
+
+const footerLinkClass =
+  "text-ds-text-muted underline underline-offset-2 hover:text-ds-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-focus";
 
 function shouldRenderSidebarGroup(
   group: SidebarNavGroupDef,
@@ -101,9 +118,14 @@ export default function AppSidebar({
   controllerVersion,
   consoleVersion,
   accessToken,
+  variant = "rail",
+  onClose,
 }: AppSidebarProps) {
+  const isDrawer = variant === "drawer";
   const { openTab, getActiveTab } = useWorkbench();
   const activePath = getActiveTab()?.path ?? null;
+  const [colorTheme, setColorTheme] = useColorTheme();
+  const nextTheme = colorTheme === "dark" ? "light" : "dark";
 
   const handleNavigate = (path: string, options?: { pinned?: boolean }) => {
     openTab({
@@ -111,6 +133,7 @@ export default function AppSidebar({
       title: getRouteTitle(path),
       pinned: options?.pinned,
     });
+    onClose?.();
   };
 
   const handleOpenApi = () => {
@@ -123,37 +146,66 @@ export default function AppSidebar({
       title: getRouteTitle("/api"),
       pinned: true,
     });
+    onClose?.();
   };
 
   return (
     <aside
-      ref={sidebarRef}
+      ref={isDrawer ? undefined : (sidebarRef as React.Ref<HTMLElement>)}
+      id={isDrawer ? "app-sidebar-drawer" : undefined}
+      aria-label={isDrawer ? "Menu" : undefined}
       style={{
         width: collapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH_EXPANDED,
       }}
       className={[
-        "h-screen shrink-0 flex flex-col overflow-hidden bg-gray-900 border-r border-gray-500",
-        "transition-[width] duration-200 ease-in-out",
+        "h-screen shrink-0 flex flex-col overflow-hidden bg-ds-bg-subtle border-r border-ds-border",
+        isDrawer
+          ? "fixed inset-y-0 left-0 z-50 max-w-[85vw] shadow-[var(--ds-shadow-overlay)]"
+          : "transition-[width] duration-200 ease-in-out",
       ].join(" ")}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
+      onMouseEnter={isDrawer ? undefined : onMouseEnter}
+      onMouseLeave={isDrawer ? undefined : onMouseLeave}
     >
-      <div className="flex justify-center py-4">
+      <div className="flex h-16 shrink-0 items-center justify-between gap-2 px-5">
         <NavLink
           to="/dashboard"
+          aria-label={`${PRODUCT_NAME} home`}
+          className={[
+            "flex items-center gap-2 rounded-ds-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-focus",
+            collapsed ? "mx-auto" : "",
+          ].join(" ")}
           onClick={(event) => {
             event.preventDefault();
             onReturnHome();
             handleNavigate("/dashboard");
           }}
         >
-          <img src={sidebarLogomark} className="w-7 mt-2" alt={LOGO_ALT_TEXT} />
+          <img
+            src={sidebarLogomark(colorTheme)}
+            className="size-6 shrink-0"
+            alt={LOGO_ALT_TEXT}
+          />
+          {!collapsed ? (
+            <span className="truncate text-sm font-semibold tracking-tight text-ds-text">
+              {PRODUCT_NAME}
+            </span>
+          ) : null}
         </NavLink>
+        {isDrawer ? (
+          <button
+            type="button"
+            className="ds-btn ds-btn--ghost ds-btn--sm"
+            aria-label="Close menu"
+            onClick={onClose}
+          >
+            <CloseIcon size={20} strokeWidth={1.5} />
+          </button>
+        ) : null}
       </div>
 
       <nav
         aria-label="Main navigation"
-        className="sidebar-nav-scroll flex-1 overflow-y-auto overflow-x-hidden border-t border-gray-500 px-2 py-2"
+        className="sidebar-nav-scroll flex-1 overflow-y-auto overflow-x-hidden border-t border-ds-border px-3 py-3"
       >
         <div className="flex flex-col gap-0.5">
           {SIDEBAR_TOP_PATHS.map((path) => (
@@ -220,74 +272,113 @@ export default function AppSidebar({
           ))}
 
           <SidebarNavButton
-            icon={<ExitToAppIcon size={18} />}
+            icon={
+              nextTheme === "light" ? (
+                <SunIcon size={20} strokeWidth={1.5} />
+              ) : (
+                <MoonIcon size={20} strokeWidth={1.5} />
+              )
+            }
+            collapsed={collapsed}
+            onClick={() => setColorTheme(nextTheme)}
+          >
+            {nextTheme === "light" ? "Light theme" : "Dark theme"}
+          </SidebarNavButton>
+
+          <SidebarNavButton
+            icon={<ExitToAppIcon size={20} strokeWidth={1.5} />}
             collapsed={collapsed}
             onClick={() => {
               void onLogout();
             }}
           >
-            Logout
+            Sign out
           </SidebarNavButton>
         </div>
       </nav>
 
-      <div className="flex flex-col gap-3 px-3 py-4 border-t border-gray-500">
-        <button
-          type="button"
-          className="w-full text-xs bg-gray-700 text-white py-2 rounded hover:bg-gray-600 transition flex items-center justify-center"
-          onClick={onTogglePin}
-        >
-          {!collapsed ? (
-            <span className="mr-2">{isPinned ? "Unpin Sidebar" : "Pin Sidebar"}</span>
-          ) : null}
-          {isPinned ? (
-            <ChevronLeftSharp size={18} />
-          ) : (
-            <ChevronRightSharp size={18} />
-          )}
-        </button>
+      <div className="flex flex-col gap-3 border-t border-ds-border px-3 py-4">
+        {isDrawer ? null : (
+          <button
+            type="button"
+            className="ds-btn ds-btn--secondary ds-btn--sm w-full"
+            aria-pressed={isPinned}
+            title={
+              collapsed
+                ? isPinned
+                  ? "Unpin sidebar"
+                  : "Pin sidebar"
+                : undefined
+            }
+            onClick={onTogglePin}
+          >
+            {!collapsed ? (
+              <span>{isPinned ? "Unpin sidebar" : "Pin sidebar"}</span>
+            ) : null}
+            {isPinned ? (
+              <ChevronLeftSharp size={16} strokeWidth={1.5} />
+            ) : (
+              <ChevronRightSharp size={16} strokeWidth={1.5} />
+            )}
+          </button>
+        )}
 
         {!collapsed ? (
           <>
-            <div className="flex justify-center items-center text-white text-xs space-x-8">
-              <span
-                className="cursor-pointer underline"
-                onClick={() => window.open(DOCS_URL, "_blank")}
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs">
+              <a
+                className={footerLinkClass}
+                href={DOCS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Docs
-              </span>
-              <span
-                className="cursor-pointer underline"
-                onClick={() => window.open(GITHUB_URL, "_blank")}
+              </a>
+              <a
+                className={footerLinkClass}
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 GitHub
-              </span>
-              <span
-                className="cursor-pointer underline underline-offset-2"
+              </a>
+              <button
+                type="button"
+                className={footerLinkClass}
                 onClick={handleOpenApi}
               >
                 API
-              </span>
-              <span
-                className="cursor-pointer underline"
-                onClick={() => window.open(LICENSE_URL, "_blank")}
+              </button>
+              <a
+                className={footerLinkClass}
+                href={LICENSE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 License
-              </span>
+              </a>
             </div>
 
-            <div className="text-white text-xs text-center">
-              <p>Controller v{controllerVersion}</p>
-              <p>EdgeOps Console v{consoleVersion}</p>
+            <div className="text-center font-mono text-xs leading-5 text-ds-text-subtle">
+              {controllerVersion ? (
+                <p>Controller {formatVersion(controllerVersion)}</p>
+              ) : null}
+              {consoleVersion ? (
+                <p>
+                  {PRODUCT_NAME} {formatVersion(consoleVersion)}
+                </p>
+              ) : null}
             </div>
           </>
         ) : null}
-        <span
-          className="text-white text-xs text-center cursor-pointer"
-          onClick={() => window.open("https://datasance.com/", "_blank")}
+        <a
+          className="text-center text-xs text-ds-text-subtle hover:text-ds-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-focus"
+          href={COPYRIGHT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          © {new Date().getFullYear()} Datasance
-        </span>
+          © {new Date().getFullYear()} {COPYRIGHT_HOLDER}
+        </a>
       </div>
     </aside>
   );

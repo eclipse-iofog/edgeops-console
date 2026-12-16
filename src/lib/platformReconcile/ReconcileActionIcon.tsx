@@ -19,7 +19,7 @@ const ReconcileActionIcon: React.FC<ReconcileActionIconProps> = ({
       type="button"
       onClick={onRetry}
       disabled={retrying}
-      className="inline-flex items-center justify-center rounded p-0.5 text-amber-400 hover:text-amber-300 hover:bg-gray-700/60 disabled:opacity-50"
+      className="inline-flex items-center justify-center rounded p-0.5 text-ds-warning hover:text-ds-warning hover:bg-ds-surface-raised/60 disabled:opacity-50"
       title={title}
       aria-label={title}
     >

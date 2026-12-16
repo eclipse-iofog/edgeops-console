@@ -51,6 +51,17 @@ const EXEC_STATUS_NOTICES = [
   "Agent connected. Interactive exec is ready.",
 ] as const;
 
+const EXEC_STATUS_LABELS: Record<string, string> = {
+  [EXEC_STATUS_NOTICES[0]]:
+    "Waiting for the Edgelet to connect. Interactive exec starts once it connects.",
+  [EXEC_STATUS_NOTICES[1]]: "Edgelet connected. Interactive exec is ready.",
+};
+
+/** UI text for a controller status sentence (the Controller still says "agent"). */
+export function execStatusLabel(status: string): string {
+  return EXEC_STATUS_LABELS[status] ?? status;
+}
+
 /** Pull controller status sentences out of a PTY chunk. The rest stays raw. */
 export function takeExecStatusNotice(bytes: Uint8Array): {
   status: string | null;

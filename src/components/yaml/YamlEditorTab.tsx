@@ -1,7 +1,7 @@
 import React from "react";
 import AceEditor from "react-ace";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 
 interface YamlEditorTabProps {
@@ -14,7 +14,7 @@ const YamlEditorTab: React.FC<YamlEditorTabProps> = ({ content, onChange }) => {
     <AceEditor
       setOptions={{ useWorker: false, tabSize: 2 }}
       mode="yaml"
-      theme="tomorrow"
+      theme="tomorrow_night"
       value={content}
       showPrintMargin={false}
       onLoad={function (editor) {

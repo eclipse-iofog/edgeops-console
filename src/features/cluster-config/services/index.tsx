@@ -23,11 +23,28 @@ import {
   ReconcileActionControl,
 } from "@/lib/platformReconcile";
 
+/** Tag chips for the services table. */
+function renderTags(tags: any) {
+  if (!tags) return "N/A";
+  const tagArray = Array.isArray(tags) ? tags : [tags];
+  if (tagArray.length === 0) return "N/A";
+
+  return (
+    <div className="flex flex-wrap gap-1">
+      {tagArray.map((tag: string, index: number) => (
+        <span
+          key={index}
+          className="inline-block bg-ds-brand text-ds-text-on-brand text-xs px-2 py-1 rounded"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function Services() {
-  const {
-    items: services,
-    loading: listLoading,
-  } = useResourceList("services");
+  const { items: services, loading: listLoading } = useResourceList("services");
   const servicesStore = useResourceStore("services");
   const [detailFetching, setDetailFetching] = useState(false);
   const { request } = React.useContext(ControllerContext);
@@ -48,7 +65,7 @@ function Services() {
     }
   };
 
-  const handleCopyEndpoint = async (endpoint: string) => {
+  const handleCopyEndpoint = useCallback(async (endpoint: string) => {
     try {
       await navigator.clipboard.writeText(endpoint);
       setCopiedEndpoint(endpoint);
@@ -56,46 +73,32 @@ function Services() {
     } catch (err) {
       console.error("Failed to copy:", err);
     }
-  };
+  }, []);
 
-  const renderServiceEndpoint = (endpoint: string) => {
-    if (!endpoint || endpoint === "-") return <span>-</span>;
+  const renderServiceEndpoint = useCallback(
+    (endpoint: string) => {
+      if (!endpoint || endpoint === "-") return <span>-</span>;
 
-    return (
-      <div className="flex items-center space-x-2">
-        <span className="text-blue-400">{endpoint}</span>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            handleCopyEndpoint(endpoint);
-          }}
-          className="text-gray-300 hover:text-white"
-          title={copiedEndpoint === endpoint ? "Copied!" : "Copy to clipboard"}
-        >
-          {copiedEndpoint === endpoint ? <CheckIcon /> : <FileCopyIcon />}
-        </button>
-      </div>
-    );
-  };
-
-  const renderTags = (tags: any) => {
-    if (!tags) return "N/A";
-    const tagArray = Array.isArray(tags) ? tags : [tags];
-    if (tagArray.length === 0) return "N/A";
-
-    return (
-      <div className="flex flex-wrap gap-1">
-        {tagArray.map((tag: string, index: number) => (
-          <span
-            key={index}
-            className="inline-block bg-blue-600 text-white text-xs px-2 py-1 rounded"
+      return (
+        <div className="flex items-center space-x-2">
+          <span className="text-ds-link">{endpoint}</span>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              handleCopyEndpoint(endpoint);
+            }}
+            className="text-ds-text-muted hover:text-ds-text"
+            title={
+              copiedEndpoint === endpoint ? "Copied!" : "Copy to clipboard"
+            }
           >
-            {tag}
-          </span>
-        ))}
-      </div>
-    );
-  };
+            {copiedEndpoint === endpoint ? <CheckIcon /> : <FileCopyIcon />}
+          </button>
+        </div>
+      );
+    },
+    [copiedEndpoint, handleCopyEndpoint],
+  );
 
   useEffect(() => {
     if (serviceName && services) {
@@ -325,7 +328,7 @@ function Services() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -371,116 +374,119 @@ function Services() {
 
   const slideOverFields = useMemo(
     () => [
-    {
-      label: "Service Details",
-      render: () => "",
-      isSectionHeader: true,
-    },
-    {
-      label: "Name",
-      render: (row: any) => row.name || "N/A",
-    },
-    {
-      label: "Tags",
-      render: (row: any) => renderTags(row.tags),
-    },
-    {
-      label: "Type",
-      render: (row: any) => row.type || "N/A",
-    },
-    {
-      label: "Resource",
-      render: (row: any) => {
-        if (!row.resource) return <span className="text-gray-400">N/A</span>;
+      {
+        label: "Service Details",
+        render: () => "",
+        isSectionHeader: true,
+      },
+      {
+        label: "Name",
+        render: (row: any) => row.name || "N/A",
+      },
+      {
+        label: "Tags",
+        render: (row: any) => renderTags(row.tags),
+      },
+      {
+        label: "Type",
+        render: (row: any) => row.type || "N/A",
+      },
+      {
+        label: "Resource",
+        render: (row: any) => {
+          if (!row.resource)
+            return <span className="text-ds-text-muted">N/A</span>;
 
-        if (row.type === "agent") {
-          return (
-            <ResourceLink path="/nodes/list" query={{ agentId: row.resource }}>
-              {row.resource}
-            </ResourceLink>
-          );
-        } else if (row.type === "microservice") {
-          return (
-            <ResourceLink
-              path="/Workloads/MicroservicesList"
-              query={{ microserviceId: row.resource }}
-            >
-              {row.resource}
-            </ResourceLink>
-          );
-        } else {
-          return <span>{row.resource}</span>;
-        }
+          if (row.type === "agent") {
+            return (
+              <ResourceLink
+                path="/nodes/list"
+                query={{ agentId: row.resource }}
+              >
+                {row.resource}
+              </ResourceLink>
+            );
+          } else if (row.type === "microservice") {
+            return (
+              <ResourceLink
+                path="/Workloads/MicroservicesList"
+                query={{ microserviceId: row.resource }}
+              >
+                {row.resource}
+              </ResourceLink>
+            );
+          } else {
+            return <span>{row.resource}</span>;
+          }
+        },
       },
-    },
-    {
-      label: "Target Port",
-      render: (row: any) => row.targetPort || "N/A",
-    },
-    {
-      label: "Bridge Port",
-      render: (row: any) => row.bridgePort || "N/A",
-    },
-    {
-      label: "Default Bridge",
-      render: (row: any) => row.defaultBridge || "N/A",
-    },
-    {
-      label: "K8s Type",
-      render: (row: any) => row.k8sType || "N/A",
-    },
-    {
-      label: "Service Endpoint",
-      render: (row: any) => renderServiceEndpoint(row.serviceEndpoint),
-    },
-    {
-      label: "Service Port",
-      render: (row: any) => row.servicePort || "N/A",
-    },
-    {
-      label: "Hub provisioning",
-      render: () => "",
-      isSectionHeader: true,
-    },
-    {
-      label: "Manual sync",
-      render: () => (
-        <ReconcileActionControl
-          onReconcile={handleReconcileService}
-          spinning={isProvisioningPending(provisioningStatus)}
-          reconciling={reconciling}
-          title="Re-runs hub connector, listener, and Kubernetes service setup."
-          label="Sync now"
-        />
-      ),
-    },
-    {
-      label: "Hub status",
-      render: (row: any) =>
-        row.provisioningStatus ? (
-          <ProvisioningStatusBadge status={row.provisioningStatus} />
-        ) : (
-          "N/A"
+      {
+        label: "Target Port",
+        render: (row: any) => row.targetPort || "N/A",
+      },
+      {
+        label: "Bridge Port",
+        render: (row: any) => row.bridgePort || "N/A",
+      },
+      {
+        label: "Default Bridge",
+        render: (row: any) => row.defaultBridge || "N/A",
+      },
+      {
+        label: "K8s Type",
+        render: (row: any) => row.k8sType || "N/A",
+      },
+      {
+        label: "Service Endpoint",
+        render: (row: any) => renderServiceEndpoint(row.serviceEndpoint),
+      },
+      {
+        label: "Service Port",
+        render: (row: any) => row.servicePort || "N/A",
+      },
+      {
+        label: "Hub provisioning",
+        render: () => "",
+        isSectionHeader: true,
+      },
+      {
+        label: "Manual sync",
+        render: () => (
+          <ReconcileActionControl
+            onReconcile={handleReconcileService}
+            spinning={isProvisioningPending(provisioningStatus)}
+            reconciling={reconciling}
+            title="Re-runs hub connector, listener, and Kubernetes service setup."
+            label="Sync now"
+          />
         ),
-    },
-    {
-      label: "Provisioning Error",
-      render: (row: any) => {
-        if (!row.provisioningError) return "N/A";
-        return (
-          <span className="text-red-300 whitespace-pre-wrap break-words">
-            {row.provisioningError}
-          </span>
-        );
       },
-    },
-  ],
+      {
+        label: "Hub status",
+        render: (row: any) =>
+          row.provisioningStatus ? (
+            <ProvisioningStatusBadge status={row.provisioningStatus} />
+          ) : (
+            "N/A"
+          ),
+      },
+      {
+        label: "Provisioning Error",
+        render: (row: any) => {
+          if (!row.provisioningError) return "N/A";
+          return (
+            <span className="text-ds-error whitespace-pre-wrap break-words">
+              {row.provisioningError}
+            </span>
+          );
+        },
+      },
+    ],
     [
       provisioningStatus,
       reconciling,
       handleReconcileService,
       renderServiceEndpoint,
-      renderTags,
     ],
   );
 
@@ -492,14 +498,14 @@ function Services() {
             open={true}
             message="Fetching Service Details"
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Services
             </h1>
 

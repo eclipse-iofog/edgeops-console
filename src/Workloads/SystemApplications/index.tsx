@@ -15,11 +15,12 @@ import {
 import lget from "lodash/get";
 import yaml from "js-yaml";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
-import { getTextColor } from "../../lib/formatting";
+import { badgeClassForColor } from "@/lib/constants/Enums/statusBadge";
 import { useLocation } from "react-router-dom";
 import ResourceLink from "@/components/ui/ResourceLink";
 import { useTerminal } from "@/app/providers";
 import { useUnifiedYamlUpload } from "../../hooks/useUnifiedYamlUpload";
+import { formatStatusLabel } from "@/lib/formatting/statusLabel";
 
 function SystemApplicationList() {
   const applicationPatchWarning =
@@ -286,7 +287,7 @@ function SystemApplicationList() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -305,16 +306,11 @@ function SystemApplicationList() {
           ? StatusType.ACTIVE
           : StatusType.INACTIVE;
         const bgColor = StatusColor[statusKey] ?? "#9CA3AF";
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
-            {row.isActivated ? "ACTIVE" : "INACTIVE"}
+            {row.isActivated ? "Active" : "Inactive"}
           </span>
         );
       },
@@ -344,16 +340,11 @@ function SystemApplicationList() {
           ? StatusType.ACTIVE
           : StatusType.INACTIVE;
         const bgColor = StatusColor[statusKey] ?? "#9CA3AF";
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
-            {row.isActivated ? "ACTIVE" : "INACTIVE"}
+            {row.isActivated ? "Active" : "Inactive"}
           </span>
         );
       },
@@ -362,13 +353,9 @@ function SystemApplicationList() {
       label: "System",
       render: (row: any) => (
         <span
-          className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${
-            row.isSystem
-              ? "bg-blue-100 text-blue-800"
-              : "bg-gray-200 text-gray-700"
-          }`}
+          className={row.isSystem ? "ds-badge ds-badge--info" : "ds-badge"}
         >
-          {row.isSystem ? "SYSTEM" : "USER"}
+          {row.isSystem ? "System" : "User"}
         </span>
       ),
     },
@@ -380,7 +367,7 @@ function SystemApplicationList() {
         return (
           <>
             {formatDistanceToNow(date, { addSuffix: true })} <br />
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-ds-text-muted">
               {format(date, "PPpp")}
             </span>
           </>
@@ -395,7 +382,7 @@ function SystemApplicationList() {
         return (
           <>
             {formatDistanceToNow(date, { addSuffix: true })} <br />
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-ds-text-muted">
               {format(date, "PPpp")}
             </span>
           </>
@@ -420,21 +407,21 @@ function SystemApplicationList() {
           (natsRuleId !== undefined && natsRuleId !== null);
 
         if (!hasNatsConfig) {
-          return <div className="text-sm text-gray-400">No NATS config.</div>;
+          return <div className="text-sm text-ds-text-muted">No NATS config.</div>;
         }
 
         return (
-          <div className="rounded-md border border-gray-700 bg-gray-800/40 p-3">
+          <div className="rounded-md border border-ds-border bg-ds-surface/40 p-3">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="text-xs text-gray-400">Access</span>
+              <span className="text-xs text-ds-text-muted">Access</span>
               <span
-                className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${
+                className={
                   natsAccess === true
-                    ? "bg-emerald-600/30 text-emerald-300"
+                    ? "ds-badge ds-badge--success"
                     : natsAccess === false
-                      ? "bg-red-600/30 text-red-300"
-                      : "bg-gray-600/40 text-gray-300"
-                }`}
+                      ? "ds-badge ds-badge--error"
+                      : "ds-badge"
+                }
               >
                 {natsAccess === undefined
                   ? "N/A"
@@ -444,7 +431,7 @@ function SystemApplicationList() {
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-gray-400">Rule</span>
+              <span className="text-xs text-ds-text-muted">Rule</span>
               <span className="text-sm font-medium break-all">
                 {natsRule ? (
                   <ResourceLink
@@ -477,7 +464,7 @@ function SystemApplicationList() {
 
         if (!Array.isArray(microservices) || microservices.length === 0) {
           return (
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-ds-text-muted">
               No microservices available.
             </div>
           );
@@ -501,7 +488,7 @@ function SystemApplicationList() {
             header: "Name",
             render: (row: any) => {
               if (!row?.name)
-                return <span className="text-gray-400">No name</span>;
+                return <span className="text-ds-text-muted">No name</span>;
               return (
                 <ResourceLink
                   path="/Workloads/SystemMicroservicesList"
@@ -516,15 +503,15 @@ function SystemApplicationList() {
             key: "status",
             header: "Status",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.status}</span>
+              <span className="text-ds-text">{formatStatusLabel(row.status)}</span>
             ),
           },
           {
             key: "agent",
-            header: "Agent",
+            header: "Edgelet",
             render: (row: any) => {
               if (!row?.name)
-                return <span className="text-gray-400">No name</span>;
+                return <span className="text-ds-text-muted">No name</span>;
               return (
                 <ResourceLink path="/nodes/list" query={{ agentId: row.agentId }}>
                   {row.agent}
@@ -536,7 +523,7 @@ function SystemApplicationList() {
             key: "ports",
             header: "Ports",
             formatter: ({ row }: any) => (
-              <span className="text-white whitespace-pre-wrap break-words">
+              <span className="text-ds-text whitespace-pre-wrap break-words">
                 {row.ports}
               </span>
             ),
@@ -555,8 +542,8 @@ function SystemApplicationList() {
   ];
 
   return (
-    <div className=" bg-gray-900 text-white p-4">
-      <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+    <div className=" bg-ds-bg text-ds-text p-4">
+      <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
         System Application List
       </h1>
 
@@ -610,10 +597,10 @@ function SystemApplicationList() {
         open={showStartStopConfirmModal}
         onCancel={() => setShowStartStopConfirmModal(false)}
         onConfirm={handleStartStop}
-        title={`${!selectedApplication?.isActivated ? "ACTIVE" : "INACTIVE"} ${selectedApplication?.name}`}
+        title={`${!selectedApplication?.isActivated ? "Activate" : "Deactivate"} ${selectedApplication?.name}`}
         message={`This action will ${!selectedApplication?.isActivated ? "start" : "stop"} the application. This is not reversible.`}
         cancelLabel={"Cancel"}
-        confirmLabel={`${!selectedApplication?.isActivated ? "ACTIVE" : "INACTIVE"}`}
+        confirmLabel={!selectedApplication?.isActivated ? "Activate" : "Deactivate"}
       />
     </div>
   );

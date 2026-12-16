@@ -57,7 +57,7 @@ describe("DeployMicroserviceTemplate", () => {
     fireEvent.change(screen.getByDisplayValue("Select an application"), {
       target: { value: "test-app" },
     });
-    fireEvent.change(screen.getByDisplayValue("Select an agent"), {
+    fireEvent.change(screen.getByDisplayValue("Select an Edgelet"), {
       target: { value: "edge-node-1" },
     });
     fireEvent.change(screen.getByPlaceholderText("Default: llama-7b"), {
@@ -123,7 +123,7 @@ describe("DeployMicroserviceTemplate", () => {
     fireEvent.change(screen.getByDisplayValue("Select an application"), {
       target: { value: "test-app" },
     });
-    fireEvent.change(screen.getByDisplayValue("Select an agent"), {
+    fireEvent.change(screen.getByDisplayValue("Select an Edgelet"), {
       target: { value: "edge-node-1" },
     });
     fireEvent.change(screen.getByDisplayValue("Default: true"), {

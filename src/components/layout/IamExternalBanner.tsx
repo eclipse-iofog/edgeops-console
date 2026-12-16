@@ -14,7 +14,7 @@ export default function IamExternalBanner() {
   return (
     <div
       role="status"
-      className="mb-4 rounded-md border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100"
+      className="mb-4 rounded-ds-md border border-ds-warning bg-ds-warning-bg px-4 py-3 text-sm text-ds-text"
     >
       Identity is managed by an external provider. User and group administration
       is not available in the viewer.

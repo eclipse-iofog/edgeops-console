@@ -70,7 +70,7 @@ const ExecConfigModal: React.FC<ExecConfigModalProps> = ({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black/50 z-[110]" />
+          <div className="fixed inset-0 bg-[var(--console-scrim)] z-[110]" />
         </Transition.Child>
 
         <div className="fixed inset-0 flex items-center justify-center p-4 z-[110]">
@@ -83,20 +83,22 @@ const ExecConfigModal: React.FC<ExecConfigModalProps> = ({
             leaveFrom="scale-100 opacity-100"
             leaveTo="scale-95 opacity-0"
           >
-            <Dialog.Panel className="w-full max-w-md rounded bg-white text-black shadow-xl p-6 relative">
+            <Dialog.Panel className="w-full max-w-md rounded bg-ds-surface-raised text-ds-text shadow-xl p-6 relative">
               <div className="flex justify-between items-start mb-4">
                 <Dialog.Title className="text-xl font-semibold">
                   Configure Exec Session
                 </Dialog.Title>
                 <button
                   onClick={onClose}
-                  className="text-gray-500 hover:text-gray-800 transition"
+                  type="button"
+                  aria-label="Close"
+                  className="text-ds-text-subtle hover:text-ds-text transition"
                 >
                   <CloseOutlinedIcon fontSize="small" />
                 </button>
               </div>
 
-              <div className="mb-4 text-sm text-gray-600">
+              <div className="mb-4 text-sm text-ds-text-subtle">
                 Managing exec session for: <strong>{nodeName}</strong>
               </div>
 
@@ -144,15 +146,15 @@ const ExecConfigModal: React.FC<ExecConfigModalProps> = ({
                       onChange={(e) => setImage(e.target.value)}
                       placeholder="e.g., ghcr.io/datasance/debugger:latest"
                       className={`w-full px-3 py-2 border rounded ${
-                        errors.image ? "border-red-500" : "border-gray-300"
+                        errors.image ? "border-ds-error" : "border-ds-border-input"
                       }`}
                     />
                     {errors.image && (
-                      <p className="text-red-500 text-xs mt-1">
+                      <p className="text-ds-error text-xs mt-1">
                         {errors.image}
                       </p>
                     )}
-                    <p className="text-gray-500 text-xs mt-1">
+                    <p className="text-ds-text-subtle text-xs mt-1">
                       Leave empty to use default debugger image
                     </p>
                   </div>
@@ -162,16 +164,18 @@ const ExecConfigModal: React.FC<ExecConfigModalProps> = ({
               <div className="flex justify-end space-x-2">
                 <button
                   onClick={onClose}
-                  className="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded"
+                  type="button"
+                  aria-label="Close"
+                  className="px-4 py-2 border border-ds-border-strong bg-transparent text-ds-text hover:bg-ds-surface-raised rounded"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleConfirm}
-                  className={`px-4 py-2 rounded text-white ${
+                  className={`px-4 py-2 rounded text-ds-text-on-brand ${
                     action === "enable"
-                      ? "bg-blue-600 hover:bg-blue-700"
-                      : "bg-red-600 hover:bg-red-700"
+                      ? "bg-ds-brand hover:bg-ds-brand/90"
+                      : "bg-ds-error hover:bg-ds-error/90"
                   }`}
                 >
                   {action === "enable" ? "Enable" : "Disable"}

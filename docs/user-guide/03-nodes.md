@@ -1,30 +1,36 @@
+---
+title: Nodes
+description: EdgeOps Console pages for Edgelet nodes, including the list, map, mesh graph, and the shared detail panel.
+audience: operator
+---
+
 # Nodes
 
-The Nodes group is how you see edgelets (compute nodes) and how they connect.
+The Nodes group is how you see Edgelet nodes and how they connect. Declare a node as `kind: Agent`. See [Edgelet node management](https://docs.datasance.com/get-started/edgelet-nodes/introduction).
 
 | Page | Address | Use it to |
 | --- | --- | --- |
-| Edgelet List | `/#/nodes/list` | Scan every edgelet and open its detail panel |
-| Edgelet Map | `/#/nodes/Map` | See edgelets that reported a location |
+| Edgelet List | `/#/nodes/list` | Scan every Edgelet node and open its detail panel |
+| Edgelet Map | `/#/nodes/Map` | See Edgelet nodes that reported a location |
 | Mesh Graph | `/#/nodes/mesh-graph` | See router and NATS links |
 
-The agent detail panel is the same on the list, the map, and the mesh graph. It is documented once, after the three pages.
+The detail panel is the same on the list, the map, and the mesh graph. It is documented once, after the three pages. The panel title is the Edgelet node name, or **Agent Details**.
 
 ## Edgelet List
 
-![Edgelet List](./images/nodes-list.png)
+![Edgelet List](images/nodes-list.png)
 
-The page title is **Edgelet List**. The table lists every edgelet. System edgelets sort first, then names alphabetically. The list refreshes on the main polling interval.
+The page title is **Edgelet List**. The table lists every Edgelet node. System Edgelet nodes sort first, then names alphabetically. The list refreshes on the main polling interval.
 
 ### Toolbar
 
-Search, plus the YAML dropzone. An uploaded `Agent` document updates that edgelet and the list picks it up on the next poll. There is no Create button on this page; new edgelets join by provisioning, and existing ones are edited from the detail panel or by YAML.
+Search, plus the YAML dropzone. An uploaded `Agent` document updates that Edgelet node, and the list picks it up on the next poll. There is no Create button on this page. New Edgelet nodes join by provisioning. Existing ones are edited from the detail panel or by YAML.
 
 ### Table
 
 | Column | What it shows |
 | --- | --- |
-| Name | Edgelet name. This is the link that opens the detail panel. |
+| Name | Edgelet node name. This is the link that opens the detail panel. |
 | Status | Daemon status pill. An amber triangle means a CPU, memory, or disk limit violation. Hover the triangle for `Limit violation: …`. |
 | Host | Host name, or the IP address when the host name is empty |
 | Host OS | Operating system |
@@ -39,27 +45,27 @@ Search, plus the YAML dropzone. An uploaded `Agent` document updates that edgele
 | Host Disk (FS) | Host filesystem disk bar |
 | Version | Edgelet version string |
 
-![Name link](./images/nodes-list-name-link.png)
+![Name link](images/nodes-list-name-link.png)
 
-Click **Name**. A link from another page that uses `?agentId=` opens the same panel when that edgelet is in the list.
+Click **Name**. A link from another page that uses `?agentId=` opens the same panel when that Edgelet node is in the list.
 
 Host metric bars are inventory. They are not an Edge Guard attestation. The detail panel says this in a footnote.
 
 ## Edgelet Map
 
-![Edgelet Map](./images/nodes-map.png)
+![Edgelet Map](images/nodes-map.png)
 
-**Edgelet Map** plots edgelets that have latitude and longitude. Edgelets without coordinates are absent from the map and from the selector.
+**Edgelet Map** plots Edgelet nodes that have latitude and longitude. Edgelet nodes without coordinates are absent from the map and from the selector.
 
 ### What you can do
 
-- **Select an agent...** chooses an edgelet, flies the map to it, and opens the agent detail panel. Clear the selector to dismiss that choice.
+- **Select an agent...** chooses an Edgelet node, flies the map to it, and opens the detail panel. Clear the selector to dismiss that choice.
 - Scroll to zoom. Drag to pan. The map opens framed on all markers, or on the Controller location when no markers have coordinates.
 - Click a marker to select it and zoom in. A card at the bottom shows the name, ID, and location.
-- **Detail** on that card opens the agent detail panel. Clicking the marker alone does not.
+- **Detail** on that card opens the detail panel. Clicking the marker alone does not.
 - **Reset map view** (bottom-right) frames the markers again.
 
-![Marker card](./images/nodes-map-marker-card.png)
+![Marker card](images/nodes-map-marker-card.png)
 
 Marker color:
 
@@ -74,15 +80,14 @@ There is no YAML dropzone on the map.
 
 ## Mesh Graph
 
-![Mesh Graph, Router](./images/nodes-mesh-router.png)
+![Mesh Graph, Router](images/nodes-mesh-router.png)
 
-![Mesh Graph, Message Fabric](./images/nodes-mesh-nats.png)
-
+![Mesh Graph, Message Fabric](images/nodes-mesh-nats.png)
 
 **Mesh Graph** draws how nodes connect. It has two layers:
 
-- **Router** — interior routers, edge routers, and hubs.
-- **Message Fabric** — NATS servers, leaves, and hubs.
+- **Router.** Interior routers, edge routers, and hubs.
+- **Message Fabric.** NATS servers, leaves, and hubs.
 
 The subtitle shows `{n} nodes · {n} connections`, and the control-plane name when the summary includes one. **Refresh** reloads the summary and the active layer. A layer that is reloading shows **Refreshing…**.
 
@@ -90,33 +95,34 @@ The graph does not use the main list poll. Use **Refresh**, or leave and come ba
 
 ### Filters
 
-![Mesh filters](./images/nodes-mesh-filters.png)
-
+![Mesh filters](images/nodes-mesh-filters.png)
 
 Each layer keeps its own filters.
 
 - Role counts, from the full layer, sit on the first row.
-- **{n} degraded** counts topology nodes tied to an edgelet whose daemon is not Running. Otherwise the line says **All agents running**.
+- `{n} degraded` counts topology nodes tied to an Edgelet node whose daemon is not Running. Otherwise the line says **All agents running**.
 - **Neighborhood focus** means a node is selected and the graph highlights its neighborhood. **Survey mode · select a node to focus** means nothing is selected.
 - The legend names link colors:
   - Router: **Interior ↔ Interior**, **Edge → Interior**, **Interior → Hub**, **Edge → Hub**
-  - Message Fabric: **Leaf ↔ Server**, **Server ↔ Server**, **Server ↔ Hub**, **Leaf → Hub**
+  - Message Fabric: **Cluster** and **Leaf**
 - Role chips toggle which roles stay visible. Router roles are **default**, **edge**, and **interior**. Message Fabric roles are **hub**, **leaf**, and **server**.
 - **Type fog name, press Space or Enter…** adds a fog-name badge. Matching is a case-insensitive prefix of the fog name or the display name.
 - **Focus** (crosshair) centers the graph on the fog-name matches.
 - **Reset view** clears the selection and the filters.
 - **Clear filters** clears filters and leaves the selection behavior to reset separately when you use that control.
-- The count line reads **Showing {visible} / {total} nodes · {connections} connections**.
+- The count line reads **Showing `{visible}` / `{total}` nodes · `{connections}` connections**.
 
 If nothing matches, the canvas says **No nodes match the current filters.** A failed load shows the error and **Retry**.
 
 ### The canvas
 
-Nodes show an icon, a title, and a role badge. A node tied to an edgelet also has a health dot: green when Running, amber for any other daemon status, gray when status is unknown. Zoomed in far enough, the host line appears under the title. The zoom label in the corner reads **Free drag · overview**, **standard**, or **detail**.
+Nodes show an icon, a title, and a role badge. A node tied to an Edgelet node also has a health dot: green when Running, amber for any other daemon status, gray when status is unknown. Zoomed in far enough, the host line appears under the title. The zoom label in the corner reads **Free drag · overview**, **standard**, or **detail**.
 
 Spoke nodes can collapse into a group (a users icon, **Click to expand**, and the upstream name). Click the group to expand it and focus that upstream node.
 
 Edges are bundled and colored by the legend. When you select or hover a node, the path toward the hub animates.
+
+On the Message Fabric layer, the hub and the servers sit together in one box labelled **Cluster**. When the cluster has a JetStream domain, the box also shows **JetStream Domain:** and the domain name. Each leaf that connects to the cluster has one line onto the box. Leaves that connect through other leaves hang underneath as a tree. When you hover, select or search for a node, the cluster stays lit and the whole chain to it stays visible.
 
 You can:
 
@@ -128,17 +134,16 @@ You can:
 
 ### Which panel opens
 
-| The node has an edgelet id | Panel |
+| The node has an Edgelet node id | Panel |
 | --- | --- |
-| Yes | The full agent detail panel |
+| Yes | The full Edgelet node detail panel |
 | No | The topology node panel |
 
 #### Topology node panel
 
-![Topology node panel](./images/nodes-mesh-topology-slideover.png)
+![Topology node panel](images/nodes-mesh-topology-slideover.png)
 
-
-Title is the display name, or **Topology Node**. While the detail is loading, the title is **Loading…**. The header has a close icon and no other actions.
+Title is the display name, or **Topology Node**. While the detail is loading, the title is **Loading…**. The header has ![Close icon](images/icons/close.svg) and no other actions.
 
 | Field | Meaning |
 | --- | --- |
@@ -148,53 +153,52 @@ Title is the display name, or **Topology Node**. While the detail is loading, th
 | Deployment | Where this node is deployed |
 | Host | Host, or **N/A** |
 | Connections | `{n} upstream · {n} downstream` |
-| Agent | When the node is tied to an edgelet: a link to Edgelet List that opens that agent. The label is the fog name, or the id. |
+| Agent | When the node is tied to an Edgelet node: a link to Edgelet List that opens that node. The label is the fog name, or the id. |
 
 Router nodes can also show **Messaging port**, **Edge router port**, and **Inter-router port**.
 
-Message Fabric nodes can also show **Server port**, **Leaf port**, **Cluster port**, **MQTT port**, **HTTP port**, **JS storage**, and **JS memory store**.
+Message Fabric nodes can also show **JetStream domain**, **Server port**, **Leaf port**, **Cluster port**, **MQTT port**, **HTTP port**, **JS storage**, and **JS memory store**.
 
-![Neighborhood focus](./images/nodes-mesh-focus.png)
+![Neighborhood focus](images/nodes-mesh-focus.png)
 
+## Edgelet node detail panel
 
-## Agent detail panel
+Opened from Edgelet List, Edgelet Map (**Detail** or the selector), and Mesh Graph (a node that has an Edgelet node). The panel loads the full record when it opens, then keeps refreshing.
 
-Opened from Edgelet List, Edgelet Map (**Detail** or the selector), and Mesh Graph (a node that has an edgelet). The panel loads the full edgelet record when it opens, then keeps refreshing.
+![Edgelet node detail panel](images/nodes-agent-slideover.png)
 
-![Agent detail panel](./images/nodes-agent-slideover.png)
-
-Title is the edgelet name, or **Agent Details**.
+Title is the Edgelet node name, or **Agent Details**.
 
 ### Header icons
 
 | Icon | Name | What happens |
 | --- | --- | --- |
-| Terminal | Terminal | If the daemon is not running, an error toast appears and nothing opens. If it is running, **Configure Exec Session** opens. |
-| Document | Logs | **Configure Log Viewing**, then a log stream for this edgelet. |
-| Key | Provision Key | **Provision Key - {name}**. |
-| Broom | Clean | Confirm prune. |
-| Pencil | Edit | YAML tab titled `AgentConfig YAML: {name}`. Save updates the edgelet. |
-| Up/down arrows | Version change | **Version Change**. |
-| Circular arrow | Restart | Confirm, then reboot the edgelet. |
-| Trash | Delete | Confirm, then delete the edgelet. |
-| X | Close | Closes the panel. |
+| ![Terminal icon](images/icons/terminal.svg) | Terminal | If the daemon is not running, an error toast appears and nothing opens. If it is running, **Configure Exec Session** opens. |
+| ![Logs icon](images/icons/logs.svg) | Logs | **Configure Log Viewing**, then a log stream for this Edgelet node. |
+| ![Provision Key icon](images/icons/provision-key.svg) | Provision Key | **Provision Key** for this Edgelet node. |
+| ![Clean icon](images/icons/clean.svg) | Clean | Confirm prune. |
+| ![Edit icon](images/icons/edit.svg) | Edit | YAML tab titled `AgentConfig YAML:` plus the node name. Save updates the Edgelet node. |
+| ![Version change icon](images/icons/version-change.svg) | Version change | **Version Change**. |
+| ![Restart icon](images/icons/restart.svg) | Restart | Confirm, then reboot the Edgelet node. |
+| ![Delete icon](images/icons/delete.svg) | Delete | Confirm, then delete the Edgelet node. |
+| ![Close icon](images/icons/close.svg) | Close | Closes the panel. |
 
-These icons stay available on system and controller edgelets. Delete and version change add a stronger warning for those nodes. Attach, Detach, Publish, Start, and Stop are not on this panel.
+These icons stay available on system and controller Edgelet nodes. Delete and version change add a stronger warning for those nodes. Attach, Detach, Publish, Start, and Stop are not on this panel.
 
 ### Fields
 
 Sections, in order:
 
-1. Identity and health — uuid, **Status**, **Manual sync**, **Setup status**, **Last Error**, **Generation**, **Last Transition**, **Conditions**, **Security Status**, **Security Violation Info**, **Warning Message**, **Last Active**, **Description**, **Up Time**
+1. Identity and health: uuid, **Status**, **Manual sync**, **Setup status**, **Last Error**, **Generation**, **Last Transition**, **Conditions**, **Security Status**, **Security Violation Info**, **Warning Message**, **Last Active**, **Description**, **Up Time**
 2. **Platform infrastructure** continues those platform fields where the layout groups them
-3. **Agent Details** — **Host**, **Version**, **Mode** (`System` or `Node`), **Deployment Type**, **Container Engine**, **Architecture**, **IP Address**, **IP Address External**, **Tags**, **Created**
-4. **Host** — **Logical CPUs**, **Host OS**, **OS version**, **Kernel** (Linux only; otherwise **N/A**), **Host CPU usage**, **Host memory**, **Host disk (FS)**. Footnote: *Host fields are informational inventory, not Edge Guard attestation.*
-5. **Edgelet stack** — **Edgelet CPU usage**, **CPU violation**, **Edgelet memory usage**, **Memory violation**, **Data directory**, **Data directory path**, **Disk violation**. Footnote: *Data directory usage is Edgelet policy storage, not the host filesystem totals above.*
+3. **Agent Details**: **Host**, **Version**, **Mode** (`System` or `Node`), **Deployment Type**, **Container Engine**, **Architecture**, **IP Address**, **IP Address External**, **Tags**, **Created**
+4. **Host**: **Logical CPUs**, **Host OS**, **OS version**, **Kernel** (Linux only; otherwise **N/A**), **Host CPU usage**, **Host memory**, **Host disk (FS)**. Footnote: *Host fields are informational inventory, not Edge Guard attestation.*
+5. **Edgelet stack**: **Edgelet CPU usage**, **CPU violation**, **Edgelet memory usage**, **Memory violation**, **Data directory**, **Data directory path**, **Disk violation**. Footnote: *Data directory usage is Edgelet policy storage, not the host filesystem totals above.*
 6. **Volume Mounts**
 7. **Applied Runtime Classes**
 8. **AI model status**
 9. **AI Knowledge status**
-10. **Status** (runtime) — **Available Runtimes**, **Available CDI devices**, **Runtime Agent Phase**, **Control Plane Quiesced**, **GPS Status**, **Is Ready To Rollback**, **Is Ready To Upgrade**, **Last Status Time**
+10. **Status** (runtime): **Available Runtimes**, **Available CDI devices**, **Runtime Agent Phase**, **Control Plane Quiesced**, **GPS Status**, **Is Ready To Rollback**, **Is Ready To Upgrade**, **Last Status Time**
 11. **Applications**
 12. **Microservices**
 13. **System Applications**
@@ -204,9 +208,9 @@ Sections, in order:
 
 ### Linked tables
 
-![Linked resources](./images/nodes-agent-slideover-links.png)
+![Linked resources](images/nodes-agent-slideover-links.png)
 
-Empty sections say **No volume mounts…**, **No microservices available.**, or **No {resource} found for this agent.**
+Empty sections say **No volume mounts…**, **No microservices available.**, or **No resource found for this Edgelet node.**
 
 | Section | Columns | Blue links open |
 | --- | --- | --- |
@@ -221,37 +225,39 @@ Empty sections say **No volume mounts…**, **No microservices available.**, or 
 
 Ports in the microservice tables render as `internal:external/protocol`.
 
+Models and knowledge are declared in [Models and knowledge](https://docs.datasance.com/get-started/workloads/models-and-knowledge). Volume mounts, config maps, and secrets are declared in [Config, secrets, and volumes](https://docs.datasance.com/get-started/workloads/config). Runtime classes are declared in [Runtime classes](https://docs.datasance.com/learn/config/runtime-classes).
+
 ### Dialogs
 
-![Provision key](./images/nodes-provision-key.png)
+![Provision key](images/nodes-provision-key.png)
 
-**Provision Key - {name}** loads the key, then shows:
+**Provision Key** for the Edgelet node loads the key, then shows:
 
 - **Expiration Time**
 - **Provision Key** with copy
 - **CA Certificate (Base64)** with copy, masked until revealed
-- **Provision Commands** — hidden until you reveal them. The commands configure the edgelet and run provision.
+- **Provision Commands**, hidden until you reveal them. The commands configure the Edgelet node and run provision.
 
 Close dismisses the dialog.
 
-![Version change](./images/nodes-version-change.png)
+![Version change](images/nodes-version-change.png)
 
-**Version Change** shows the current version. A critical edgelet (system, or one hosting the controller microservice) shows an extra warning. If neither upgrade nor rollback is ready, the dialog says so and both choices stay disabled with `(not ready)`.
+**Version Change** shows the current version. A critical Edgelet node (system, or one hosting the controller microservice) shows an extra warning. If neither upgrade nor rollback is ready, the dialog says so and both choices stay disabled with `(not ready)`.
 
 - **Command:** Upgrade or Rollback
 - **Target version (optional)**, placeholder `e.g. v1.0.0`
 - **Continue** opens a second confirm titled **Confirm version change**, with **Upgrade** or **Rollback**
 
-![Exec session](./images/nodes-exec-config.png)
+![Exec session](images/nodes-exec-config.png)
 
 **Configure Exec Session**
 
 - **Action:** Enable Exec Session or Disable Exec Session
-- **Debugger Image (optional)** when enabling, placeholder `e.g., ghcr.io/datasance/debugger:latest`
+- **Debugger Image (optional)** when enabling, placeholder `e.g., <registry>/debugger:latest`
 
-Enable starts a bottom-drawer tab **Agent Shell: {name}**. Disable ends the exec session.
+Enable starts a bottom-drawer tab **Agent Shell:** plus the node name. Disable ends the exec session. The drawer is described in [Console shell](01-console-shell.md#bottom-drawer).
 
-![Log config](./images/nodes-log-config.png)
+![Log config](images/nodes-log-config.png)
 
 **Configure Log Viewing**
 
@@ -261,10 +267,10 @@ Enable starts a bottom-drawer tab **Agent Shell: {name}**. Disable ends the exec
 - Presets: **Last 100 lines**, **Last 1000 lines**, **Last hour**, **All logs**
 - **View Logs** opens the stream in the bottom drawer
 
-**Restart {name}** — *This action will restart the agent node.* Confirm with **Restart**.
+**Restart** for the node uses the message *This action will restart the agent node.* Confirm with **Restart**.
 
-**Pruning Agent {name}** — confirms removal of unused images and local AI models and knowledge on that node. Fleet-managed copies are not removed. Confirm with **Prune**.
+**Pruning Agent** confirms removal of unused images and local AI models and knowledge on that node. Fleet-managed copies are not removed. Confirm with **Prune**.
 
-**Deleting Agent {name}** — warns that the edgelet and the microservices and applications on it will be removed. A system or controller edgelet adds: *Warning: This is a system or controller agent…* Confirm with **Delete**.
+**Deleting Agent** warns that the Edgelet node and the microservices and applications on it will be removed. A system or controller Edgelet node adds: *Warning: This is a system or controller agent…* Confirm with **Delete**.
 
 **Sync now** does not use that confirm dialog. It re-applies platform configuration and then refreshes the panel.

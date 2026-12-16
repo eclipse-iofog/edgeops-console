@@ -1,0 +1,22 @@
+contract: 1
+component: edgeops-console
+title: EdgeOps Console
+# The user guide is a learning-path page set: it keeps its docs-site URLs under Get started.
+# Number prefixes (01-) order the chapters on GitHub and are left out of the URL.
+# user-guide/README.md is the chapter list for GitHub readers; the site sidebar replaces it.
+sections:
+  - title: EdgeOps Console
+    route: /get-started/edgeops-console
+    index: user-guide/01-console-shell.md
+    pages:
+      - user-guide/02-overview.md
+      - user-guide/03-nodes.md
+      - user-guide/04-workloads.md
+      - user-guide/05-catalog-and-templates.md
+      - user-guide/06-configuration.md
+      - user-guide/07-network.md
+      - user-guide/08-message-bus.md
+      - user-guide/09-access-control.md
+      - user-guide/10-identity.md
+      - user-guide/11-events.md
+      - user-guide/12-yaml-uploader.md

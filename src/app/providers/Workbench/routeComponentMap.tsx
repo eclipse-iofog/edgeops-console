@@ -1,9 +1,8 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { Navigate, Route } from "react-router-dom";
 
 import ForcePasswordChangePage from "@/auth/ForcePasswordChangePage";
 import Dashboard from "@/Dashboard";
-import SwaggerDoc from "@/swagger/SwaggerDoc";
 import NodesList from "@/Nodes/List";
 import MicroservicesList from "@/Workloads/Microservices";
 import SystemMicroservicesList from "@/Workloads/SystemMicroservices";
@@ -36,6 +35,17 @@ import Users from "@/MessageBus/Users";
 import IdentityUsersList from "@/Identity/Users";
 import IdentityGroupsList from "@/Identity/Groups";
 import IdentityAccountPage from "@/Identity/Account";
+
+// The API reference pulls in a large bundle, so it loads only when opened.
+const SwaggerDocPage = lazy(() => import("@/swagger/SwaggerDoc"));
+
+function SwaggerDoc() {
+  return (
+    <Suspense fallback={null}>
+      <SwaggerDocPage />
+    </Suspense>
+  );
+}
 
 type RouteMapOptions = {
   collapsed: boolean;

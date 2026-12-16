@@ -1,3 +1,9 @@
+---
+title: Access control
+description: EdgeOps Console pages for roles, role bindings, service accounts, and NATS account and user rules.
+audience: operator
+---
+
 # Access control
 
 Access Control is always in the sidebar. It is role-based access for the Controller API, plus the NATS rules that applications and microservices reference.
@@ -12,13 +18,13 @@ Access Control is always in the sidebar. It is role-based access for the Control
 
 Every page has Search and the YAML dropzone. Click the name to open the detail panel. Roles, role bindings, and service accounts refresh the open panel. The two NATS rule panels show the row you clicked and do not poll.
 
-Application **NATS Config** links to an account rule. Microservice **NATS Config** links to a user rule. Both use `ruleName`.
+Application **NATS Config** links to an account rule. Microservice **NATS Config** links to a user rule. Both use `ruleName`. Issued credentials are on [Message bus](08-message-bus.md).
 
 ## Roles
 
-![Roles](./images/access-roles.png)
+![Roles](images/access-roles.png)
 
-A role is a set of API rules: which resource types, and which verbs, a subject may use.
+A role is a set of API rules: which resource types, and which verbs, a subject may use. How a role is declared: [Roles](https://docs.datasance.com/learn/access-control/roles).
 
 | Column | What it shows |
 | --- | --- |
@@ -29,15 +35,15 @@ Loading overlay: **Fetching Role Details**.
 
 ### Role detail panel
 
-![Role detail](./images/access-role-slideover.png)
+![Role detail](images/access-role-slideover.png)
 
 Title is the role name, or **Role Details**.
 
 | Icon | Name | What happens |
 | --- | --- | --- |
-| Pencil | Edit | Role YAML in the bottom drawer. Save updates the role. |
-| Trash | Delete | **Deleting Role {name}**. The message warns about role bindings that still point at it. |
-| X | Close | Closes the panel. |
+| ![Edit icon](images/icons/edit.svg) | Edit | Role YAML in the bottom drawer. Save updates the role. |
+| ![Delete icon](images/icons/delete.svg) | Delete | **Deleting Role** plus the name. The message warns about role bindings that still point at it. |
+| ![Close icon](images/icons/close.svg) | Close | Closes the panel. |
 
 **Role Details:** **Name**.
 
@@ -45,9 +51,9 @@ Title is the role name, or **Role Details**.
 
 ## Role Bindings
 
-![Role bindings](./images/access-rolebindings.png)
+![Role bindings](images/access-rolebindings.png)
 
-A role binding grants a role to subjects (users, groups, or service accounts).
+A role binding grants a role to subjects (users, groups, or service accounts). How a binding is declared: [Role bindings](https://docs.datasance.com/learn/access-control/role-bindings).
 
 | Column | What it shows |
 | --- | --- |
@@ -63,9 +69,9 @@ Title is the binding name.
 
 | Icon | Name | What happens |
 | --- | --- | --- |
-| Pencil | Edit | Role binding YAML. |
-| Trash | Delete | **Deleting RoleBinding {name}**. |
-| X | Close | Closes the panel. |
+| ![Edit icon](images/icons/edit.svg) | Edit | Role binding YAML. |
+| ![Delete icon](images/icons/delete.svg) | Delete | **Deleting RoleBinding** plus the name. |
+| ![Close icon](images/icons/close.svg) | Close | Closes the panel. |
 
 **RoleBinding Details:** **Name**.
 
@@ -75,9 +81,9 @@ Title is the binding name.
 
 ## Service Accounts
 
-![Service accounts](./images/access-serviceaccounts.png)
+![Service accounts](images/access-serviceaccounts.png)
 
-A service account belongs to an application and points at a role. Microservices can mount that identity. The mount itself shows up on the microservice as a volume of type `serviceAccount`, which the console does not let you delete.
+A service account belongs to an application and points at a role. Microservices can mount that identity. The mount itself shows up on the microservice as a volume of type `serviceAccount`, which the console does not let you delete. How a service account is declared: [Service accounts](https://docs.datasance.com/learn/access-control/service-accounts).
 
 | Column | What it shows |
 | --- | --- |
@@ -91,21 +97,21 @@ Loading overlay: **Fetching ServiceAccount Details**.
 
 ### Service account detail panel
 
-Title is `{application} / {name}`, or **ServiceAccount Details**.
+Title is the application, a slash, and the name, or **ServiceAccount Details**.
 
 | Icon | Name | What happens |
 | --- | --- | --- |
-| Pencil | Edit | Service account YAML. |
-| Trash | Delete | **Deleting ServiceAccount {name}**. |
-| X | Close | Closes the panel. |
+| ![Edit icon](images/icons/edit.svg) | Edit | Service account YAML. |
+| ![Delete icon](images/icons/delete.svg) | Delete | **Deleting ServiceAccount** plus the name. |
+| ![Close icon](images/icons/close.svg) | Close | Closes the panel. |
 
 Fields: **Application**, **Name**, then **Role Reference** (kind, name, API group) or **No role reference defined**.
 
 ## NATS Account Rules
 
-![NATS account rules](./images/access-nats-account-rules.png)
+![NATS account rules](images/access-nats-account-rules.png)
 
-An account rule is the policy applied when the platform ensures a NATS account for an application. Applications link to a rule by name from their NATS config.
+An account rule is the policy applied when the platform ensures a NATS account for an application. Applications link to a rule by name from their NATS config. How a rule is declared: [NATS account rules](https://docs.datasance.com/learn/message-bus/account-rules).
 
 | Column | What it shows |
 | --- | --- |
@@ -119,9 +125,9 @@ Loading overlay on the list: **Fetching NATS Account Rules**. The panel uses the
 
 | Icon | Name | What happens |
 | --- | --- | --- |
-| Pencil | Edit | Rule YAML. |
-| Trash | Delete | **Deleting NATS Account Rule {name}**. Hidden for the built-in rules below. |
-| X | Close | Closes the panel. |
+| ![Edit icon](images/icons/edit.svg) | Edit | Rule YAML. |
+| ![Delete icon](images/icons/delete.svg) | Delete | **Deleting NATS Account Rule** plus the name. Hidden for the built-in rules below. |
+| ![Close icon](images/icons/close.svg) | Close | Closes the panel. |
 
 Fields: **Name**, **System**, **Description**, and **Rule Spec** (the rule JSON).
 
@@ -132,9 +138,9 @@ Delete is unavailable for:
 
 ## NATS User Rules
 
-![NATS user rules](./images/access-nats-user-rules.png)
+![NATS user rules](images/access-nats-user-rules.png)
 
-Same layout as account rules, for the policy applied to NATS users and MQTT bearers. Microservice NATS config links here.
+Same layout as account rules, for the policy applied to NATS users and MQTT bearers. Microservice NATS config links here. How a rule is declared: [NATS user rules](https://docs.datasance.com/learn/message-bus/user-rules).
 
 | Column | What it shows |
 | --- | --- |
@@ -144,7 +150,7 @@ Same layout as account rules, for the policy applied to NATS users and MQTT bear
 
 ### User rule detail panel
 
-Icons match account rules: **Edit**, **Delete** (hidden for built-in rules), **Close**.
+Icons match account rules: Edit, Delete (hidden for built-in rules), Close.
 
 Fields: **Name**, **System**, **Description**, **Rule Spec**.
 

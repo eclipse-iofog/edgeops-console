@@ -66,13 +66,13 @@ const RegistryCaTextBox: React.FC<Props> = ({ data }) => {
         readOnly
         value={trimmedDisplayValue}
         rows={rows}
-        className="w-full resize-none px-4 py-2 pr-20 border border-gray-300 rounded-md bg-gray-800 text-white placeholder-gray-400 focus:outline-none break-words whitespace-pre-wrap text-sm"
+        className="w-full resize-none px-4 py-2 pr-20 border border-ds-border-input rounded-md bg-ds-surface text-ds-text placeholder-ds-text-subtle focus:outline-none break-words whitespace-pre-wrap text-sm"
         style={{ wordBreak: "break-word", height: "auto", overflow: "hidden" }}
       />
 
       <button
         onClick={() => setVisible(!visible)}
-        className="absolute top-2 right-12 sm:top-1/2 sm:-translate-y-1/2 text-gray-300 hover:text-white bg-gray-800"
+        className="absolute top-2 right-12 sm:top-1/2 sm:-translate-y-1/2 text-ds-text-muted hover:text-ds-text bg-ds-surface"
         title="Toggle visibility"
       >
         {visible ? <VisibilityOffIcon /> : <VisibilityIcon />}
@@ -80,7 +80,7 @@ const RegistryCaTextBox: React.FC<Props> = ({ data }) => {
 
       <button
         onClick={handleCopy}
-        className="absolute top-2 right-2 sm:top-1/2 sm:-translate-y-1/2 text-gray-300 hover:text-white bg-gray-800"
+        className="absolute top-2 right-2 sm:top-1/2 sm:-translate-y-1/2 text-ds-text-muted hover:text-ds-text bg-ds-surface"
         title={copied ? "Copied!" : "Copy to clipboard"}
       >
         {copied ? <CheckIcon /> : <FileCopyIcon />}

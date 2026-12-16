@@ -8,7 +8,7 @@ import {
 
 function crashText(value: string) {
   return (
-    <span className="text-white whitespace-pre-wrap break-words" title={value}>
+    <span className="text-ds-text whitespace-pre-wrap break-words" title={value}>
       {value}
     </span>
   );
@@ -27,7 +27,7 @@ export function microserviceCrashSlideoverFields(row: any) {
       render: (data: any) => {
         const current = readMicroserviceCrashStatus(data?.status);
         return (
-          <span className="text-red-300 whitespace-pre-wrap break-words">
+          <span className="text-ds-error whitespace-pre-wrap break-words">
             {current.errorMessage}
           </span>
         );

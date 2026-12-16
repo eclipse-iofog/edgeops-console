@@ -159,8 +159,8 @@ function Users() {
   const filterButtonClass = (current: AppFilter, target: AppFilter) =>
     `px-2 py-1 text-xs rounded border ${
       current === target
-        ? "bg-blue-600 border-blue-500 text-white"
-        : "bg-gray-800 border-gray-600 text-gray-200 hover:bg-gray-700"
+        ? "bg-ds-brand border-ds-focus text-ds-text-on-brand"
+        : "bg-ds-surface border-ds-border-strong text-ds-text-on-brand hover:bg-ds-surface-raised"
     }`;
 
   useEffect(() => {
@@ -399,7 +399,7 @@ function Users() {
       header: "Name",
       render: (row: NatsUser) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => {
             setSelectedUser(row);
             setCredsBase64(null);
@@ -457,7 +457,7 @@ function Users() {
       render: () => (
         <div className="space-y-2">
           <button
-            className="px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-xs"
+            className="px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-700 text-ds-text text-xs"
             onClick={() =>
               fetchCreds(selectedUser?.name, appNameForUser(selectedUser!))
             }
@@ -467,7 +467,7 @@ function Users() {
           {credsBase64 ? (
             <CryptoTextBox data={credsBase64} mode="encrypted" />
           ) : (
-            <pre className="text-xs text-gray-400 bg-gray-800 p-3 rounded border border-gray-700">
+            <pre className="text-xs text-ds-text-muted bg-ds-surface p-3 rounded border border-ds-border">
               No creds loaded
             </pre>
           )}
@@ -484,7 +484,7 @@ function Users() {
       isFullSection: true,
       render: () => (
         <button
-          className="px-3 py-2 rounded bg-red-600 hover:bg-red-700 text-white text-sm"
+          className="px-3 py-2 rounded bg-ds-error hover:bg-ds-error/90 text-ds-text-on-brand text-sm"
           onClick={() => setShowDeleteModal(true)}
         >
           Delete {selectedUser?.isBearer ? "MQTT Bearer" : "User"}
@@ -494,14 +494,14 @@ function Users() {
   ];
 
   return (
-    <div className="bg-gray-900 text-white p-4">
-      <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+    <div className="bg-ds-bg text-ds-text p-4">
+      <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
         NATS Users
       </h1>
 
       <div className="flex flex-wrap gap-2 items-end mb-4">
         <div className="flex flex-col gap-1">
-          <label className="text-xs text-gray-300">
+          <label className="text-xs text-ds-text-muted">
             Applications (multi-select) — for Load Users
           </label>
           <div className="flex gap-1">
@@ -536,19 +536,19 @@ function Users() {
               isMulti
               isClearable
               placeholder="Search and select applications..."
-              className="bg-white rounded shadow text-sm"
+              className="bg-ds-surface-raised rounded shadow text-sm"
             />
           </div>
         </div>
         <button
-          className="px-3 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm"
+          className="px-3 py-2 rounded bg-ds-brand hover:bg-ds-brand/90 text-ds-text-on-brand text-sm"
           onClick={() => fetchUsersByApps(selectedApplications)}
           disabled={loadingUsers}
         >
           {loadingUsers ? "Loading..." : "Load Users"}
         </button>
         <button
-          className="px-3 py-2 rounded bg-gray-700 hover:bg-gray-600 text-white text-sm"
+          className="px-3 py-2 rounded bg-ds-surface-raised hover:bg-ds-surface-raised text-ds-text text-sm"
           onClick={() => {
             refreshData();
             fetchAllUsers();
@@ -557,7 +557,7 @@ function Users() {
           Refresh Data
         </button>
         <button
-          className="px-3 py-2 rounded bg-green-600 hover:bg-green-700 text-white text-sm"
+          className="px-3 py-2 rounded bg-ds-success hover:bg-ds-success/90 text-ds-text-on-brand text-sm"
           onClick={() => {
             setDraft((prev) => ({
               ...prev,
@@ -573,7 +573,7 @@ function Users() {
           Create User
         </button>
         <button
-          className="px-3 py-2 rounded bg-yellow-600 hover:bg-yellow-700 text-white text-sm"
+          className="px-3 py-2 rounded bg-ds-warning hover:bg-ds-warning/90 text-ds-text-on-brand text-sm"
           onClick={() => {
             setDraft((prev) => ({
               ...prev,
@@ -618,7 +618,7 @@ function Users() {
         onConfirm={handleDeleteUser}
         confirmLabel={deleting ? "Deleting..." : "Delete"}
         child={
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-ds-text">
             Are you sure you want to delete{" "}
             <strong>{selectedUser?.name}</strong>
             {selectedUser?.isBearer ? " (MQTT bearer user)" : ""}? This cannot
@@ -663,7 +663,7 @@ function Users() {
               }
               isClearable
               placeholder="Search and select application..."
-              className="bg-white rounded shadow text-sm"
+              className="bg-ds-surface-raised rounded shadow text-sm"
             />
             <input
               value={draft.name}
@@ -729,7 +729,7 @@ function Users() {
               }
               isClearable
               placeholder="Search and select application..."
-              className="bg-white rounded shadow text-sm"
+              className="bg-ds-surface-raised rounded shadow text-sm"
             />
             <input
               value={draft.name}

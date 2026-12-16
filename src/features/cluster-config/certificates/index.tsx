@@ -159,7 +159,7 @@ function Certificates() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -196,7 +196,7 @@ function Certificates() {
     {
       label: "Ca Name",
       render: (row: any) => {
-        if (!row.caName) return <span className="text-gray-400">N/A</span>;
+        if (!row.caName) return <span className="text-ds-text-muted">N/A</span>;
         return (
           <ResourceLink path="/config/certificates" query={{ name: row.caName }}>
             {row.caName}
@@ -232,7 +232,7 @@ function Certificates() {
         return (
           <>
             {formatDistanceToNow(date, { addSuffix: true })} <br />
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-ds-text-muted">
               {format(date, "PPpp")}
             </span>
           </>
@@ -247,7 +247,7 @@ function Certificates() {
         return (
           <>
             {formatDistanceToNow(date, { addSuffix: true })} <br />
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-ds-text-muted">
               {format(date, "PPpp")}
             </span>
           </>
@@ -287,10 +287,10 @@ function Certificates() {
               }
               return (
                 <div key={index} className="py-3 flex flex-col">
-                  <div className="text-sm font-medium text-gray-300 mb-1">
+                  <div className="text-sm font-medium text-ds-text-muted mb-1">
                     {key}:
                   </div>
-                  <div className="text-sm text-white break-all bg-gray-800 rounded px-2 py-1">
+                  <div className="text-sm text-ds-text break-all bg-ds-surface rounded px-2 py-1">
                     <CryptoTextBox data={parsed} mode={"plain"} />
                   </div>
                 </div>
@@ -310,14 +310,14 @@ function Certificates() {
             open={true}
             message="Fetching Certificates"
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Certificates
             </h1>
 
@@ -344,7 +344,7 @@ function Certificates() {
               open={loading}
               message={loadingMessage}
               spinnerSize="lg"
-              spinnerColor="text-green-500"
+              spinnerColor="text-ds-success"
               overlayOpacity={60}
             />
 

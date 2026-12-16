@@ -365,14 +365,14 @@ function IdentityUsersList() {
     }
 
     return (
-      <div className="rounded border border-gray-300 bg-gray-50 p-3">
-        <p className="text-xs font-medium text-gray-600 mb-1">{label}</p>
+      <div className="rounded border border-ds-border-input bg-ds-surface-raised p-3">
+        <p className="text-xs font-medium text-ds-text-subtle mb-1">{label}</p>
         <div className="flex items-center gap-2">
-          <code className="flex-1 break-all text-sm text-gray-900">{value}</code>
+          <code className="flex-1 break-all text-sm text-ds-text">{value}</code>
           <button
             type="button"
             onClick={() => copyValue(label, value)}
-            className="text-gray-600 hover:text-gray-900"
+            className="text-ds-text-subtle hover:text-ds-text"
             title="Copy"
           >
             {copiedField === label ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
@@ -394,7 +394,7 @@ function IdentityUsersList() {
       render: (row: IdentityUser) => (
         <button
           type="button"
-          className="cursor-pointer text-blue-400 hover:underline text-left"
+          className="cursor-pointer text-ds-link hover:underline text-left"
           onClick={() => handleRowClick(row)}
         >
           {row.email}
@@ -420,11 +420,11 @@ function IdentityUsersList() {
       header: "Bootstrap",
       render: (row: IdentityUser) =>
         row.isBootstrap ? (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-900/50 text-amber-200 border border-amber-700/50">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-ds-warning-bg text-ds-warning border border-ds-warning/40">
             Yes
           </span>
         ) : (
-          <span className="text-gray-400">—</span>
+          <span className="text-ds-text-muted">—</span>
         ),
     },
   ];
@@ -467,7 +467,7 @@ function IdentityUsersList() {
           <button
             type="button"
             onClick={openEditModal}
-            className="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm"
+            className="px-3 py-1.5 rounded bg-ds-brand hover:bg-ds-brand/90 text-ds-text-on-brand text-sm"
           >
             Edit user
           </button>
@@ -475,7 +475,7 @@ function IdentityUsersList() {
             type="button"
             onClick={handleResetPassword}
             disabled={resetting}
-            className="px-3 py-1.5 rounded bg-yellow-600 hover:bg-yellow-700 disabled:opacity-60 text-white text-sm"
+            className="px-3 py-1.5 rounded bg-ds-warning hover:bg-ds-warning/90 disabled:opacity-60 text-ds-text-on-brand text-sm"
           >
             {resetting ? "Resetting…" : "Reset password"}
           </button>
@@ -483,12 +483,12 @@ function IdentityUsersList() {
             <button
               type="button"
               onClick={() => setShowDeleteModal(true)}
-              className="px-3 py-1.5 rounded bg-red-700 hover:bg-red-800 text-white text-sm"
+              className="px-3 py-1.5 rounded bg-ds-error hover:bg-ds-error/90 text-ds-text-on-brand text-sm"
             >
               Delete user
             </button>
           ) : (
-            <span className="text-sm text-gray-400 self-center">
+            <span className="text-sm text-ds-text-muted self-center">
               Bootstrap users cannot be deleted
             </span>
           )}
@@ -499,7 +499,7 @@ function IdentityUsersList() {
 
   const userFormFields = (
     <>
-      <label className="block text-sm font-medium text-gray-700 mb-1">
+      <label className="block text-sm font-medium text-ds-text mb-1">
         Email
       </label>
       <input
@@ -513,13 +513,13 @@ function IdentityUsersList() {
       {showCreateModal ? (
         <>
           <div className="flex items-center justify-between mb-1">
-            <label className="text-sm font-medium text-gray-700">
+            <label className="text-sm font-medium text-ds-text">
               Password
             </label>
             <button
               type="button"
               onClick={handleGenerateCreatePassword}
-              className="text-xs text-blue-600 hover:text-blue-800"
+              className="text-xs text-ds-link hover:text-blue-800"
               aria-label="Generate random password"
             >
               Generate random
@@ -540,7 +540,7 @@ function IdentityUsersList() {
                   type="button"
                   onClick={() => copyValue("Create password", draft.password)}
                   disabled={!draft.password}
-                  className="text-gray-600 hover:text-gray-900 disabled:opacity-40 p-0.5"
+                  className="text-ds-text-subtle hover:text-ds-text disabled:opacity-40 p-0.5"
                   aria-label="Copy password"
                   title="Copy password"
                 >
@@ -555,7 +555,7 @@ function IdentityUsersList() {
           </div>
         </>
       ) : null}
-      <label className="block text-sm font-medium text-gray-700 mb-1">
+      <label className="block text-sm font-medium text-ds-text mb-1">
         Groups
       </label>
       <CustomSelect
@@ -569,7 +569,7 @@ function IdentityUsersList() {
           setDraft((prev) => ({ ...prev, groups: next }));
         }}
         placeholder="Select groups…"
-        className="bg-white rounded shadow text-sm"
+        className="bg-ds-surface-raised rounded shadow text-sm"
       />
     </>
   );
@@ -583,18 +583,18 @@ function IdentityUsersList() {
           open
           message="Loading users"
           spinnerSize="lg"
-          spinnerColor="text-green-500"
+          spinnerColor="text-ds-success"
           overlayOpacity={60}
         />
       ) : null}
 
-      <div className="bg-gray-900 text-white p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-gray-700 pb-2">
-          <h1 className="text-2xl font-bold text-white">Identity Users</h1>
+      <div className="bg-ds-bg text-ds-text p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-ds-border pb-2">
+          <h1 className="text-2xl font-bold text-ds-text">Identity Users</h1>
           <div className="flex gap-2">
             <button
               type="button"
-              className="px-3 py-2 rounded bg-gray-700 hover:bg-gray-600 text-white text-sm"
+              className="px-3 py-2 rounded bg-ds-surface-raised hover:bg-ds-surface-raised text-ds-text text-sm"
               onClick={() => {
                 void identityUsersStore.fetch({ silent: true });
                 void identityGroupsStore.fetch({ silent: true });
@@ -604,7 +604,7 @@ function IdentityUsersList() {
             </button>
             <button
               type="button"
-              className="px-3 py-2 rounded bg-green-600 hover:bg-green-700 text-white text-sm"
+              className="px-3 py-2 rounded bg-ds-success hover:bg-ds-success/90 text-ds-text-on-brand text-sm"
               onClick={openCreateModal}
             >
               Create user
@@ -682,7 +682,7 @@ function IdentityUsersList() {
           confirmColor="blue"
           child={
             <div className="space-y-3">
-              <p className="text-sm text-gray-700">
+              <p className="text-sm text-ds-text">
                 Share this one-time credential with the user securely. It will not
                 be shown again.
               </p>
@@ -692,7 +692,7 @@ function IdentityUsersList() {
               )}
               {renderCopyableSecret("Reset token", resetResult?.resetToken)}
               {!resetPasswordValue ? (
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-ds-text-subtle">
                   Password reset completed. No credential was returned by the
                   server.
                 </p>

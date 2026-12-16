@@ -3,7 +3,9 @@ import "./index.css";
 import App from "./App";
 import { hydrateTokensFromStorage } from "./auth/tokenStore";
 import { applyPostLogoutBootstrap, installBfcacheSessionGuard, runAuthBootstrap } from "./auth";
+import { initTheme } from "./lib/theme";
 
+initTheme();
 hydrateTokensFromStorage();
 applyPostLogoutBootstrap();
 runAuthBootstrap();

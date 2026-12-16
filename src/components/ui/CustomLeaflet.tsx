@@ -7,7 +7,7 @@ import {
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { Maximize2 as ZoomOutMap } from "lucide-react";
+import { Maximize2 as ZoomOutMap, WifiOff } from "lucide-react";
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -15,6 +15,13 @@ L.Icon.Default.mergeOptions({
   iconUrl: "",
   shadowUrl: "",
 });
+
+/** Tile errors with no tile loaded before the map counts as offline. */
+export const OFFLINE_TILE_ERRORS = 4;
+
+export function isMapOffline(tilesLoaded: number, tileErrors: number) {
+  return tilesLoaded === 0 && tileErrors >= OFFLINE_TILE_ERRORS;
+}
 
 interface MarkerData {
   id: string | number;
@@ -127,13 +134,15 @@ const CustomLeaflet: React.FC<CustomLeafletProps> = ({
   className = "",
   height = "100%",
   width = "100%",
-  tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  tileUrl = "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   attribution = "&copy; OpenStreetMap contributors",
   onMarkerAction,
   collapsed,
   selectedMarkerId,
 }) => {
   const [selectedMarker, setSelectedMarker] = useState<MarkerData | null>(null);
+  const [tileCounts, setTileCounts] = useState({ loaded: 0, errors: 0 });
+  const offline = isMapOffline(tileCounts.loaded, tileCounts.errors);
   const resolvedFallbackZoom = fallbackZoom ?? zoom;
   const resetMapViewRef = useRef<(() => void) | null>(null);
   const registerResetView = useCallback((reset: () => void) => {
@@ -246,10 +255,11 @@ const CustomLeaflet: React.FC<CustomLeafletProps> = ({
       <div className="absolute bottom-4 right-4 z-[1000]">
         <button
           onClick={handleZoomOut}
-          className="bg-gray-800 text-white rounded-full shadow-md w-10 h-10 flex items-center justify-center hover:bg-gray-700 transition"
+          className="bg-ds-surface text-ds-text border border-ds-border rounded-full shadow-md w-10 h-10 flex items-center justify-center hover:bg-ds-surface-raised transition focus-visible:outline-2 focus-visible:outline-ds-focus"
           title="Reset map view"
+          aria-label="Reset map view"
         >
-          <ZoomOutMap fontSize="medium" />
+          <ZoomOutMap size={20} strokeWidth={1.5} />
         </button>
       </div>
     );
@@ -264,7 +274,20 @@ const CustomLeaflet: React.FC<CustomLeafletProps> = ({
         className="h-full w-full rounded-xl shadow-lg z-0"
         ref={mapRef}
       >
-        <TileLayer url={tileUrl} attribution={attribution} />
+        <TileLayer
+          url={tileUrl}
+          attribution={attribution}
+          eventHandlers={{
+            tileload: () =>
+              setTileCounts((c) => (c.loaded ? c : { ...c, loaded: 1 })),
+            tileerror: () =>
+              setTileCounts((c) =>
+                c.errors >= OFFLINE_TILE_ERRORS
+                  ? c
+                  : { ...c, errors: c.errors + 1 },
+              ),
+          }}
+        />
         <MapViewController
           markers={markers}
           fallbackCenter={center}
@@ -278,8 +301,26 @@ const CustomLeaflet: React.FC<CustomLeafletProps> = ({
         <ZoomOutButton />
       </MapContainer>
 
+      {offline ? (
+        <div
+          role="status"
+          className="pointer-events-none absolute left-1/2 top-4 z-[1000] flex max-w-[90%] -translate-x-1/2 items-start gap-2 rounded-ds-md border border-ds-border bg-ds-surface-raised px-3 py-2 text-sm text-ds-text shadow-[var(--ds-shadow-overlay)]"
+        >
+          <WifiOff
+            size={16}
+            strokeWidth={1.5}
+            className="mt-0.5 shrink-0 text-ds-warning"
+            aria-hidden="true"
+          />
+          <span>
+            Map tiles can&apos;t load from OpenStreetMap. This browser may be
+            offline or on an air-gapped network. Node positions still show.
+          </span>
+        </div>
+      ) : null}
+
       {selectedMarker && (
-        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-lg rounded-lg p-4 w-[90%] max-w-md z-50 transition-all">
+        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 border border-ds-border bg-ds-surface-raised text-ds-text shadow-[var(--ds-shadow-overlay)] rounded-ds-lg p-4 w-[90%] max-w-md z-50 transition-all">
           <div className="flex justify-between items-start">
             <div>
               <h3 className="text-lg font-semibold mb-1">
@@ -292,14 +333,15 @@ const CustomLeaflet: React.FC<CustomLeafletProps> = ({
             </div>
             <button
               onClick={() => setSelectedMarker(null)}
-              className="text-gray-400 hover:text-red-500 text-xl font-bold ml-4"
+              className="text-ds-text-muted hover:text-ds-error text-xl font-bold ml-4"
+              aria-label="Close"
             >
               ×
             </button>
           </div>
           <button
             onClick={() => onMarkerAction?.(selectedMarker)}
-            className="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded transition"
+            className="mt-4 w-full bg-ds-brand hover:bg-ds-brand/90 text-ds-text-on-brand font-semibold py-2 px-4 rounded transition"
           >
             Detail
           </button>

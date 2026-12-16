@@ -25,7 +25,7 @@ type Props = {
 };
 
 const inputClassName =
-  "w-full bg-gray-900 border border-gray-600 rounded px-2 py-1.5 text-sm text-white";
+  "w-full bg-ds-bg border border-ds-border-strong rounded px-2 py-1.5 text-sm text-ds-text";
 
 function knowledgeSaveError(res: unknown): string {
   const fallback = "Failed to update AI Knowledge Catalog";
@@ -128,7 +128,7 @@ export default function MicroserviceKnowledgeEditor({
   return (
     <div className="space-y-3">
       <div>
-        <label className="block text-xs text-gray-400 mb-1">Bind path</label>
+        <label className="block text-xs text-ds-text-muted mb-1">Bind path</label>
         <input
           type="text"
           value={draft.bindPath}
@@ -140,7 +140,7 @@ export default function MicroserviceKnowledgeEditor({
         />
       </div>
       <div>
-        <label className="block text-xs text-gray-400 mb-1">Permissions</label>
+        <label className="block text-xs text-ds-text-muted mb-1">Permissions</label>
         <select
           value={draft.permissions}
           onChange={(event) =>
@@ -157,7 +157,7 @@ export default function MicroserviceKnowledgeEditor({
       </div>
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="block text-xs text-gray-400">Knowledge</label>
+          <label className="block text-xs text-ds-text-muted">Knowledge</label>
           <button
             type="button"
             onClick={() =>
@@ -166,7 +166,7 @@ export default function MicroserviceKnowledgeEditor({
                 items: [...draft.items, { name: "" }],
               })
             }
-            className="inline-flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300"
+            className="inline-flex items-center gap-1 text-xs text-ds-link hover:text-ds-link"
           >
             <Plus size={14} />
             Add
@@ -199,7 +199,7 @@ export default function MicroserviceKnowledgeEditor({
                 {item.name}
               </ResourceLink>
             ) : (
-              <span className="text-gray-500 text-xs shrink-0">—</span>
+              <span className="text-ds-text-subtle text-xs shrink-0">—</span>
             )}
             <button
               type="button"
@@ -212,7 +212,7 @@ export default function MicroserviceKnowledgeEditor({
                   items: items.length > 0 ? items : [{ name: "" }],
                 });
               }}
-              className="hover:text-red-500 shrink-0"
+              className="hover:text-ds-error shrink-0"
               title="Remove knowledge"
             >
               <Trash2 size={16} />
@@ -220,12 +220,12 @@ export default function MicroserviceKnowledgeEditor({
           </div>
         ))}
       </div>
-      <p className="text-xs text-gray-400">{KNOWLEDGE_REBUILD_HINT}</p>
+      <p className="text-xs text-ds-text-muted">{KNOWLEDGE_REBUILD_HINT}</p>
       <button
         type="button"
         onClick={handleSave}
         disabled={saving}
-        className="px-3 py-1.5 text-sm rounded bg-blue-600 hover:bg-blue-500 disabled:opacity-50"
+        className="px-3 py-1.5 text-sm rounded bg-ds-brand hover:bg-ds-brand/90 disabled:opacity-50"
       >
         {saving ? "Saving…" : "Save"}
       </button>

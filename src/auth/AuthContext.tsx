@@ -244,9 +244,7 @@ export const AuthProvider: FC<{ children: ReactNode }> = ({ children }) => {
       hasRefreshToken: refreshToken !== null,
       isLoading: false,
       initialized: true,
-      user: accessToken
-        ? { access_token: accessToken, profile }
-        : undefined,
+      user: accessToken ? { access_token: accessToken, profile } : undefined,
       logout: clearSession,
       signoutRedirect,
       hasRole: () => false,
@@ -272,9 +270,7 @@ export const AuthProvider: FC<{ children: ReactNode }> = ({ children }) => {
     ],
   );
 
-  return (
-    <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
 export function useAuth(): AuthContextValue {

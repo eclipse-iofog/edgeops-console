@@ -9,17 +9,17 @@ import {
 } from "./microserviceTemplateDeploy";
 
 const formStyles = {
-  container: "h-full flex flex-col bg-gray-800 text-white",
+  container: "h-full flex flex-col bg-ds-surface text-ds-text",
   formContent: "flex-1 overflow-y-auto p-4 space-y-2",
   formRow:
-    "flex items-center space-x-3 py-1.5 border-b border-gray-700 last:border-b-0",
-  label: "w-36 text-sm font-medium text-gray-300 flex-shrink-0",
+    "flex items-center space-x-3 py-1.5 border-b border-ds-border last:border-b-0",
+  label: "w-36 text-sm font-medium text-ds-text-muted flex-shrink-0",
   inputContainer: "w-48 flex-shrink-0",
   input:
-    "w-full px-2 py-1.5 bg-gray-700 border border-gray-600 rounded text-white text-sm placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent",
+    "w-full px-2 py-1.5 bg-ds-surface-raised border border-ds-border-strong rounded text-ds-text text-sm placeholder-ds-text-subtle focus:outline-none focus:ring-1 focus:ring-ds-focus focus:border-transparent",
   select:
-    "w-full px-2 py-1.5 bg-gray-700 border border-gray-600 rounded text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent",
-  description: "flex-1 text-xs text-gray-400 italic min-w-0",
+    "w-full px-2 py-1.5 bg-ds-surface-raised border border-ds-border-strong rounded text-ds-text text-sm focus:outline-none focus:ring-1 focus:ring-ds-focus focus:border-transparent",
+  description: "flex-1 text-xs text-ds-text-muted italic min-w-0",
 };
 
 type VariableField = {
@@ -150,7 +150,7 @@ export default function DeployMicroserviceTemplate({
       return;
     }
     if (!resolvedAgentName) {
-      pushFeedback({ message: "Agent is required", type: "error" });
+      pushFeedback({ message: "Choose an Edgelet", type: "error" });
       return;
     }
 
@@ -296,14 +296,14 @@ export default function DeployMicroserviceTemplate({
 
         {showAgentFallback ? (
           <div className={formStyles.formRow}>
-            <div className={formStyles.label}>Agent:</div>
+            <div className={formStyles.label}>Edgelet:</div>
             <div className={formStyles.inputContainer}>
               <select
                 className={formStyles.select}
                 value={fallbackAgentName}
                 onChange={(e) => setFallbackAgentName(e.target.value)}
               >
-                <option value="">Select an agent</option>
+                <option value="">Select an Edgelet</option>
                 {agents.map((agent) => (
                   <option key={agent.uuid || agent.name} value={agent.name}>
                     {agent.name}
@@ -312,7 +312,7 @@ export default function DeployMicroserviceTemplate({
               </select>
             </div>
             <div className={formStyles.description}>
-              Fog node that will run this instance
+              Edgelet that will run this instance
             </div>
           </div>
         ) : null}
@@ -324,7 +324,7 @@ export default function DeployMicroserviceTemplate({
               <div className={formStyles.formRow} key={key}>
                 <div className={formStyles.label}>{key}:</div>
                 <div className={formStyles.inputContainer}>
-                  <div className="text-gray-400 text-sm">
+                  <div className="text-ds-text-muted text-sm">
                     Variable <strong>{key}</strong> is not configurable
                   </div>
                 </div>
@@ -373,7 +373,7 @@ export default function DeployMicroserviceTemplate({
                     <option value="">
                       {v.defaultValue
                         ? `Default: ${v.defaultValue}`
-                        : "Select an agent"}
+                        : "Select an Edgelet"}
                     </option>
                     {agents.map((agent) => (
                       <option key={agent.uuid || agent.name} value={agent.name}>

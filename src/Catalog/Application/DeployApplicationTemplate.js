@@ -7,17 +7,17 @@ import { buildApplicationTemplateDeployBody } from "./applicationTemplateDeploy"
 
 // Compact form styles using Tailwind classes
 const formStyles = {
-  container: "h-full flex flex-col bg-gray-800 text-white",
+  container: "h-full flex flex-col bg-ds-surface text-ds-text",
   formContent: "flex-1 overflow-y-auto p-4 space-y-2",
   formRow:
-    "flex items-center space-x-3 py-1.5 border-b border-gray-700 last:border-b-0",
-  label: "w-36 text-sm font-medium text-gray-300 flex-shrink-0",
+    "flex items-center space-x-3 py-1.5 border-b border-ds-border last:border-b-0",
+  label: "w-36 text-sm font-medium text-ds-text-muted flex-shrink-0",
   inputContainer: "w-48 flex-shrink-0",
   input:
-    "w-full px-2 py-1.5 bg-gray-700 border border-gray-600 rounded text-white text-sm placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent",
+    "w-full px-2 py-1.5 bg-ds-surface-raised border border-ds-border-strong rounded text-ds-text text-sm placeholder-ds-text-subtle focus:outline-none focus:ring-1 focus:ring-ds-focus focus:border-transparent",
   select:
-    "w-full px-2 py-1.5 bg-gray-700 border border-gray-600 rounded text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent",
-  description: "flex-1 text-xs text-gray-400 italic min-w-0",
+    "w-full px-2 py-1.5 bg-ds-surface-raised border border-ds-border-strong rounded text-ds-text text-sm focus:outline-none focus:ring-1 focus:ring-ds-focus focus:border-transparent",
+  description: "flex-1 text-xs text-ds-text-muted italic min-w-0",
 };
 
 const mapVariables = (template) => {
@@ -200,7 +200,7 @@ export default function DeployApplicationTemplate({
               <div className={formStyles.formRow} key={key}>
                 <div className={formStyles.label}>{key}:</div>
                 <div className={formStyles.inputContainer}>
-                  <div className="text-gray-400 text-sm">
+                  <div className="text-ds-text-muted text-sm">
                     Variable <strong>{key}</strong> is not configurable
                   </div>
                 </div>
@@ -220,7 +220,7 @@ export default function DeployApplicationTemplate({
                     value={v.value}
                     onChange={(e) => handleChange(key, e.target.value)}
                   >
-                    <option value="">Select an agent</option>
+                    <option value="">Select an Edgelet</option>
                     {data.controller.agents.map((a) => (
                       <option key={a.uuid} value={a.name}>
                         {a.name}

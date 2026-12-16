@@ -1,6 +1,6 @@
 import React from "react";
 
-import { colors } from "../Theme/ThemeProvider";
+import { colors } from "../Theme/legacyColors";
 
 const convertHexToRGB = (hex) => {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);

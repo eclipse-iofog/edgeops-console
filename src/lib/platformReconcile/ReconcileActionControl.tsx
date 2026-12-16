@@ -24,7 +24,7 @@ export const ReconcileActionControl: React.FC<ReconcileActionControlProps> = ({
         retrying={reconciling}
         title={title}
       />
-      <span className="text-sm text-gray-300">{label}</span>
+      <span className="text-sm text-ds-text-muted">{label}</span>
     </span>
   );
 };

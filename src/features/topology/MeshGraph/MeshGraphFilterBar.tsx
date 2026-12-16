@@ -44,8 +44,8 @@ function chipClass(active: boolean): string {
   return [
     "rounded-full border px-2.5 py-1 text-xs transition-colors",
     active
-      ? "border-cyan-400/60 bg-cyan-500/20 text-cyan-100"
-      : "border-gray-600 bg-gray-800/80 text-gray-300 hover:bg-gray-700/80",
+      ? "border-ds-accent bg-ds-accent/15 text-ds-accent-strong"
+      : "border-ds-border-strong bg-ds-surface/80 text-ds-text-muted hover:bg-ds-surface-raised/80",
   ].join(" ");
 }
 
@@ -54,13 +54,13 @@ function EdgeLegend({ layer }: { layer: TopologyLayer }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="text-xs font-medium uppercase tracking-wide text-gray-400">
+      <span className="text-xs font-medium uppercase tracking-wide text-ds-text-muted">
         Links
       </span>
       {kinds.map((kind) => (
         <span
           key={kind}
-          className="inline-flex items-center gap-1.5 text-xs text-gray-300"
+          className="inline-flex items-center gap-1.5 text-xs text-ds-text-muted"
         >
           <span
             className="inline-block h-0.5 w-5 rounded-full"
@@ -91,9 +91,9 @@ export default function MeshGraphFilterBar({
     layer === "router" ? ROUTER_ROLE_OPTIONS : NATS_ROLE_OPTIONS;
 
   return (
-    <div className="flex flex-col gap-3 border-b border-gray-700/50 bg-gray-900/40 px-4 py-3">
-      <div className="flex flex-wrap items-center gap-3 text-xs text-gray-300">
-        <span className="font-medium uppercase tracking-wide text-gray-400">
+    <div className="flex flex-col gap-3 border-b border-ds-border/50 bg-ds-bg/40 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-3 text-xs text-ds-text-muted">
+        <span className="font-medium uppercase tracking-wide text-ds-text-muted">
           Ops
         </span>
         {Object.entries(roleStats).map(([role, count]) => (
@@ -102,25 +102,25 @@ export default function MeshGraphFilterBar({
           </span>
         ))}
         {degradedCount > 0 ? (
-          <span className="rounded bg-amber-500/20 px-2 py-0.5 text-amber-200">
+          <span className="rounded bg-ds-warning-bg px-2 py-0.5 text-ds-warning">
             {degradedCount} degraded
           </span>
         ) : (
-          <span className="text-gray-500">All agents running</span>
+          <span className="text-ds-text-subtle">All Edgelets running</span>
         )}
         {isFocused ? (
-          <span className="rounded bg-cyan-500/20 px-2 py-0.5 text-cyan-100">
+          <span className="rounded bg-ds-accent/15 px-2 py-0.5 text-ds-accent-strong">
             Neighborhood focus
           </span>
         ) : (
-          <span className="text-gray-500">Survey mode · select a node to focus</span>
+          <span className="text-ds-text-subtle">Survey mode · select a node to focus</span>
         )}
       </div>
 
       <EdgeLegend layer={layer} />
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium uppercase tracking-wide text-gray-400">
+        <span className="text-xs font-medium uppercase tracking-wide text-ds-text-muted">
           Role
         </span>
         {roleOptions.map((role) => (
@@ -148,7 +148,7 @@ export default function MeshGraphFilterBar({
         {canSearchFocus ? (
           <button
             type="button"
-            className="inline-flex items-center gap-1 rounded-lg border border-cyan-700/60 bg-cyan-900/30 px-2.5 py-1.5 text-xs text-cyan-100 hover:bg-cyan-900/50"
+            className="inline-flex items-center gap-1 rounded-lg border border-ds-accent/50 bg-ds-accent/10 px-2.5 py-1.5 text-xs text-ds-accent-strong hover:bg-ds-accent/20"
             onClick={onSearchFocus}
             title="Focus graph on the first matching node"
           >
@@ -159,7 +159,7 @@ export default function MeshGraphFilterBar({
         {isFocused || hasActiveFilters(filters) ? (
           <button
             type="button"
-            className="inline-flex items-center gap-1 rounded-lg border border-gray-600 px-2.5 py-1.5 text-xs text-gray-300 hover:bg-gray-800"
+            className="inline-flex items-center gap-1 rounded-lg border border-ds-border-strong px-2.5 py-1.5 text-xs text-ds-text-muted hover:bg-ds-surface-raised"
             onClick={() => {
               onResetView();
               onChange(EMPTY_MESH_FILTERS);
@@ -172,14 +172,14 @@ export default function MeshGraphFilterBar({
         {hasActiveFilters(filters) ? (
           <button
             type="button"
-            className="inline-flex items-center gap-1 rounded-lg border border-gray-600 px-2.5 py-1.5 text-xs text-gray-300 hover:bg-gray-800"
+            className="inline-flex items-center gap-1 rounded-lg border border-ds-border-strong px-2.5 py-1.5 text-xs text-ds-text-muted hover:bg-ds-surface-raised"
             onClick={() => onChange(EMPTY_MESH_FILTERS)}
           >
             <X size={12} />
             Clear filters
           </button>
         ) : null}
-        <span className="text-xs text-gray-400">
+        <span className="text-xs text-ds-text-muted">
           Showing {visibleCount} / {totalCount} nodes · {visibleConnectionCount}{" "}
           connections
         </span>

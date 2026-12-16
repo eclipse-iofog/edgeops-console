@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
+import { terminalTheme } from "@/lib/theme/tokens";
+import { useColorTheme } from "@/hooks/useColorTheme";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { SearchAddon } from "@xterm/addon-search";
@@ -20,6 +22,7 @@ import {
   isTerminalViewportMeasurable,
   resizeControlPayload,
   takeExecStatusNotice,
+  execStatusLabel,
   TERMINAL_FONT_FAMILY,
   type TerminalSize,
 } from "./terminalSession";
@@ -268,6 +271,13 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
     }
   };
 
+  const [colorTheme] = useColorTheme();
+  useEffect(() => {
+    if (termRef.current) {
+      termRef.current.options.theme = terminalTheme();
+    }
+  }, [colorTheme]);
+
   // Initialize terminal (always, even when waiting for debugger)
   useEffect(() => {
     if (termRef.current) {
@@ -285,29 +295,7 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
       convertEol: false,
       macOptionIsMeta: true,
       smoothScrollDuration: 0,
-      theme: {
-        background: "#0d1117",
-        foreground: "#f0f6fc",
-        cursor: "#58a6ff",
-        cursorAccent: "#0d1117",
-        selectionBackground: "#264f78",
-        black: "#484f58",
-        red: "#ff7b72",
-        green: "#7ee787",
-        yellow: "#f2cc60",
-        blue: "#79c0ff",
-        magenta: "#bc8cff",
-        cyan: "#56d4dd",
-        white: "#f0f6fc",
-        brightBlack: "#6e7681",
-        brightRed: "#ffa198",
-        brightGreen: "#56d364",
-        brightYellow: "#e3b341",
-        brightBlue: "#58a6ff",
-        brightMagenta: "#bc8cff",
-        brightCyan: "#39c5cf",
-        brightWhite: "#b1bac4",
-      },
+      theme: terminalTheme(),
       scrollback: 10000,
       tabStopWidth: 4,
       allowTransparency: false,
@@ -513,7 +501,7 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
         return;
       }
       if (status) {
-        setBanner(status);
+        setBanner(execStatusLabel(status));
       }
     };
 
@@ -655,7 +643,7 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
       style={{
         height: "100%",
         width: "100%",
-        background: "#0d1117",
+        background: "var(--console-code-bg)",
         overflow: "hidden",
         padding: "8px",
         position: "relative",
@@ -670,9 +658,9 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
           style={{
             flex: "0 0 auto",
             marginBottom: 6,
-            color: "#f0f6fc",
-            background: "#161b22",
-            border: "1px solid #30363d",
+            color: "var(--console-code-text)",
+            background: "var(--console-code-raised)",
+            border: "1px solid var(--console-code-border)",
             borderRadius: 6,
             fontSize: 12,
             lineHeight: "18px",
@@ -697,8 +685,8 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
             display: "flex",
             gap: 4,
             alignItems: "center",
-            background: "#161b22",
-            border: `1px solid ${findMiss ? "#f85149" : "#30363d"}`,
+            background: "var(--console-code-raised)",
+            border: `1px solid ${findMiss ? "var(--console-code-error)" : "var(--console-code-border)"}`,
             borderRadius: 6,
             padding: "4px 6px",
           }}
@@ -724,8 +712,8 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
             placeholder="Find"
             style={{
               width: 180,
-              background: "#0d1117",
-              color: "#f0f6fc",
+              background: "var(--console-code-bg)",
+              color: "var(--console-code-text)",
               border: "none",
               outline: "none",
               fontSize: 13,
@@ -761,7 +749,7 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
           flex: "1 1 auto",
           minHeight: 0,
           width: "100%",
-          background: "#0d1117",
+          background: "var(--console-code-bg)",
         }}
         onClick={() => {
           if (!sessionEndedRef.current) {
@@ -775,8 +763,8 @@ const ExecSessionTerminal: React.FC<ExecSessionTerminalProps> = ({
 
 const findButtonStyle: React.CSSProperties = {
   background: "transparent",
-  color: "#f0f6fc",
-  border: "1px solid #30363d",
+  color: "var(--console-code-text)",
+  border: "1px solid var(--console-code-border)",
   borderRadius: 4,
   fontSize: 12,
   lineHeight: "18px",

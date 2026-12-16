@@ -49,7 +49,7 @@ export const CopyableBlock = ({
     <div className="space-y-2">
       <div className="flex items-center gap-2">
         <button
-          className="p-1 rounded bg-gray-700 hover:bg-gray-600"
+          className="p-1 rounded bg-ds-surface-raised hover:bg-ds-surface-raised"
           onClick={handleCopy}
           title="Copy"
         >
@@ -57,7 +57,7 @@ export const CopyableBlock = ({
         </button>
         {canDecodeJwt && (
           <button
-            className="p-1 rounded bg-gray-700 hover:bg-gray-600"
+            className="p-1 rounded bg-ds-surface-raised hover:bg-ds-surface-raised"
             onClick={() => setOpenDecode(true)}
             title="Decode JWT"
             disabled={!value}
@@ -66,7 +66,7 @@ export const CopyableBlock = ({
           </button>
         )}
       </div>
-      <pre className="text-xs whitespace-pre-wrap break-all bg-gray-800 p-3 rounded border border-gray-700">
+      <pre className="text-xs whitespace-pre-wrap break-all bg-ds-surface p-3 rounded border border-ds-border">
         {value || "N/A"}
       </pre>
 
@@ -76,7 +76,7 @@ export const CopyableBlock = ({
         onCancel={() => setOpenDecode(false)}
         cancelLabel="Close"
         child={
-          <pre className="text-xs whitespace-pre-wrap break-all bg-gray-100 p-3 rounded border border-gray-300 max-h-[60vh] overflow-auto">
+          <pre className="text-xs whitespace-pre-wrap break-all bg-ds-surface-raised p-3 rounded border border-ds-border-input max-h-[60vh] overflow-auto">
             {decoded?.error
               ? decoded.error
               : JSON.stringify(decoded?.payload || {}, null, 2)}

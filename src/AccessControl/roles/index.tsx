@@ -9,7 +9,7 @@ import { FeedbackContext } from "@/app/providers";
 import SlideOver from "@/components/ui/SlideOver";
 import { useLocation } from "react-router-dom";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import yaml from "js-yaml";
 import CustomLoadingModal from "@/components/ui/CustomLoadingModal";
@@ -216,7 +216,7 @@ function Roles() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -258,7 +258,7 @@ function Roles() {
         const roleData = role?.role || role;
         const rules = roleData?.rules || [];
         if (rules.length === 0) {
-          return <div className="text-sm text-gray-400">No rules defined</div>;
+          return <div className="text-sm text-ds-text-muted">No rules defined</div>;
         }
 
         return (
@@ -266,30 +266,30 @@ function Roles() {
             {rules.map((rule: any, index: number) => (
               <div
                 key={index}
-                className="bg-gray-800 rounded-lg p-4 border border-gray-700 space-y-3"
+                className="bg-ds-surface rounded-lg p-4 border border-ds-border space-y-3"
               >
                 <div className="space-y-3">
                   <div>
-                    <div className="text-xs font-medium text-gray-400 mb-1.5">
+                    <div className="text-xs font-medium text-ds-text-muted mb-1.5">
                       API Groups
                     </div>
                     <BadgeList items={rule.apiGroups} emptyLabel="core" />
                   </div>
                   <div>
-                    <div className="text-xs font-medium text-gray-400 mb-1.5">
+                    <div className="text-xs font-medium text-ds-text-muted mb-1.5">
                       Resources
                     </div>
                     <ResourceList resources={rule.resources} />
                   </div>
                   <div>
-                    <div className="text-xs font-medium text-gray-400 mb-1.5">
+                    <div className="text-xs font-medium text-ds-text-muted mb-1.5">
                       Verbs
                     </div>
                     <VerbList verbs={rule.verbs} />
                   </div>
                   {rule.resourceNames && rule.resourceNames.length > 0 && (
                     <div>
-                      <div className="text-xs font-medium text-gray-400 mb-1.5">
+                      <div className="text-xs font-medium text-ds-text-muted mb-1.5">
                         Resource Names
                       </div>
                       <BadgeList items={rule.resourceNames} />
@@ -312,14 +312,14 @@ function Roles() {
             open={true}
             message="Fetching Role Details"
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Roles
             </h1>
 

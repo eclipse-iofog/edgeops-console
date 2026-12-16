@@ -68,7 +68,7 @@ describe("DeployApplicationTemplate", () => {
     fireEvent.change(screen.getByPlaceholderText("Enter application name"), {
       target: { value: "testttt" },
     });
-    fireEvent.change(screen.getByDisplayValue("Select an agent"), {
+    fireEvent.change(screen.getByDisplayValue("Select an Edgelet"), {
       target: { value: "lima" },
     });
     fireEvent.change(screen.getByPlaceholderText("Default: 4"), {

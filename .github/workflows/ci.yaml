@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+      - develop
     tags: [v*]
     paths-ignore:
       - README.md
@@ -11,6 +12,7 @@ on:
   pull_request:
     branches:
       - main
+      - develop
     paths-ignore:
       - README.md
       - CHANGELOG.md
@@ -44,8 +46,16 @@ jobs:
           echo "Building flavor: ${DISTRIBUTION}"
 
       - run: npm ci --legacy-peer-deps
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: SBOM drift check
+        run: make sbom-check
       - run: npm run lint
-      - run: npx better-npm-audit audit -p
+      - run: npm run check:dds
+      - run: npm run check:colours
+      - run: npx better-npm-audit audit
       - run: npm test
         env:
           VITE_DISTRIBUTION: ${{ steps.distro.outputs.value }}

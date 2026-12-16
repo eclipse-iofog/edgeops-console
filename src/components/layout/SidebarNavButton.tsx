@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { sidebarLinkBase, sidebarLinkInactive } from "./SidebarNavItem";
 
 type SidebarNavButtonProps = {
   icon?: ReactNode;
@@ -7,8 +8,7 @@ type SidebarNavButtonProps = {
   children: ReactNode;
 };
 
-const buttonBase =
-  "flex items-center gap-x-3 rounded-lg px-3 py-2 text-sm transition-colors w-full text-gray-300 hover:bg-gray-800 hover:text-white focus:outline-none focus:bg-gray-800";
+const buttonBase = `${sidebarLinkBase} ${sidebarLinkInactive}`;
 
 export default function SidebarNavButton({
   icon,
@@ -26,7 +26,9 @@ export default function SidebarNavButton({
         .join(" ")}
     >
       {icon ? (
-        <span className="shrink-0 text-gray-400 [&>svg]:size-[18px]">{icon}</span>
+        <span className="shrink-0 text-ds-text-subtle [&>svg]:size-5">
+          {icon}
+        </span>
       ) : null}
       {!collapsed ? <span className="truncate">{children}</span> : null}
     </button>

@@ -53,7 +53,7 @@ export default function CatalogImageRegistryPicker({
       <select
         value={selectedId}
         onChange={(event) => setSelectedId(event.target.value)}
-        className="w-full bg-gray-900 border border-gray-600 rounded px-2 py-1.5 text-sm text-white"
+        className="w-full bg-ds-bg border border-ds-border-strong rounded px-2 py-1.5 text-sm text-ds-text"
       >
         <option value="">Select an image registry</option>
         {options.map((registry) => (
@@ -70,13 +70,13 @@ export default function CatalogImageRegistryPicker({
           {selectedId}
         </ResourceLink>
       ) : (
-        <span className="text-gray-400">N/A</span>
+        <span className="text-ds-text-muted">N/A</span>
       )}
       <button
         type="button"
         disabled={saving || !selectedId || !currentIsOci}
         onClick={() => onSave(selectedId)}
-        className="px-3 py-1.5 text-sm rounded bg-blue-600 hover:bg-blue-500 disabled:opacity-50"
+        className="px-3 py-1.5 text-sm rounded bg-ds-brand hover:bg-ds-brand/90 disabled:opacity-50"
       >
         {saving ? "Saving…" : "Save registry"}
       </button>

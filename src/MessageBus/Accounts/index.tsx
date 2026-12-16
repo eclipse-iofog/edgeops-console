@@ -91,7 +91,7 @@ function Accounts() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => {
             setSelectedAccount(row);
             setIsOpen(true);
@@ -144,13 +144,13 @@ function Accounts() {
   ];
 
   return (
-    <div className="bg-gray-900 text-white p-4">
-      <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+    <div className="bg-ds-bg text-ds-text p-4">
+      <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
         NATS Accounts
       </h1>
       <div className="mb-4">
         <button
-          className="px-3 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm"
+          className="px-3 py-2 rounded bg-ds-brand hover:bg-ds-brand/90 text-ds-text-on-brand text-sm"
           onClick={() => setShowEnsureModal(true)}
         >
           Ensure Account By Application
@@ -181,14 +181,14 @@ function Accounts() {
         confirmLabel="Ensure"
         child={
           <div className="flex flex-col gap-2">
-            <label className="text-sm text-gray-700">Application Name</label>
+            <label className="text-sm text-ds-text">Application Name</label>
             <input
               value={appName}
               onChange={(e) => setAppName(e.target.value)}
               className="border rounded px-2 py-1 text-sm"
               placeholder="my-application"
             />
-            <label className="text-sm text-gray-700">
+            <label className="text-sm text-ds-text">
               NATS Account Rule (optional)
             </label>
             <input

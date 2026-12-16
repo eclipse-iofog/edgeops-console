@@ -19,13 +19,13 @@ type PasswordInputProps = {
 };
 
 const themeClasses: Record<PasswordInputTheme, string> = {
-  light: "border rounded bg-white text-gray-900 px-2 py-1 pr-16 text-sm",
-  dark: "border border-gray-600 rounded bg-gray-900 text-white px-2 py-1.5 pr-10 text-sm",
+  light: "border rounded bg-ds-surface-raised text-ds-text px-2 py-1 pr-16 text-sm",
+  dark: "border border-ds-border-strong rounded bg-ds-bg text-ds-text px-2 py-1.5 pr-10 text-sm",
 };
 
 const toggleClasses: Record<PasswordInputTheme, string> = {
-  light: "text-gray-600 hover:text-gray-900 p-0.5",
-  dark: "text-gray-400 hover:text-white p-0.5",
+  light: "text-ds-text-subtle hover:text-ds-text p-0.5",
+  dark: "text-ds-text-muted hover:text-ds-text p-0.5",
 };
 
 export default function PasswordInput({

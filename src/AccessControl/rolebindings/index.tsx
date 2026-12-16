@@ -9,7 +9,7 @@ import { FeedbackContext } from "@/app/providers";
 import SlideOver from "@/components/ui/SlideOver";
 import { useLocation } from "react-router-dom";
 import "ace-builds/src-noconflict/ace";
-import "ace-builds/src-noconflict/theme-tomorrow";
+import "ace-builds/src-noconflict/theme-tomorrow_night";
 import "ace-builds/src-noconflict/mode-yaml";
 import yaml from "js-yaml";
 import CustomLoadingModal from "@/components/ui/CustomLoadingModal";
@@ -222,7 +222,7 @@ function RoleBindings() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -288,7 +288,7 @@ function RoleBindings() {
         const subjects = roleBinding?.subjects || [];
         if (subjects.length === 0) {
           return (
-            <div className="text-sm text-gray-400">No subjects defined</div>
+            <div className="text-sm text-ds-text-muted">No subjects defined</div>
           );
         }
 
@@ -311,14 +311,14 @@ function RoleBindings() {
             open={true}
             message="Fetching RoleBinding Details"
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Role Bindings
             </h1>
 

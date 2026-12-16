@@ -190,7 +190,7 @@ const SlideOver = <T,>({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black/50 transition-opacity z-[100]" />
+          <div className="fixed inset-0 bg-[var(--console-scrim)] transition-opacity z-[100]" />
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-hidden z-[100]">
@@ -206,16 +206,16 @@ const SlideOver = <T,>({
                 leaveTo="translate-x-full"
               >
                 <Dialog.Panel
-                  className="pointer-events-auto h-full max-h-screen bg-gray-800 text-white shadow-xl overflow-y-auto relative flex flex-col z-[100]"
+                  className="pointer-events-auto h-full max-h-screen bg-ds-surface text-ds-text border-l border-ds-border shadow-[var(--ds-shadow-overlay)] overflow-y-auto relative flex flex-col z-[100]"
                   style={{ width: `${width}px` }}
                 >
                   <div
                     onMouseDown={startResizing}
-                    className="absolute left-0 top-0 bottom-0 w-2 cursor-col-resize z-50 bg-gray-700 hover:bg-gray-600 transition-colors"
+                    className="absolute left-0 top-0 bottom-0 w-2 cursor-col-resize z-50 bg-ds-border hover:bg-ds-border-strong transition-colors"
                     style={{ cursor: "col-resize" }}
                   />
 
-                  <div className="flex items-start justify-between p-4 border-b border-gray-700">
+                  <div className="flex items-start justify-between p-4 border-b border-ds-border">
                     <div className="flex flex-col gap-1.5 min-w-0 flex-1 mr-2">
                       <Dialog.Title className="text-lg font-medium truncate">
                         {title || "Details"}
@@ -230,7 +230,7 @@ const SlideOver = <T,>({
                       {onAttach && (
                         <button
                           onClick={onAttach}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Attach"
                         >
                           <svg
@@ -252,7 +252,7 @@ const SlideOver = <T,>({
                       {onDetach && (
                         <button
                           onClick={onDetach}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Detach"
                         >
                           <svg
@@ -273,7 +273,7 @@ const SlideOver = <T,>({
                       {onTerminal && (
                         <button
                           onClick={onTerminal}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Terminal"
                         >
                           <svg
@@ -292,7 +292,7 @@ const SlideOver = <T,>({
                       {onLogs && (
                         <button
                           onClick={onLogs}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Logs"
                         >
                           <svg
@@ -317,7 +317,7 @@ const SlideOver = <T,>({
                       {onProvisionKey && (
                         <button
                           onClick={onProvisionKey}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Provision Key"
                         >
                           <VpnKeyIcon size={20} />
@@ -326,7 +326,7 @@ const SlideOver = <T,>({
                       {onClean && (
                         <button
                           onClick={onClean}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Clean"
                         >
                           <svg
@@ -351,7 +351,7 @@ const SlideOver = <T,>({
                       {onPublish && (
                         <button
                           onClick={onPublish}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Publish"
                         >
                           <PublishOutlined size={20} />
@@ -360,7 +360,7 @@ const SlideOver = <T,>({
                       {onDetails && (
                         <button
                           onClick={onDetails}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Details"
                         >
                           <DescriptionOutlined size={20} />
@@ -369,7 +369,7 @@ const SlideOver = <T,>({
                       {onEditYaml && (
                         <button
                           onClick={onEditYaml}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Edit"
                         >
                           <EditOutlinedIcon size={20} />
@@ -378,7 +378,7 @@ const SlideOver = <T,>({
                       {onVersionChange && (
                         <button
                           onClick={onVersionChange}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Version change"
                         >
                           <VersionChangeIcon size={20} />
@@ -388,7 +388,7 @@ const SlideOver = <T,>({
                         (!startStopValue ? (
                           <button
                             onClick={onStartStop}
-                            className="hover:text-white hover:bg-sky-500 rounded"
+                            className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                             title="Start"
                           >
                             <PlayCircleFilledOutlined size={20} />
@@ -396,7 +396,7 @@ const SlideOver = <T,>({
                         ) : (
                           <button
                             onClick={onStartStop}
-                            className="hover:text-red-600 hover:bg-sky-500 rounded"
+                            className="rounded p-0.5 text-ds-text-muted hover:text-ds-error hover:bg-ds-error-bg focus-visible:outline-2 focus-visible:outline-ds-focus"
                             title="Stop"
                           >
                             <StopOutlined size={20} />
@@ -405,7 +405,7 @@ const SlideOver = <T,>({
                       {onRestart && (
                         <button
                           onClick={onRestart}
-                          className="hover:text-white hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Restart"
                         >
                           <RestartAltIcon size={20} />
@@ -414,7 +414,7 @@ const SlideOver = <T,>({
                       {onDelete && (
                         <button
                           onClick={onDelete}
-                          className="hover:text-red-600 hover:bg-sky-500 rounded"
+                          className="rounded p-0.5 text-ds-text-muted hover:text-ds-error hover:bg-ds-error-bg focus-visible:outline-2 focus-visible:outline-ds-focus"
                           title="Delete"
                         >
                           <DeleteOutlineIcon size={20} />
@@ -422,7 +422,9 @@ const SlideOver = <T,>({
                       )}
                       <button
                         onClick={onClose}
-                        className="hover:text-black hover:bg-sky-500 rounded"
+                        type="button"
+                        aria-label="Close"
+                        className="rounded p-0.5 text-ds-text-muted hover:text-ds-accent hover:bg-ds-surface-raised focus-visible:outline-2 focus-visible:outline-ds-focus"
                       >
                         <XMarkIcon size={20} />
                       </button>
@@ -431,17 +433,17 @@ const SlideOver = <T,>({
 
                   <div className="p-4 space-y-4 overflow-y-auto max-h-[calc(100vh-4rem)]">
                     {data ? (
-                      <dl className="divide-y divide-gray-700">
+                      <dl className="divide-y divide-ds-border">
                         {fields.map((field, idx) =>
                           field.isSectionHeader ? (
                             <div key={idx} className="py-3">
-                              <h3 className="text-lg font-semibold text-white">
+                              <h3 className="text-lg font-semibold text-ds-text">
                                 {field.label}
                               </h3>
                             </div>
                           ) : field.isFullSection ? (
                             <div key={idx} className="py-3 flex flex-col">
-                              <dd className="mt-1 text-sm text-white sm:mt-0 sm:col-span-3">
+                              <dd className="mt-1 text-sm text-ds-text sm:mt-0 sm:col-span-3">
                                 {field.render(data)}
                               </dd>
                             </div>
@@ -450,10 +452,10 @@ const SlideOver = <T,>({
                               key={idx}
                               className="console-slideover-row py-3 sm:grid sm:grid-cols-[minmax(120px,150px)_1fr] sm:gap-2 flex flex-col"
                             >
-                              <dt className="text-sm font-medium text-gray-300 content-center">
+                              <dt className="text-sm font-medium text-ds-text-muted content-center">
                                 {field.label}
                               </dt>
-                              <dd className="mt-1 text-sm text-white sm:mt-0 truncate min-h-6">
+                              <dd className="mt-1 text-sm text-ds-text sm:mt-0 truncate min-h-6">
                                 {field.render(data)}
                               </dd>
                             </div>
@@ -461,7 +463,7 @@ const SlideOver = <T,>({
                         )}
                       </dl>
                     ) : (
-                      <p className="text-sm text-gray-400">
+                      <p className="text-sm text-ds-text-muted">
                         No data available.
                       </p>
                     )}

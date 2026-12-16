@@ -2,7 +2,7 @@ import React from "react";
 import { formatDistanceToNow, format } from "date-fns";
 import ResourceLink from "@/components/ui/ResourceLink";
 import CustomDataTable from "@/components/ui/CustomDataTable";
-import { formatArchitectureLabel, getTextColor } from "@/lib/formatting";
+import { formatArchitectureLabel } from "@/lib/formatting";
 import {
   displayOrDash,
   HostCpuMetricBar,
@@ -18,6 +18,7 @@ import {
   isResourceViolation,
 } from "@/lib/formatting/resourceMetrics";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
+import { badgeClass, badgeClassForColor } from "@/lib/constants/Enums/statusBadge";
 import { BadgeList } from "@/AccessControl/utils/badgeHelpers";
 import { formatAgentDuration } from "./formatAgentDuration";
 import { PlatformStatusBadge, ReconcileActionControl } from "@/lib/platformReconcile";
@@ -31,11 +32,12 @@ import {
   parseModelStatusRows,
   parseRuntimeClassRows,
 } from "./agentFogStatus";
+import { formatStatusLabel } from "@/lib/formatting/statusLabel";
 
 function noneFoundForAgent(resource: string) {
   return (
-    <div className="text-sm text-gray-400">
-      No {resource} found for this agent.
+    <div className="text-sm text-ds-text-muted">
+      No {resource} found on this Edgelet.
     </div>
   );
 }
@@ -43,7 +45,7 @@ function noneFoundForAgent(resource: string) {
 function renderViolationFlag(value: unknown) {
   const violated = isResourceViolation(value);
   return (
-    <span className={violated ? "text-amber-300 font-medium" : "text-gray-300"}>
+    <span className={violated ? "text-ds-warning font-medium" : "text-ds-text-muted"}>
       {violated ? "Yes" : "No"}
     </span>
   );
@@ -72,7 +74,7 @@ const renderAgentTags = (tags: any) => {
       {tagArray.map((tag: string, index: number) => (
         <span
           key={index}
-          className="inline-block bg-blue-600 text-white text-xs px-2 py-1 rounded"
+          className="inline-block bg-ds-brand text-ds-text-on-brand text-xs px-2 py-1 rounded"
         >
           {tag}
         </span>
@@ -101,16 +103,11 @@ export const buildAgentSlideOverFields = (
       render: (row: any) => {
         const bgColor =
           StatusColor[row.daemonStatus as StatusType] ?? "#9CA3AF";
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
-            {row.daemonStatus}
+            {formatStatusLabel(row.daemonStatus)}
           </span>
         );
       },
@@ -150,7 +147,7 @@ export const buildAgentSlideOverFields = (
         const lastError = row.platformStatus?.lastError;
         if (!lastError) return "N/A";
         return (
-          <span className="text-red-300 whitespace-pre-wrap break-words">
+          <span className="text-ds-error whitespace-pre-wrap break-words">
             {lastError}
           </span>
         );
@@ -163,7 +160,7 @@ export const buildAgentSlideOverFields = (
         if (!ps) return "N/A";
         const drift = ps.generation !== ps.observedGeneration;
         return (
-          <span className={drift ? "text-amber-300" : undefined}>
+          <span className={drift ? "text-ds-warning" : undefined}>
             {ps.observedGeneration} / {ps.generation}
             {drift ? " (in progress)" : ""}
           </span>
@@ -189,7 +186,7 @@ export const buildAgentSlideOverFields = (
         return (
           <div className="space-y-1">
             {conditions.map((c: any, i: number) => (
-              <div key={i} className="text-xs text-gray-300">
+              <div key={i} className="text-xs text-ds-text-muted">
                 {c.type}: {c.status}
                 {c.reason ? ` (${c.reason})` : ""}
               </div>
@@ -203,14 +200,9 @@ export const buildAgentSlideOverFields = (
       render: (row: any) => {
         const bgColor =
           StatusColor[row.securityStatus as StatusType] ?? "#9CA3AF";
-        const textColor = getTextColor(bgColor);
         return (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: bgColor,
-              color: textColor,
-            }}
+            className={badgeClassForColor(bgColor)}
           >
             {row.securityStatus}
           </span>
@@ -221,7 +213,7 @@ export const buildAgentSlideOverFields = (
       label: "Security Violation Info",
       render: (node: any) => {
         return node.warningMessage ? (
-          <span className="text-white whitespace-pre-wrap break-words">
+          <span className="text-ds-text whitespace-pre-wrap break-words">
             {node.securityViolationInfo}
           </span>
         ) : (
@@ -233,7 +225,7 @@ export const buildAgentSlideOverFields = (
       label: "Warning Message",
       render: (node: any) => {
         return node.warningMessage ? (
-          <span className="text-white whitespace-pre-wrap break-words">
+          <span className="text-ds-text whitespace-pre-wrap break-words">
             {node.warningMessage}
           </span>
         ) : (
@@ -267,7 +259,7 @@ export const buildAgentSlideOverFields = (
       },
     },
     {
-      label: "Agent Details",
+      label: "Edgelet details",
       render: () => "",
       isSectionHeader: true,
     },
@@ -352,7 +344,7 @@ export const buildAgentSlideOverFields = (
       label: "Host CPU usage",
       render: (node: any) => (
         <div className="max-w-md space-y-1">
-          <span className="text-sm text-gray-300 block">
+          <span className="text-sm text-ds-text-muted block">
             {formatHostCpuPercentLabel(node.systemTotalCpu)}
           </span>
           <HostCpuMetricBar row={node} />
@@ -363,7 +355,7 @@ export const buildAgentSlideOverFields = (
       label: "Host memory",
       render: (node: any) => (
         <div className="max-w-md space-y-1">
-          <span className="text-sm text-gray-300 block">
+          <span className="text-sm text-ds-text-muted block">
             {formatHostBytesUsedTotal(
               node.systemTotalMemory,
               node.systemAvailableMemory,
@@ -377,7 +369,7 @@ export const buildAgentSlideOverFields = (
       label: "Host disk (FS)",
       render: (node: any) => (
         <div className="max-w-md space-y-1">
-          <span className="text-sm text-gray-300 block">
+          <span className="text-sm text-ds-text-muted block">
             {formatHostBytesUsedTotal(
               node.systemTotalDisk,
               node.systemAvailableDisk,
@@ -390,7 +382,7 @@ export const buildAgentSlideOverFields = (
     {
       label: "",
       render: () => (
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-ds-text-subtle">
           Host fields are informational inventory, not Edge Guard attestation.
         </p>
       ),
@@ -434,7 +426,7 @@ export const buildAgentSlideOverFields = (
     {
       label: "",
       render: () => (
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-ds-text-subtle">
           Data directory usage is Edgelet policy storage, not the host
           filesystem totals above.
         </p>
@@ -451,8 +443,8 @@ export const buildAgentSlideOverFields = (
       render: (node: any) => {
         if (!node.volumeMounts || node.volumeMounts === 0) {
           return (
-            <div className="text-sm text-gray-400">
-              No volume mounts found for this agent.
+            <div className="text-sm text-ds-text-muted">
+              No volume mounts found on this Edgelet.
             </div>
           );
         }
@@ -463,7 +455,7 @@ export const buildAgentSlideOverFields = (
             header: "Name",
             render: (row: any) => {
               if (!row?.name)
-                return <span className="text-gray-400">No name</span>;
+                return <span className="text-ds-text-muted">No name</span>;
               return (
                 <ResourceLink
                   path="/config/VolumeMounts"
@@ -478,7 +470,7 @@ export const buildAgentSlideOverFields = (
             key: "version",
             header: "Version",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.version}</span>
+              <span className="text-ds-text">{row.version}</span>
             ),
           },
           {
@@ -487,7 +479,7 @@ export const buildAgentSlideOverFields = (
             render: (row: any) => {
               if (!row?.configMapName)
                 return (
-                  <span className="text-gray-400">No config map name</span>
+                  <span className="text-ds-text-muted">No config map name</span>
                 );
               return (
                 <ResourceLink
@@ -504,7 +496,7 @@ export const buildAgentSlideOverFields = (
             header: "Secret Name",
             render: (row: any) => {
               if (!row?.secretName)
-                return <span className="text-gray-400">No secret name</span>;
+                return <span className="text-ds-text-muted">No secret name</span>;
               return (
                 <ResourceLink
                   path="/config/secret"
@@ -521,7 +513,7 @@ export const buildAgentSlideOverFields = (
           <CustomDataTable
             columns={localColumns}
             data={node.volumeMounts}
-            getRowKey={(row: any) => row.uuid}
+            getRowKey={(row: any) => row.uuid ?? row.name}
           />
         );
       },
@@ -546,7 +538,7 @@ export const buildAgentSlideOverFields = (
             header: "Name",
             render: (row: any) => {
               if (!row?.name) {
-                return <span className="text-gray-400">No name</span>;
+                return <span className="text-ds-text-muted">No name</span>;
               }
               return (
                 <ResourceLink
@@ -603,7 +595,7 @@ export const buildAgentSlideOverFields = (
             header: "Name",
             render: (row: any) => {
               if (!row?.name) {
-                return <span className="text-gray-400">No name</span>;
+                return <span className="text-ds-text-muted">No name</span>;
               }
               if (!isManagedModelSource(row.source)) {
                 return <span>{row.name}</span>;
@@ -617,7 +609,7 @@ export const buildAgentSlideOverFields = (
                     {row.name}
                   </ResourceLink>
                   {row.uuid ? (
-                    <span className="text-xs text-gray-400">{row.uuid}</span>
+                    <span className="text-xs text-ds-text-muted">{row.uuid}</span>
                   ) : null}
                 </span>
               );
@@ -703,7 +695,7 @@ export const buildAgentSlideOverFields = (
             header: "Name",
             render: (row: any) => {
               if (!row?.name) {
-                return <span className="text-gray-400">No name</span>;
+                return <span className="text-ds-text-muted">No name</span>;
               }
               if (!isManagedModelSource(row.source)) {
                 return <span>{row.name}</span>;
@@ -717,7 +709,7 @@ export const buildAgentSlideOverFields = (
                     {row.name}
                   </ResourceLink>
                   {row.uuid ? (
-                    <span className="text-xs text-gray-400">{row.uuid}</span>
+                    <span className="text-xs text-ds-text-muted">{row.uuid}</span>
                   ) : null}
                 </span>
               );
@@ -805,10 +797,10 @@ export const buildAgentSlideOverFields = (
       },
     },
     {
-      label: "Runtime Agent Phase",
+      label: "Runtime Edgelet phase",
       render: (row: any) =>
         row.runtimeAgentPhase ? (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-900/50 text-blue-200 border border-blue-700/50">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-ds-info-bg text-ds-info border border-ds-info/40">
             {row.runtimeAgentPhase}
           </span>
         ) : (
@@ -822,15 +814,11 @@ export const buildAgentSlideOverFields = (
           "N/A"
         ) : (
           <span
-            className="px-2 py-1 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: row.controlPlaneQuiesced ? "#F59E0B" : "#10B981",
-              color: getTextColor(
-                row.controlPlaneQuiesced ? "#F59E0B" : "#10B981",
-              ),
-            }}
+            className={badgeClass(
+              row.controlPlaneQuiesced ? "warning" : "success",
+            )}
           >
-            {row.controlPlaneQuiesced.toString()}
+            {row.controlPlaneQuiesced ? "Yes" : "No"}
           </span>
         ),
     },
@@ -869,8 +857,8 @@ export const buildAgentSlideOverFields = (
 
         if (!agentApplications || agentApplications.length === 0) {
           return (
-            <div className="text-sm text-gray-400">
-              No applications found for this agent.
+            <div className="text-sm text-ds-text-muted">
+              No applications on this Edgelet.
             </div>
           );
         }
@@ -880,7 +868,7 @@ export const buildAgentSlideOverFields = (
             header: "Application Name",
             render: (row: any) => {
               if (!row?.name)
-                return <span className="text-gray-400">No name</span>;
+                return <span className="text-ds-text-muted">No name</span>;
               return (
                 <ResourceLink
                   path="/Workloads/ApplicationList"
@@ -899,16 +887,11 @@ export const buildAgentSlideOverFields = (
                 ? StatusType.ACTIVE
                 : StatusType.INACTIVE;
               const bgColor = StatusColor[statusKey] ?? "#9CA3AF";
-              const textColor = getTextColor(bgColor);
               return (
                 <span
-                  className="px-2 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    backgroundColor: bgColor,
-                    color: textColor,
-                  }}
+                  className={badgeClassForColor(bgColor)}
                 >
-                  {row.isActivated ? "ACTIVE" : "INACTIVE"}
+                  {row.isActivated ? "Active" : "Inactive"}
                 </span>
               );
             },
@@ -919,7 +902,7 @@ export const buildAgentSlideOverFields = (
           <CustomDataTable
             columns={localColumns}
             data={agentApplications}
-            getRowKey={(row: any) => row.uuid}
+            getRowKey={(row: any) => row.id ?? row.name}
           />
         );
       },
@@ -937,12 +920,16 @@ export const buildAgentSlideOverFields = (
           app.microservices?.some((msvc: any) => msvc.iofogUuid === node.uuid),
         );
         const microservices =
-          AgentApplications?.flatMap((app: any) => app.microservices || [])
-            .filter((msvc: any) => msvc.iofogUuid === node.uuid) || [];
+          AgentApplications?.flatMap((app: any) =>
+            (app.microservices || []).map((msvc: any) => ({
+              ...msvc,
+              appName: app.name,
+            })),
+          ).filter((msvc: any) => msvc.iofogUuid === node.uuid) || [];
 
         if (!Array.isArray(microservices) || microservices.length === 0) {
           return (
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-ds-text-muted">
               No microservices available.
             </div>
           );
@@ -951,9 +938,7 @@ export const buildAgentSlideOverFields = (
           key: `${ms.uuid}`,
           name: ms.name || "-",
           status: ms.status?.status || "-",
-          agent:
-            data.activeAgents?.find((a: any) => a.uuid === ms.iofogUuid)
-              ?.name ?? "-",
+          application: ms.appName || ms.application || "-",
           ports: Array.isArray(ms.ports)
             ? ms.ports.map((p: any, i: number) => (
                 <div key={i}>{`${p.internal}:${p.external}/${p.protocol}`}</div>
@@ -967,7 +952,7 @@ export const buildAgentSlideOverFields = (
             header: "Name",
             render: (row: any) => {
               if (!row?.name)
-                return <span className="text-gray-400">No name</span>;
+                return <span className="text-ds-text-muted">No name</span>;
               return (
                 <ResourceLink
                   path="/Workloads/MicroservicesList"
@@ -984,32 +969,27 @@ export const buildAgentSlideOverFields = (
             render: (row: any) => {
               const bgColor =
                 StatusColor[row.status as StatusType] ?? "#9CA3AF";
-              const textColor = getTextColor(bgColor);
               return (
                 <span
-                  className="px-2 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    backgroundColor: bgColor,
-                    color: textColor,
-                  }}
+                  className={badgeClassForColor(bgColor)}
                 >
-                  {row.status}
+                  {formatStatusLabel(row.status)}
                 </span>
               );
             },
           },
           {
-            key: "agent",
-            header: "Agent",
-            formatter: ({ row }: any) => (
-              <span className="text-white">{row.agent}</span>
+            key: "application",
+            header: "Application",
+            render: (row: any) => (
+              <span className="text-ds-text">{row.application}</span>
             ),
           },
           {
             key: "ports",
             header: "Ports",
-            formatter: ({ row }: any) => (
-              <span className="text-white whitespace-pre-wrap break-words">
+            render: (row: any) => (
+              <span className="text-ds-text whitespace-pre-wrap break-words">
                 {row.ports}
               </span>
             ),
@@ -1040,8 +1020,8 @@ export const buildAgentSlideOverFields = (
 
         if (!agentApplications || agentApplications.length === 0) {
           return (
-            <div className="text-sm text-gray-400">
-              No applications found for this agent.
+            <div className="text-sm text-ds-text-muted">
+              No applications on this Edgelet.
             </div>
           );
         }
@@ -1052,7 +1032,7 @@ export const buildAgentSlideOverFields = (
             header: "Application Name",
             render: (row: any) => {
               if (!row?.name)
-                return <span className="text-gray-400">No name</span>;
+                return <span className="text-ds-text-muted">No name</span>;
               return (
                 <ResourceLink
                   path="/Workloads/SystemApplicationList"
@@ -1071,16 +1051,11 @@ export const buildAgentSlideOverFields = (
                 ? StatusType.ACTIVE
                 : StatusType.INACTIVE;
               const bgColor = StatusColor[statusKey] ?? "#9CA3AF";
-              const textColor = getTextColor(bgColor);
               return (
                 <span
-                  className="px-2 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    backgroundColor: bgColor,
-                    color: textColor,
-                  }}
+                  className={badgeClassForColor(bgColor)}
                 >
-                  {row.isActivated ? "ACTIVE" : "INACTIVE"}
+                  {row.isActivated ? "Active" : "Inactive"}
                 </span>
               );
             },
@@ -1091,7 +1066,7 @@ export const buildAgentSlideOverFields = (
           <CustomDataTable
             columns={localColumns}
             data={agentApplications}
-            getRowKey={(row: any) => row.uuid}
+            getRowKey={(row: any) => row.id ?? row.name}
           />
         );
       },
@@ -1114,12 +1089,17 @@ export const buildAgentSlideOverFields = (
 
         const microservices =
           systemAgentApplications
-            ?.flatMap((app: any) => app.microservices || [])
+            ?.flatMap((app: any) =>
+              (app.microservices || []).map((msvc: any) => ({
+                ...msvc,
+                appName: app.name,
+              })),
+            )
             .filter((msvc: any) => msvc.iofogUuid === node.uuid) || [];
 
         if (!Array.isArray(microservices) || microservices.length === 0) {
           return (
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-ds-text-muted">
               No microservices available.
             </div>
           );
@@ -1128,9 +1108,7 @@ export const buildAgentSlideOverFields = (
           key: `${ms.uuid}`,
           name: ms.name || "-",
           status: ms.status?.status || "-",
-          agent:
-            data.activeAgents?.find((a: any) => a.uuid === ms.iofogUuid)
-              ?.name ?? "-",
+          application: ms.appName || ms.application || "-",
           ports: Array.isArray(ms.ports)
             ? ms.ports.map((p: any, i: number) => (
                 <div key={i}>{`${p.internal}:${p.external}/${p.protocol}`}</div>
@@ -1144,7 +1122,7 @@ export const buildAgentSlideOverFields = (
             header: "Name",
             render: (row: any) => {
               if (!row?.name)
-                return <span className="text-gray-400">No name</span>;
+                return <span className="text-ds-text-muted">No name</span>;
               return (
                 <ResourceLink
                   path="/Workloads/SystemMicroservicesList"
@@ -1161,32 +1139,27 @@ export const buildAgentSlideOverFields = (
             render: (row: any) => {
               const bgColor =
                 StatusColor[row.status as StatusType] ?? "#9CA3AF";
-              const textColor = getTextColor(bgColor);
               return (
                 <span
-                  className="px-2 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    backgroundColor: bgColor,
-                    color: textColor,
-                  }}
+                  className={badgeClassForColor(bgColor)}
                 >
-                  {row.status}
+                  {formatStatusLabel(row.status)}
                 </span>
               );
             },
           },
           {
-            key: "agent",
-            header: "Agent",
-            formatter: ({ row }: any) => (
-              <span className="text-white">{row.agent}</span>
+            key: "application",
+            header: "Application",
+            render: (row: any) => (
+              <span className="text-ds-text">{row.application}</span>
             ),
           },
           {
             key: "ports",
             header: "Ports",
-            formatter: ({ row }: any) => (
-              <span className="text-white whitespace-pre-wrap break-words">
+            render: (row: any) => (
+              <span className="text-ds-text whitespace-pre-wrap break-words">
                 {row.ports}
               </span>
             ),

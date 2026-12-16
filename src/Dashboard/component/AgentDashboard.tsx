@@ -1,5 +1,4 @@
 import React from "react";
-import { Cpu } from "lucide-react";
 import ResponsiveApexChart from "@/components/ui/ResponsiveApexChart";
 import { StatusColor, StatusType } from "@/lib/constants/Enums/StatusColor";
 import {
@@ -13,6 +12,11 @@ import {
   formatCpuCoresWithLimit,
   formatMillicoreAxisLabel,
 } from "@/lib/formatting/resourceMetrics";
+import { formatStatusLabel } from "@/lib/formatting/statusLabel";
+import PlatformIcon from "@/components/ui/PlatformIcon";
+import DashboardStateCard from "./DashboardState";
+import { chartUiColors } from "@/lib/theme/tokens";
+import { useColorTheme } from "@/hooks/useColorTheme";
 
 const RESOURCE_CHART_CPU_NOTE =
   "CPU axis in millicores (1000m = 1 core)";
@@ -29,40 +33,33 @@ interface AgentData {
 
 interface AgentDashboardProps {
   agentData: Record<string, AgentData> | undefined;
+  /** True until the first load from the Controller has finished. */
+  loading?: boolean;
 }
 
-const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
-  if (!agentData) {
+const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData, loading }) => {
+  const [colorTheme] = useColorTheme();
+  // Re-read dds tokens after a theme switch.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const ui = React.useMemo(() => chartUiColors(), [colorTheme]);
+  if (!agentData || (loading && Object.keys(agentData).length === 0)) {
     return (
-      <div className="bg-white/5 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col">
-        <div className="flex items-center justify-center h-64">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
-            <p className="text-gray-400 text-lg">Loading agent data...</p>
-          </div>
-        </div>
-      </div>
+      <DashboardStateCard
+        icon="edgelet-node"
+        kind="loading"
+        title="Loading Edgelets…"
+      />
     );
   }
 
-  if (agentData && Object.keys(agentData).length === 0) {
+  if (Object.keys(agentData).length === 0) {
     return (
-      <div className="bg-white/5 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col">
-        <div className="flex items-center justify-center h-64">
-          <div className="text-center">
-            <div className="mb-4">
-              <Cpu
-                className="w-16 h-16 text-gray-400 mx-auto"
-                strokeWidth={1.5}
-              />
-            </div>
-            <p className="text-gray-400 text-lg mb-2">No agents found</p>
-            <p className="text-gray-500 text-sm">
-              No agent data is currently available
-            </p>
-          </div>
-        </div>
-      </div>
+      <DashboardStateCard
+        icon="edgelet-node"
+        kind="empty"
+        title="No Edgelets found"
+        detail="No Edgelet data is available yet."
+      />
     );
   }
 
@@ -94,7 +91,7 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
       fontFamily: "Inter, system-ui, sans-serif",
       toolbar: { show: false },
     },
-    labels: daemonStatusLabels,
+    labels: daemonStatusLabels.map(formatStatusLabel),
     colors: daemonStatusColors,
     dataLabels: {
       enabled: true,
@@ -115,10 +112,10 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
             show: true,
             total: {
               show: true,
-              label: "Total Agents",
+              label: "Total Edgelets",
               fontSize: "16px",
               fontWeight: "600",
-              color: "#ffffff",
+              color: ui.text,
               formatter: function () {
                 return agentArray.length.toString();
               },
@@ -134,7 +131,7 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
           const agentNames = statusGroups[status]
             .map((agent) => `• ${agent.name}`)
             .join("<br />");
-          return agentNames || "No agents";
+          return agentNames || "No Edgelets";
         },
       },
       style: {
@@ -144,7 +141,7 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
     },
     legend: {
       labels: {
-        colors: "#e5e7eb",
+        colors: ui.text,
         fontSize: "14px",
         fontWeight: "500",
       },
@@ -159,13 +156,13 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
     stroke: {
       show: true,
       width: 2,
-      colors: ["#1f2937"],
+      colors: [ui.surface],
     },
   };
 
   const bubbleSeries = Object.keys(statusGroups).map((status) => ({
-    name: status,
-    color: StatusColor[status as keyof typeof StatusColor] || "#FFFFFF",
+    name: formatStatusLabel(status),
+    color: StatusColor[status as keyof typeof StatusColor] || ui.text,
     data: statusGroups[status].map((agent) => ({
       x: cpuUnitsToMillicores(agent.cpuUsage),
       cpuUsageUnits: agent.cpuUsage,
@@ -208,7 +205,7 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
     legend: {
       show: true,
       labels: {
-        colors: "#e5e7eb",
+        colors: ui.text,
         fontSize: "14px",
         fontWeight: "500",
       },
@@ -249,7 +246,7 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
       }) {
         const point = bubbleSeries[seriesIndex].data[dataPointIndex];
         if (!point)
-          return '<div style="padding:12px; color:#fff; font-family: Inter, system-ui, sans-serif;">No data available</div>';
+          return `<div style="padding:12px; color:${ui.text}; font-family: Geist, system-ui, sans-serif;">No data available</div>`;
 
         const memoryPretty = prettyBytes(point.y * MiBFactor);
         const diskPretty = formatAgentDiskUsage(point.diskUsageGiB);
@@ -258,12 +255,12 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
           StatusColor.UNKNOWN;
 
         return `
-              <div style="padding:12px; color:#fff; font-family: Inter, system-ui, sans-serif; background: rgba(0,0,0,0.8); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
-                <div style="font-weight: 600; font-size: 16px; margin-bottom: 8px; color: #f3f4f6;">${point.name}</div>
-                <div style="margin-bottom: 4px;"><span style="color: #9ca3af;">Status:</span> <span style="color: ${statusColor}; font-weight: 500;">${point.daemonStatus}</span></div>
-                <div style="margin-bottom: 4px;"><span style="color: #9ca3af;">CPU:</span> <span style="color: #f3f4f6; font-weight: 500;">${formatCpuCoresWithLimit(point.cpuUsageUnits, point.cpuLimitUnits)}</span></div>
-                <div style="margin-bottom: 4px;"><span style="color: #9ca3af;">Memory:</span> <span style="color: #f3f4f6; font-weight: 500;">${memoryPretty}</span></div>
-                <div><span style="color: #9ca3af;">Disk:</span> <span style="color: #f3f4f6; font-weight: 500;">${diskPretty}</span></div>
+              <div style="padding:12px; color:${ui.text}; font-family: Geist, system-ui, sans-serif; background: ${ui.raised}; border-radius: 8px; border: 1px solid ${ui.border};">
+                <div style="font-weight: 600; font-size: 16px; margin-bottom: 8px; color: ${ui.text};">${point.name}</div>
+                <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Status:</span> <span style="color: ${statusColor}; font-weight: 500;">${formatStatusLabel(point.daemonStatus)}</span></div>
+                <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">CPU:</span> <span style="color: ${ui.text}; font-weight: 500;">${formatCpuCoresWithLimit(point.cpuUsageUnits, point.cpuLimitUnits)}</span></div>
+                <div style="margin-bottom: 4px;"><span style="color: ${ui.muted};">Memory:</span> <span style="color: ${ui.text}; font-weight: 500;">${memoryPretty}</span></div>
+                <div><span style="color: ${ui.muted};">Disk:</span> <span style="color: ${ui.text}; font-weight: 500;">${diskPretty}</span></div>
               </div>
             `;
       },
@@ -276,7 +273,7 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
       title: {
         text: "CPU usage (millicores)",
         style: {
-          color: "#e5e7eb",
+          color: ui.text,
           fontSize: "14px",
           fontWeight: "600",
         },
@@ -284,7 +281,7 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
       },
       labels: {
         style: {
-          colors: "#9ca3af",
+          colors: ui.muted,
           fontSize: "12px",
           fontWeight: "500",
         },
@@ -292,11 +289,11 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
       },
       axisBorder: {
         show: true,
-        color: "#374151",
+        color: ui.border,
       },
       axisTicks: {
         show: true,
-        color: "#374151",
+        color: ui.border,
       },
     },
     yaxis: {
@@ -306,14 +303,14 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
       title: {
         text: "Memory Usage (MB)",
         style: {
-          color: "#e5e7eb",
+          color: ui.text,
           fontSize: "14px",
           fontWeight: "600",
         },
       },
       labels: {
         style: {
-          colors: "#9ca3af",
+          colors: ui.muted,
           fontSize: "12px",
           fontWeight: "500",
         },
@@ -321,17 +318,17 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
       },
       axisBorder: {
         show: true,
-        color: "#374151",
+        color: ui.border,
       },
       axisTicks: {
         show: true,
-        color: "#374151",
+        color: ui.border,
       },
     },
     theme: { mode: "dark" as const },
     grid: {
       show: true,
-      borderColor: "#374151",
+      borderColor: ui.border,
       strokeDashArray: 3,
       xaxis: {
         lines: {
@@ -347,25 +344,25 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
   };
 
   return (
-    <div className="bg-white/5 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 shadow-2xl w-full h-full flex flex-col hover:bg-white/10 transition-all duration-300">
+    <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-6 w-full h-full flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-            <Cpu className="w-6 h-6 text-white" strokeWidth={2} />
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-ds-md border border-ds-border bg-ds-surface-raised">
+            <PlatformIcon name="edgelet-node" size={24} />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white">Compute Nodes</h1>
-            <p className="text-gray-400 text-sm">
-              Compute Node monitoring and status
+            <h2 className="text-xl font-semibold text-ds-text">Edgelets</h2>
+            <p className="text-ds-text-muted text-sm">
+              Edgelet status and resource use
             </p>
           </div>
         </div>
         <div className="text-right">
-          <div className="text-3xl font-bold text-white">
+          <div className="text-3xl font-bold text-ds-text">
             {agentArray.length}
           </div>
-          <div className="text-sm text-gray-400">Total Agents</div>
+          <div className="text-sm text-ds-text-muted">Total Edgelets</div>
         </div>
       </div>
 
@@ -394,7 +391,7 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
                 {count}
               </div>
               <div className="text-xs sm:text-sm" style={{ color: color }}>
-                {status}
+                {formatStatusLabel(status)}
               </div>
             </div>
           );
@@ -404,12 +401,12 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
       <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-2 3xl:grid-cols-2 gap-6 sm:gap-8 xl:gap-10 2xl:gap-12 w-full flex-1">
         <div className="w-full">
           <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <h2 className="text-white text-base sm:text-lg xl:text-xl 2xl:text-2xl font-semibold">
-              Compute Nodes Status Distribution
+            <h2 className="text-ds-text text-base sm:text-lg xl:text-xl 2xl:text-2xl font-semibold">
+              Edgelets by status
             </h2>
-            <div className="text-xs sm:text-sm text-gray-400">Real-time</div>
+            <div className="text-xs sm:text-sm text-ds-text-muted">Real-time</div>
           </div>
-          <div className="bg-gray-800/50 rounded-xl p-3 sm:p-4 border border-gray-700/50">
+          <div className="bg-ds-surface/50 rounded-xl p-3 sm:p-4 border border-ds-border/50">
             <ResponsiveApexChart
               options={daemonStatusChartOptions}
               series={daemonStatusChartSeries}
@@ -427,14 +424,14 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentData }) => {
 
         <div className="w-full">
           <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <h2 className="text-white text-base sm:text-lg xl:text-xl 2xl:text-2xl font-semibold">
+            <h2 className="text-ds-text text-base sm:text-lg xl:text-xl 2xl:text-2xl font-semibold">
               Resource Utilization
             </h2>
-            <div className="text-xs sm:text-sm text-gray-400 text-right max-w-xs">
+            <div className="text-xs sm:text-sm text-ds-text-muted text-right max-w-xs">
               CPU vs Memory · {RESOURCE_CHART_CPU_NOTE}
             </div>
           </div>
-          <div className="bg-gray-800/50 rounded-xl p-3 sm:p-4 border border-gray-700/50">
+          <div className="bg-ds-surface/50 rounded-xl p-3 sm:p-4 border border-ds-border/50">
             <ResponsiveApexChart
               options={bubbleChartOptions}
               series={bubbleSeries}

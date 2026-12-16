@@ -1,0 +1,168 @@
+/* Datasance Design System components v0.7. Load tokens/tokens.css first; this file holds no colour or size values of its own. */
+.ds-label-sm { font-family: var(--ds-font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-text-muted); }
+
+/* Focus: one rule for every interactive part */
+.ds-btn:focus-visible, .ds-input:focus-visible, .ds-nav a:focus-visible, .ds-nav button.ds-nav__link:focus-visible, .ds-side a:focus-visible, .ds-code__copy:focus-visible, .ds-link:focus-visible, .ds-card--interactive:focus-visible, .ds-table-wrap:focus-visible, .ds-figure-scroll:focus-visible {
+  outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+/* A code block clips its children (overflow: hidden), so its scrolling pre draws the ring inside. */
+.ds-code pre:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: -2px; }
+
+/* Button */
+.ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2); box-sizing: border-box;
+  height: var(--ds-control-md); padding: 0 var(--ds-space-4); border-radius: var(--ds-radius-md); border: 1px solid transparent;
+  font-family: var(--ds-font-sans); font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.ds-btn--primary { background: var(--ds-brand); color: var(--ds-text-on-brand); border-color: var(--ds-brand); }
+.ds-btn--primary:hover { background: var(--ds-brand-hover); border-color: var(--ds-brand-hover); }
+.ds-btn--secondary { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border-strong); }
+.ds-btn--secondary:hover { background: var(--ds-bg-subtle); }
+.ds-btn--ghost { background: transparent; color: var(--ds-text); }
+.ds-btn--ghost:hover { background: var(--ds-bg-subtle); }
+.ds-btn--danger { background: var(--ds-surface); color: var(--ds-error); border-color: var(--ds-error); }
+.ds-btn--danger:hover { background: var(--ds-error-bg); }
+.ds-btn--sm { height: var(--ds-control-sm); padding: 0 var(--ds-space-3); font-size: 13px; border-radius: var(--ds-radius-sm); }
+.ds-btn--lg { height: var(--ds-control-lg); padding: 0 var(--ds-space-5); font-size: 15px; }
+.ds-btn:disabled, .ds-btn[aria-disabled="true"] { background: var(--ds-bg-subtle); color: var(--ds-text-subtle); border-color: var(--ds-border); cursor: not-allowed; }
+.ds-btn svg { width: 16px; height: 16px; flex: none; }
+
+/* Input */
+.ds-field { display: flex; flex-direction: column; gap: var(--ds-space-1); max-width: 360px; }
+.ds-field__label { font-size: 14px; line-height: 22px; font-weight: 500; color: var(--ds-text); }
+.ds-field__help { font-size: 13px; line-height: 20px; color: var(--ds-text-muted); }
+.ds-field__error { font-size: 13px; line-height: 20px; color: var(--ds-error); }
+.ds-input { box-sizing: border-box; width: 100%; height: var(--ds-control-md); padding: 0 var(--ds-space-3); border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-border-input); background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font-sans); font-size: 14px; line-height: 22px; }
+.ds-input::placeholder { color: var(--ds-text-subtle); }
+.ds-input:focus-visible { border-color: var(--ds-focus); }
+.ds-input--mono { font-family: var(--ds-font-mono); font-size: 13px; }
+.ds-input[aria-invalid="true"] { border-color: var(--ds-error); }
+.ds-input:disabled { background: var(--ds-bg-subtle); color: var(--ds-text-subtle); border-color: var(--ds-border); }
+
+/* Badge */
+.ds-badge { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: 24px; padding: 0 10px; border-radius: var(--ds-radius-full);
+  font-family: var(--ds-font-sans); font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; background: var(--ds-bg-subtle); color: var(--ds-text-muted); }
+.ds-badge--dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ds-badge--accent { background: var(--ds-selected-bg); color: var(--ds-accent-strong); }
+.ds-badge--success { background: var(--ds-success-bg); color: var(--ds-success); }
+.ds-badge--warning { background: var(--ds-warning-bg); color: var(--ds-warning); }
+.ds-badge--error { background: var(--ds-error-bg); color: var(--ds-error); }
+.ds-badge--info { background: var(--ds-info-bg); color: var(--ds-info); }
+.ds-badge--edge-ai { background: var(--ds-edge-ai-bg); color: var(--ds-edge-ai); }
+.ds-badge--mono { font-family: var(--ds-font-mono); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; }
+
+/* Card */
+.ds-card { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--ds-space-2); padding: var(--ds-space-6);
+  background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); color: var(--ds-text); }
+.ds-card__title { margin: 0; font-size: 21px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.ds-card__body { margin: 0; font-size: 14px; line-height: 22px; color: var(--ds-text-muted); }
+.ds-card__footer { margin-top: var(--ds-space-2); font-size: 14px; line-height: 22px; font-weight: 600; }
+.ds-card__stat { font-family: var(--ds-font-mono); font-size: 30px; line-height: 36px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ds-card--interactive { text-decoration: none; }
+.ds-card--interactive:hover { border-color: var(--ds-border-strong); }
+.ds-link { color: var(--ds-link); text-decoration: underline; text-underline-offset: 3px; }
+.ds-link--quiet { text-decoration: none; }
+.ds-link--quiet:hover { text-decoration: underline; }
+
+/* Table */
+.ds-table-wrap { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); overflow: hidden; overflow-x: auto; background: var(--ds-surface); }
+/* Figure that scrolls sideways when the viewport is narrower than the picture's own width: wide narrative diagrams (N3, N7 web exports) on phones. */
+.ds-figure-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.ds-figure-scroll > img, .ds-figure-scroll > svg { display: block; width: 100%; height: auto; min-width: calc(var(--ds-figure-min-width, 0) * 1px); }
+.ds-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; color: var(--ds-text); }
+.ds-table th { text-align: left; padding: 10px var(--ds-space-4); background: var(--ds-bg-subtle); border-bottom: 1px solid var(--ds-border);
+  font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ds-text-muted); }
+.ds-table td { padding: var(--ds-space-3) var(--ds-space-4); border-bottom: 1px solid var(--ds-border); }
+/* Row headers (v0.11): <th scope="row"> in the body looks like a body cell; only the header row is set as a header. */
+.ds-table tbody th { padding: var(--ds-space-3) var(--ds-space-4); background: none; border-bottom: 1px solid var(--ds-border); font-size: 14px; line-height: 22px; font-weight: 400; color: var(--ds-text); }
+.ds-table tbody tr:last-child td, .ds-table tbody tr:last-child th { border-bottom: 0; }
+.ds-table tbody tr:hover td, .ds-table tbody tr:hover th { background: var(--ds-bg-subtle); }
+.ds-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ds-table .is-mono { font-family: var(--ds-font-mono); font-size: 13px; font-weight: 500; white-space: nowrap; }
+
+/* Alert */
+.ds-alert { display: grid; grid-template-columns: 20px 1fr; gap: var(--ds-space-3); padding: var(--ds-space-4); border-radius: var(--ds-radius-lg);
+  border: 1px solid var(--ds-border); background: var(--ds-info-bg); color: var(--ds-text); font-size: 14px; line-height: 22px; }
+.ds-alert__icon { width: 20px; height: 20px; margin-top: 1px; color: var(--ds-info); }
+.ds-alert__title { margin: 0; font-weight: 600; }
+.ds-alert__body { margin: 0; }
+.ds-alert--success { background: var(--ds-success-bg); } .ds-alert--success .ds-alert__icon { color: var(--ds-success); }
+.ds-alert--warning { background: var(--ds-warning-bg); } .ds-alert--warning .ds-alert__icon { color: var(--ds-warning); }
+.ds-alert--error { background: var(--ds-error-bg); } .ds-alert--error .ds-alert__icon { color: var(--ds-error); }
+
+/* Code */
+.ds-code { border-radius: var(--ds-radius-lg); background: var(--ds-code-bg); color: var(--ds-code-text); border: 1px solid var(--ds-code-bg); overflow: hidden; }
+[data-theme="dark"] .ds-code { border-color: var(--ds-border); }
+.ds-code__bar { display: flex; align-items: center; justify-content: space-between; padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
+  font-family: var(--ds-font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-code-muted); }
+.ds-code__copy { height: 28px; padding: 0 var(--ds-space-3); border-radius: var(--ds-radius-sm); border: 1px solid var(--ds-code-muted); background: transparent;
+  color: var(--ds-code-text); font-family: var(--ds-font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.ds-code pre { margin: 0; padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-4); font-family: var(--ds-font-mono); font-size: 14px; line-height: 22px; white-space: pre; overflow-x: auto; }
+.ds-code .p { color: var(--ds-code-prompt); user-select: none; }
+.ds-code .c { color: var(--ds-code-muted); }
+.ds-code .k { color: var(--ds-code-prompt); }
+.ds-inline-code { font-family: var(--ds-font-mono); font-size: 0.875em; padding: 1px 6px; border-radius: var(--ds-radius-xs); background: var(--ds-bg-subtle); border: 1px solid var(--ds-border); color: var(--ds-text); }
+
+/* Nav: top bar (website, docs) */
+.ds-nav { display: flex; align-items: center; gap: var(--ds-space-8); height: 64px; padding: 0 var(--ds-space-6); background: var(--ds-bg); border-bottom: 1px solid var(--ds-border); }
+.ds-nav__brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ds-text); text-decoration: none; font-size: 18px; font-weight: 600; letter-spacing: -0.03em; }
+.ds-nav__links { display: flex; align-items: center; gap: var(--ds-space-1); flex: 1; margin: 0; padding: 0; list-style: none; }
+.ds-nav a.ds-nav__link { display: inline-flex; align-items: center; line-height: 20px; padding: 6px var(--ds-space-3); border-radius: var(--ds-radius-sm); color: var(--ds-text-muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+.ds-nav a.ds-nav__link:hover { color: var(--ds-text); background: var(--ds-bg-subtle); }
+.ds-nav a.ds-nav__link[aria-current="page"] { color: var(--ds-text); font-weight: 600; }
+/* Top bar, contained (v0.8): the bar keeps its full-width ground and border, and .ds-nav__inner holds the row, so the page can line it up with its own content column. */
+.ds-nav:has(> .ds-nav__inner) { padding: 0; }
+.ds-nav__inner { display: flex; align-items: center; gap: var(--ds-space-8); height: 100%; box-sizing: border-box; }
+/* Top bar dropdown (v0.8): a disclosure. A button.ds-nav__link with aria-expanded and aria-controls opens a .ds-nav__menu list of links under it. No animation. */
+.ds-nav__item { position: relative; }
+.ds-nav button.ds-nav__link { display: inline-flex; align-items: center; gap: var(--ds-space-1); padding: 6px var(--ds-space-2) 6px var(--ds-space-3); border: 0; border-radius: var(--ds-radius-sm); background: transparent;
+  color: var(--ds-text-muted); font-family: var(--ds-font-sans); font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer; }
+.ds-nav button.ds-nav__link:hover, .ds-nav button.ds-nav__link[aria-expanded="true"] { color: var(--ds-text); background: var(--ds-bg-subtle); }
+.ds-nav button.ds-nav__link.is-current { color: var(--ds-text); font-weight: 600; }
+.ds-nav__chevron { flex: none; }
+.ds-nav__link[aria-expanded="true"] .ds-nav__chevron { transform: rotate(180deg); }
+.ds-nav__menu { position: absolute; top: calc(100% + var(--ds-space-2)); left: 0; z-index: 1; display: flex; flex-direction: column; gap: 2px; min-width: 240px; box-sizing: border-box; margin: 0;
+  padding: var(--ds-space-2); list-style: none; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-overlay); }
+.ds-nav__menu[hidden] { display: none; }
+.ds-nav__menu a { display: flex; align-items: center; min-height: var(--ds-control-lg); box-sizing: border-box; padding: 0 var(--ds-space-3); border-radius: var(--ds-radius-sm);
+  color: var(--ds-text-muted); text-decoration: none; font-size: 14px; line-height: 20px; white-space: nowrap; }
+.ds-nav__menu a:hover { color: var(--ds-text); background: var(--ds-bg-subtle); }
+.ds-nav__menu a[aria-current="page"] { color: var(--ds-text); font-weight: 600; background: var(--ds-selected-bg); }
+/* The overview link set apart from the pages under it (v0.11): a rule under its <li>, the same 1px line and spacing as the v0.8 separator, without an extra list item. */
+.ds-nav__menu > .ds-nav__menu-overview { padding-bottom: calc(var(--ds-space-1) + 2px); margin-bottom: var(--ds-space-1); border-bottom: 1px solid var(--ds-border); }
+/* Dropdown groups (v0.15): a menu whose pages fall into named groups, side by side in columns under the overview link. Each group is an <li class="ds-nav__group"> with a .ds-label-sm name and its own <ul> of links. */
+.ds-nav__menu--groups { display: grid; grid-template-columns: repeat(2, auto); column-gap: var(--ds-space-2); row-gap: 2px; }
+.ds-nav__menu--groups > .ds-nav__menu-overview { grid-column: 1 / -1; }
+.ds-nav__group { display: flex; flex-direction: column; gap: 2px; }
+.ds-nav__group-label { margin: 0; padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-1); }
+.ds-nav__group > ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+/* Nav buttons keep the default 40px look; a transparent layer stretches the tap target to ds-control-lg (44px). The -1px covers the button border, which sits outside the layer's containing block. */
+.ds-nav .ds-btn { position: relative; }
+.ds-nav .ds-btn::after { content: ""; position: absolute; inset: calc((var(--ds-control-md) - var(--ds-control-lg)) / 2 - 1px) -1px; }
+/* Nav: side (EdgeOps Console, docs) */
+.ds-side { display: flex; flex-direction: column; gap: 2px; width: 232px; box-sizing: border-box; padding: var(--ds-space-4) var(--ds-space-3); background: var(--ds-bg-subtle); border-right: 1px solid var(--ds-border); }
+.ds-side__group { margin: var(--ds-space-4) 0 var(--ds-space-1); padding: 0 var(--ds-space-3); }
+.ds-side a { display: flex; align-items: center; gap: var(--ds-space-2); padding: 7px var(--ds-space-3); border-radius: var(--ds-radius-sm); color: var(--ds-text-muted); text-decoration: none; font-size: 14px; line-height: 22px; }
+.ds-side a:hover { color: var(--ds-text); background: var(--ds-surface-raised); }
+.ds-side a[aria-current="page"] { background: var(--ds-selected-bg); color: var(--ds-text); font-weight: 600; }
+
+/* Symbol: the Cairn as inline SVG (markup in components/symbol.html). Colours follow the theme. */
+.ds-symbol { display: inline-block; flex: none; width: 32px; height: 32px; }
+.ds-symbol--lg { width: 64px; height: 64px; }
+.ds-symbol--sm { width: 24px; height: 24px; } /* pixel-fitted 24 px drawing only */
+.ds-symbol--xs { width: 16px; height: 16px; } /* pixel-fitted 16 px drawing only */
+.ds-symbol__stone { fill: var(--ds-symbol-stone); }
+.ds-symbol__top { fill: var(--ds-symbol-top); }
+
+/* Icon: Lucide UI icons (icons/ui/README.md). 1.5 px stroke at every size, colour from the text. */
+.ds-icon { display: inline-block; flex: none; width: 20px; height: 20px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ds-icon * { vector-effect: non-scaling-stroke; }
+.ds-icon--16 { width: 16px; height: 16px; }
+.ds-icon--24 { width: 24px; height: 24px; }
+/* Brand marks (v0.13): the owners' filled marks from icons/brand/, one colour from the text, no stroke. */
+.ds-icon--brand { fill: currentColor; stroke: none; }
+
+/* Band: the one full-bleed navy band on a light web page. tokens.css gives .ds-band the dark tokens, so text, links, cards and focus inside need no other class.
+   Photo band (N2): add ds-band--photo and put <img class="ds-band__photo" alt=""> first; a navy-950 wash covers it at --ds-band-wash (default 0.74, N2 default). Cards are 90% opaque, as in N2. */
+.ds-band { position: relative; isolation: isolate; background: var(--ds-bg); color: var(--ds-text); }
+.ds-band__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.ds-band--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ds-navy-950); opacity: var(--ds-band-wash, 0.74); pointer-events: none; }
+.ds-band--photo .ds-card { background: color-mix(in srgb, var(--ds-surface) 90%, transparent); }

@@ -42,7 +42,12 @@ export type {
   InteractionEnrollResponse,
   InteractionCompleteResponse,
 } from "./interactionApi";
-export { runAuthBootstrap, tryConsumeOAuthCallbackFromLocation, applyPostLogoutBootstrap, installBfcacheSessionGuard } from "./bootstrap";
+export {
+  runAuthBootstrap,
+  tryConsumeOAuthCallbackFromLocation,
+  applyPostLogoutBootstrap,
+  installBfcacheSessionGuard,
+} from "./bootstrap";
 export {
   buildLogoutRedirectUrl,
   redirectToLoginAfterLogout,

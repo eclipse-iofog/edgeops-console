@@ -3,7 +3,7 @@ import type { MouseEvent, ReactNode } from "react";
 import { useWorkbench } from "@/app/providers";
 
 export const RESOURCE_LINK_CLASS =
-  "text-blue-400 underline cursor-pointer bg-transparent border-0 p-0 text-left";
+  "text-ds-link underline cursor-pointer bg-transparent border-0 p-0 text-left";
 
 type ResourceLinkProps = {
   path: string;

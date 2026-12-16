@@ -102,17 +102,17 @@ function PollingSettings() {
   };
 
   return (
-    <div className="bg-gray-900 text-white p-4">
-      <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+    <div className="bg-ds-bg text-ds-text p-4">
+      <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
         Polling Settings
       </h1>
 
       <div className="max-w-2xl mt-6 space-y-6">
-        <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-          <h2 className="text-lg font-semibold mb-4 text-white">
+        <div className="bg-ds-surface rounded-lg p-6 border border-ds-border">
+          <h2 className="text-lg font-semibold mb-4 text-ds-text">
             Polling Intervals
           </h2>
-          <p className="text-sm text-gray-400 mb-6">
+          <p className="text-sm text-ds-text-muted mb-6">
             Configure how frequently the application fetches data from the
             controller. Lower values provide more real-time updates but may
             increase server load.
@@ -122,11 +122,11 @@ function PollingSettings() {
             <div>
               <label
                 htmlFor="main-interval"
-                className="block text-sm font-medium text-gray-300 mb-2"
+                className="block text-sm font-medium text-ds-text-muted mb-2"
               >
                 Main Polling Interval (ms)
               </label>
-              <p className="text-xs text-gray-500 mb-2">
+              <p className="text-xs text-ds-text-subtle mb-2">
                 Controls refresh rate for agents, applications, and system
                 applications list
               </p>
@@ -138,9 +138,9 @@ function PollingSettings() {
                 step="1000"
                 value={mainInterval}
                 onChange={handleMainIntervalChange}
-                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-ds-surface-raised border border-ds-border-strong rounded text-ds-text focus:outline-none focus:ring-2 focus:ring-ds-focus focus:border-transparent"
               />
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-ds-text-subtle mt-1">
                 Range: 1000ms - 60000ms (Current: {mainInterval}ms ={" "}
                 {(mainInterval / 1000).toFixed(1)}s)
               </p>
@@ -149,11 +149,11 @@ function PollingSettings() {
             <div>
               <label
                 htmlFor="list-interval"
-                className="block text-sm font-medium text-gray-300 mb-2"
+                className="block text-sm font-medium text-ds-text-muted mb-2"
               >
                 List Polling Interval (ms)
               </label>
-              <p className="text-xs text-gray-500 mb-2">
+              <p className="text-xs text-ds-text-subtle mb-2">
                 Controls refresh rate for configuration and access-control list
                 pages while their workbench tab is active
               </p>
@@ -165,9 +165,9 @@ function PollingSettings() {
                 step="1000"
                 value={listInterval}
                 onChange={handleListIntervalChange}
-                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-ds-surface-raised border border-ds-border-strong rounded text-ds-text focus:outline-none focus:ring-2 focus:ring-ds-focus focus:border-transparent"
               />
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-ds-text-subtle mt-1">
                 Range: 1000ms - 60000ms (Current: {listInterval}ms ={" "}
                 {(listInterval / 1000).toFixed(1)}s)
               </p>
@@ -176,11 +176,11 @@ function PollingSettings() {
             <div>
               <label
                 htmlFor="slideover-interval"
-                className="block text-sm font-medium text-gray-300 mb-2"
+                className="block text-sm font-medium text-ds-text-muted mb-2"
               >
                 Slideover Polling Interval (ms)
               </label>
-              <p className="text-xs text-gray-500 mb-2">
+              <p className="text-xs text-ds-text-subtle mb-2">
                 Controls refresh rate for data displayed in slideover panels
                 when they are open
               </p>
@@ -192,9 +192,9 @@ function PollingSettings() {
                 step="1000"
                 value={slideoverInterval}
                 onChange={handleSlideoverIntervalChange}
-                className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-ds-surface-raised border border-ds-border-strong rounded text-ds-text focus:outline-none focus:ring-2 focus:ring-ds-focus focus:border-transparent"
               />
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-ds-text-subtle mt-1">
                 Range: 1000ms - 60000ms (Current: {slideoverInterval}ms ={" "}
                 {(slideoverInterval / 1000).toFixed(1)}s)
               </p>
@@ -206,14 +206,14 @@ function PollingSettings() {
           <button
             onClick={handleReset}
             disabled={!hasChanges}
-            className="px-4 py-2 bg-gray-700 text-white rounded hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="px-4 py-2 bg-ds-surface-raised text-ds-text rounded hover:bg-ds-surface-raised disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Reset
           </button>
           <button
             onClick={handleSave}
             disabled={!hasChanges}
-            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="px-4 py-2 bg-ds-brand text-ds-text-on-brand rounded hover:bg-ds-brand/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Save
           </button>

@@ -274,7 +274,7 @@ function CatalogMicroservices() {
       header: "Name",
       render: (row: any) => (
         <div
-          className="cursor-pointer text-blue-400 hover:underline"
+          className="cursor-pointer text-ds-link hover:underline"
           onClick={() => handleRowClick(row)}
         >
           {row.name}
@@ -290,7 +290,7 @@ function CatalogMicroservices() {
       key: "registryId",
       header: "Registry Id",
       render: (row: any) => {
-        if (!row?.registryId) return <span className="text-gray-400">N/A</span>;
+        if (!row?.registryId) return <span className="text-ds-text-muted">N/A</span>;
         return (
           <ResourceLink
             path="/config/Registries"
@@ -373,7 +373,7 @@ function CatalogMicroservices() {
       isFullSection: true,
       render: (row: any) => (
         <div className="space-y-2">
-          <div className="text-sm font-medium text-gray-300">Registry Id</div>
+          <div className="text-sm font-medium text-ds-text-muted">Registry Id</div>
           <CatalogImageRegistryPicker
             registryId={row?.registryId}
             registries={registries as any[]}
@@ -420,14 +420,14 @@ function CatalogMicroservices() {
             key: "architecture",
             header: "Architecture",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.architecture}</span>
+              <span className="text-ds-text">{row.architecture}</span>
             ),
           },
           {
             key: "containerImage",
             header: "Container Image",
             formatter: ({ row }: any) => (
-              <span className="text-white">{row.containerImage}</span>
+              <span className="text-ds-text">{row.containerImage}</span>
             ),
           },
         ];
@@ -451,14 +451,14 @@ function CatalogMicroservices() {
             open={true}
             message="Fetching Catalog Microservices"
             spinnerSize="lg"
-            spinnerColor="text-green-500"
+            spinnerColor="text-ds-success"
             overlayOpacity={60}
           />
         </>
       ) : (
         <>
-          <div className="bg-gray-900 text-white p-4">
-            <h1 className="text-2xl font-bold mb-4 text-white border-b border-gray-700 pb-2">
+          <div className="bg-ds-bg text-ds-text p-4">
+            <h1 className="text-2xl font-bold mb-4 text-ds-text border-b border-ds-border pb-2">
               Catalog Microservices
             </h1>
 
@@ -490,7 +490,7 @@ function CatalogMicroservices() {
         open={loading}
         message={loadingMessage}
         spinnerSize="lg"
-        spinnerColor="text-green-500"
+        spinnerColor="text-ds-success"
         overlayOpacity={60}
       />
 

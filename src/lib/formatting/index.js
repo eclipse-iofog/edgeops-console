@@ -1,4 +1,4 @@
-import { theme } from "../../Theme/ThemeProvider";
+import { theme } from "../../Theme/legacyColors";
 
 import {
   Play as PlayIcon,

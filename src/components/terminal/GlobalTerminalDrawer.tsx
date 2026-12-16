@@ -2,6 +2,10 @@ import React, { useMemo, useCallback, useRef } from "react";
 import { useTerminal } from "@/app/providers";
 import { useLogViewer } from "@/app/providers";
 import ResizableBottomDrawer from "./ResizableBottomDrawer";
+import {
+  SIDEBAR_WIDTH_COLLAPSED,
+  SIDEBAR_WIDTH_EXPANDED,
+} from "@/components/layout/sidebarConstants";
 import StableTerminalTab from "./StableTerminalTab";
 import StableYamlTab from "@/components/yaml/StableYamlTab";
 import StableDeployTab from "@/components/yaml/StableDeployTab";
@@ -418,7 +422,7 @@ const GlobalTerminalDrawer = ({
     return "Sessions";
   };
 
-  const sidebarWidth = measuredSidebarWidth ?? (sidebarCollapsed ? 80 : 270);
+  const sidebarWidth = measuredSidebarWidth ?? (sidebarCollapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH_EXPANDED);
 
   return (
     <>

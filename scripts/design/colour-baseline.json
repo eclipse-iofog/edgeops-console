@@ -1,0 +1,12 @@
+{
+  "src/Dashboard/component/ClusterControllersDashboard.tsx": 2,
+  "src/Events/index.tsx": 7,
+  "src/features/agents/AgentSlideOverPanel.tsx": 4,
+  "src/Identity/Account/index.tsx": 3,
+  "src/Identity/Users/index.tsx": 1,
+  "src/MessageBus/Users/index.tsx": 2,
+  "src/Workloads/Applications/index.tsx": 1,
+  "src/Workloads/Microservices/index.tsx": 3,
+  "src/Workloads/SystemApplications/index.tsx": 1,
+  "src/Workloads/SystemMicroservices/index.tsx": 1
+}
