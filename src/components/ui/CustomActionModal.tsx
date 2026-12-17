@@ -1,6 +1,7 @@
 import { Dialog, Transition } from "@headlessui/react";
 import React, { Fragment } from "react";
 import { X as CloseOutlinedIcon } from "lucide-react";
+import { confirmButtonClass, type ConfirmVariant } from "./confirmButton";
 
 type CustomActionModalProps = {
   open: boolean;
@@ -9,7 +10,7 @@ type CustomActionModalProps = {
   child?: React.ReactNode;
   cancelLabel?: string;
   confirmLabel?: string;
-  confirmColor?: string;
+  confirmVariant?: ConfirmVariant;
   title?: string;
 };
 
@@ -19,7 +20,7 @@ const CustomActionModal = ({
   onCancel,
   cancelLabel = "Cancel",
   confirmLabel = "Close Anyway",
-  confirmColor,
+  confirmVariant = "danger",
   child,
   title,
 }: CustomActionModalProps) => {
@@ -91,11 +92,7 @@ const CustomActionModal = ({
                   {onConfirm && (
                     <button
                       onClick={onConfirm}
-                      className={`px-4 py-2 ${
-                        confirmColor
-                          ? `bg-${confirmColor}-600 hover:bg-${confirmColor}-700`
-                          : "bg-ds-error hover:bg-ds-error/90"
-                      } text-ds-text-on-brand rounded`}
+                      className={`px-4 py-2 rounded ${confirmButtonClass(confirmVariant)}`}
                     >
                       {confirmLabel}
                     </button>

@@ -16545,7 +16545,7 @@ SOFTWARE.
 
 Components:
 
-- vite@7.3.7 (MIT)
+- vite@7.3.8 (MIT)
 
 ```
 # Vite core license

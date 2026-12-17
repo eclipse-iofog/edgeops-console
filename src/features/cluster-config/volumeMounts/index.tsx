@@ -599,7 +599,7 @@ function VolumeMounts() {
               setAgentsToAttach([]);
             }}
             confirmLabel="Attach"
-            confirmColor="blue"
+            confirmVariant="primary"
             child={
               <div className="h-[14vh]">
                 <CustomSelect
@@ -624,7 +624,7 @@ function VolumeMounts() {
               setAgentsToDetach([]);
             }}
             confirmLabel="Detach"
-            confirmColor="blue"
+            confirmVariant="primary"
             child={
               <div className="h-[14vh]">
                 <CustomSelect

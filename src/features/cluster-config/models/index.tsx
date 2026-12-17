@@ -655,7 +655,7 @@ function Models() {
               setAgentsToAttach([]);
             }}
             confirmLabel="Attach"
-            confirmColor="blue"
+            confirmVariant="primary"
             child={
               <div className="h-[14vh]">
                 <CustomSelect
@@ -680,7 +680,7 @@ function Models() {
               setAgentsToDetach([]);
             }}
             confirmLabel="Detach"
-            confirmColor="blue"
+            confirmVariant="primary"
             child={
               <div className="h-[14vh]">
                 <CustomSelect

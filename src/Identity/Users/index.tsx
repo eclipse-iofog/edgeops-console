@@ -643,7 +643,7 @@ function IdentityUsersList() {
           }}
           onConfirm={handleCreateUser}
           confirmLabel={saving ? "Creating…" : "Create"}
-          confirmColor="green"
+          confirmVariant="success"
           child={userFormFields}
         />
 
@@ -653,7 +653,7 @@ function IdentityUsersList() {
           onCancel={() => setShowEditModal(false)}
           onConfirm={handleUpdateUser}
           confirmLabel={saving ? "Saving…" : "Save"}
-          confirmColor="blue"
+          confirmVariant="primary"
           child={userFormFields}
         />
 
@@ -679,7 +679,7 @@ function IdentityUsersList() {
             setShowResetModal(false);
             setResetResult(null);
           }}
-          confirmColor="blue"
+          confirmVariant="primary"
           child={
             <div className="space-y-3">
               <p className="text-sm text-ds-text">

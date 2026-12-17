@@ -528,7 +528,7 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
         message={"This action restarts the Edgelet node."}
         cancelLabel={"Cancel"}
         confirmLabel={"Restart"}
-        confirmColor="bg-blue"
+        confirmVariant="primary"
       />
       <UnsavedChangesModal
         open={showDeleteConfirmModal}
@@ -566,10 +566,10 @@ const AgentSlideOverPanel: React.FC<AgentSlideOverPanelProps> = ({
             ? "Rollback"
             : "Upgrade"
         }
-        confirmColor={
+        confirmVariant={
           pendingVersionConfig?.versionCommand === "rollback"
-            ? "bg-orange"
-            : "bg-blue"
+            ? "warning"
+            : "primary"
         }
       />
       <UnsavedChangesModal

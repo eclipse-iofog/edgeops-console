@@ -207,12 +207,12 @@ const VersionCommandModal: React.FC<VersionCommandModalProps> = ({
                 <button
                   onClick={handleConfirm}
                   disabled={!canSubmit}
-                  className={`px-4 py-2 rounded text-ds-text-on-brand ${
+                  className={`px-4 py-2 rounded ${
                     canSubmit
                       ? versionCommand === "upgrade"
-                        ? "bg-ds-brand hover:bg-ds-brand/90"
-                        : "bg-ds-warning hover:bg-ds-warning/90"
-                      : "bg-ds-border-strong text-ds-text-subtle cursor-not-allowed"
+                        ? "bg-ds-brand hover:bg-ds-brand/90 text-ds-text-on-brand"
+                        : "bg-ds-warning hover:bg-ds-warning/90 text-ds-text-on-brand"
+                      : "bg-ds-bg-subtle border border-ds-border text-ds-text-subtle cursor-not-allowed"
                   }`}
                 >
                   Continue

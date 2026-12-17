@@ -886,7 +886,7 @@ Required 451, optional 426, excluded 0.
 | unbox-primitive | 1.1.0 | MIT | npm |
 | update-browserslist-db | 1.3.3 | MIT | npm |
 | uri-js | 4.4.1 | BSD-2-Clause | npm |
-| vite | 7.3.7 | MIT | npm |
+| vite | 7.3.8 | MIT | npm |
 | vitest | 4.1.12 | MIT | npm |
 | w3c-xmlserializer | 6.0.0 | MIT | npm |
 | webidl-conversions | 8.0.1 | BSD-2-Clause | npm |

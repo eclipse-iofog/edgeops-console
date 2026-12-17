@@ -1349,7 +1349,7 @@ function SystemMicroserviceList() {
         }
         cancelLabel={"Cancel"}
         confirmLabel={"Rebuild"}
-        confirmColor="bg-blue"
+        confirmVariant="primary"
       />
       <UnsavedChangesModal
         open={showDeleteConfirmModal}

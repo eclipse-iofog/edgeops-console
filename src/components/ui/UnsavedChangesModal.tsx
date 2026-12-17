@@ -1,5 +1,6 @@
 import { Dialog, Transition } from "@headlessui/react";
 import { Fragment } from "react";
+import { confirmButtonClass, type ConfirmVariant } from "./confirmButton";
 
 type UnsavedChangesModalProps = {
   open: boolean;
@@ -9,7 +10,7 @@ type UnsavedChangesModalProps = {
   message?: string;
   cancelLabel?: string;
   confirmLabel?: string;
-  confirmColor?: string;
+  confirmVariant?: ConfirmVariant;
   warning?: string;
 };
 
@@ -21,7 +22,7 @@ const UnsavedChangesModal = ({
   message = "You have unsaved changes. If you close the panel now, your changes will be lost. Do you want to continue?",
   cancelLabel = "Cancel",
   confirmLabel = "Close Anyway",
-  confirmColor,
+  confirmVariant = "danger",
   warning,
 }: UnsavedChangesModalProps) => {
   return (
@@ -59,7 +60,7 @@ const UnsavedChangesModal = ({
               </button>
               <button
                 onClick={onConfirm}
-                className={`px-4 py-2 ${confirmColor ? confirmColor + "-600" : "bg-ds-error"} text-ds-text-on-brand hover:${confirmColor ? confirmColor + "-700" : "bg-ds-error"} rounded`}
+                className={`px-4 py-2 rounded ${confirmButtonClass(confirmVariant)}`}
               >
                 {confirmLabel}
               </button>

@@ -160,7 +160,7 @@ function Users() {
     `px-2 py-1 text-xs rounded border ${
       current === target
         ? "bg-ds-brand border-ds-focus text-ds-text-on-brand"
-        : "bg-ds-surface border-ds-border-strong text-ds-text-on-brand hover:bg-ds-surface-raised"
+        : "bg-ds-surface border-ds-border-strong text-ds-text hover:bg-ds-bg-subtle"
     }`;
 
   useEffect(() => {

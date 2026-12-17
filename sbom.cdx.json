@@ -21155,11 +21155,11 @@
       "version": "6.0.3"
     },
     {
-      "bom-ref": "pkg:npm/vite@7.3.7",
+      "bom-ref": "pkg:npm/vite@7.3.8",
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "0071334ce44c6e2effeda5e9ef0eca679f8309475278bb09cf482b63cc47a5cf431dd61bd2f42ee83a897e6dad3b0de00c4c4d80f8272535f133ab326051da08"
+          "content": "ded4e2efc3002a1564f61f986555cc43c3ce9a7789b84f7b4143c05ad260847ce11fb040ca2a90382d8a661d4358eb2efd4481d9c4578739cf07269a6ef6177f"
         }
       ],
       "licenses": [
@@ -21174,10 +21174,10 @@
           "value": "npm"
         }
       ],
-      "purl": "pkg:npm/vite@7.3.7",
+      "purl": "pkg:npm/vite@7.3.8",
       "scope": "optional",
       "type": "library",
-      "version": "7.3.7"
+      "version": "7.3.8"
     },
     {
       "bom-ref": "pkg:npm/vitest@4.1.12",
@@ -22389,7 +22389,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:2f42800e-8069-5e85-9a27-499752ed7c4c",
+  "serialNumber": "urn:uuid:d7d46ff6-c403-5833-9477-b299a090d6e4",
   "specVersion": "1.6",
   "version": 1
 }

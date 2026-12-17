@@ -549,7 +549,7 @@ function IdentityGroupsList() {
           onCancel={() => setShowCreateModal(false)}
           onConfirm={handleCreateGroup}
           confirmLabel={saving ? "Creating…" : "Create"}
-          confirmColor="green"
+          confirmVariant="success"
           child={groupFormFields()}
         />
 
@@ -559,7 +559,7 @@ function IdentityGroupsList() {
           onCancel={() => setShowEditModal(false)}
           onConfirm={handleUpdateCustomGroup}
           confirmLabel={saving ? "Saving…" : "Save"}
-          confirmColor="blue"
+          confirmVariant="primary"
           child={groupFormFields()}
         />
 

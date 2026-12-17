@@ -1432,7 +1432,7 @@ function MicroservicesList() {
         }
         cancelLabel={"Cancel"}
         confirmLabel={"Rebuild"}
-        confirmColor="bg-blue"
+        confirmVariant="primary"
       />
       <UnsavedChangesModal
         open={showDeleteConfirmModal}
@@ -1471,7 +1471,7 @@ function MicroservicesList() {
         message={`Are you sure you want to ${selectedMs?.isActivated ? "stop" : "start"} this microservice?`}
         cancelLabel={"Cancel"}
         confirmLabel={selectedMs?.isActivated ? "Stop" : "Start"}
-        confirmColor={selectedMs?.isActivated ? "bg-red" : "bg-red"}
+        confirmVariant={selectedMs?.isActivated ? "danger" : "primary"}
       />
       <LogConfigModal
         open={showLogConfigModal}

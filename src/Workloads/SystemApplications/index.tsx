@@ -580,7 +580,7 @@ function SystemApplicationList() {
         }
         cancelLabel={"Cancel"}
         confirmLabel={"Restart"}
-        confirmColor="bg-blue"
+        confirmVariant="primary"
       />
       <UnsavedChangesModal
         open={showDeleteConfirmModal}

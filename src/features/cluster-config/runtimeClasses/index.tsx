@@ -590,7 +590,7 @@ function RuntimeClasses() {
               setAgentsToAttach([]);
             }}
             confirmLabel="Attach"
-            confirmColor="blue"
+            confirmVariant="primary"
             child={
               <div className="h-[14vh]">
                 <CustomSelect
@@ -615,7 +615,7 @@ function RuntimeClasses() {
               setAgentsToDetach([]);
             }}
             confirmLabel="Detach"
-            confirmColor="blue"
+            confirmVariant="primary"
             child={
               <div className="h-[14vh]">
                 <CustomSelect
