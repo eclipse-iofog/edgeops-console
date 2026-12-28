@@ -60,14 +60,18 @@ Fields:
 | --- | --- |
 | Name | Microservices list, that microservice |
 | Status | Status text |
-| Agent | Edgelet List, that Edgelet node |
+| Edgelet | Edgelet List, that Edgelet node |
 | Ports | `internal:external/protocol` on each line |
 
 ## System Application List
 
 ![System applications](images/workloads-system-applications.png)
 
-Same table as Application List, for system applications. The detail panel matches the user application panel, with two differences:
+Same table as Application List, for system applications.
+
+![System application detail](images/workloads-system-application-slideover.png)
+
+The detail panel matches the user application panel, with two differences:
 
 - The YAML tab is titled `System Application YAML:` plus the name.
 - Microservice names link to **System Microservices**, not the user microservice list.
@@ -87,7 +91,7 @@ Every microservice from every user application, in one table. Rows sort with sys
 | Column | What it shows |
 | --- | --- |
 | Microservice Name | Name. Click to open the detail panel. |
-| Agent Name | Edgelet node the microservice is scheduled on |
+| Edgelet | Edgelet node the microservice is scheduled on |
 | Application | Parent application |
 | CPU Usage | Current CPU for the container |
 | Memory Usage | Current memory for the container |
@@ -118,7 +122,7 @@ Title is the microservice name, or **Microservice Details**. The panel refreshes
 | uuid | Microservice id |
 | Activation | **ACTIVE** or **INACTIVE** |
 | Ip Address | From the live status |
-| Agent | Link to Edgelet List for `agentId` |
+| Edgelet | Link to Edgelet List for `agentId` |
 | Application | Link to Application List for that application |
 | Name | Microservice name |
 | Start Time | When the current run started |
@@ -220,6 +224,8 @@ Same **Configure Log Viewing** dialog as on an Edgelet node: tail, follow, since
 ![System microservices](images/workloads-system-microservices.png)
 
 Same columns as Microservices List. A microservice that is the controller shows a **Controller** pill beside the name.
+
+![System microservice detail](images/workloads-system-microservice-slideover.png)
 
 The detail panel matches the user microservice panel, with these differences:
 

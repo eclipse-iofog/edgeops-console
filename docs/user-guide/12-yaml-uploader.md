@@ -130,7 +130,7 @@ The dropzone is for files. The pencil on a detail panel is for one resource you 
 
 | Where you clicked Edit | Tab title |
 | --- | --- |
-| Edgelet node | `AgentConfig YAML:` plus the name |
+| Edgelet node | `Edgelet config YAML:` plus the name |
 | Application | `Application YAML:` plus the name |
 | System application | `System Application YAML:` plus the name |
 | Microservice | `Microservice YAML:` plus the application and name |
@@ -156,7 +156,7 @@ The drawer title is **Editing Deploy an application from** the template name **T
 
 Variable rows:
 
-- An Edgelet node variable is **Select an agent**.
+- An Edgelet node variable is **Select an Edgelet**.
 - An application variable on a microservice template is **Select an application**.
 - A boolean is **Select**, **true**, or **false**.
 - A locked variable reads **Variable** plus the key **is not configurable**.

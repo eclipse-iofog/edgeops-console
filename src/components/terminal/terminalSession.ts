@@ -46,6 +46,7 @@ export function resizeControlPayload(cols: number, rows: number): string {
   return JSON.stringify({ type: "resize", cols, rows });
 }
 
+/** The exact sentences the Controller sends. Matching depends on them; the UI text is in EXEC_STATUS_LABELS. */
 const EXEC_STATUS_NOTICES = [
   "Waiting for agent connection. Interactive exec will begin once the agent connects.",
   "Agent connected. Interactive exec is ready.",

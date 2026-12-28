@@ -16,7 +16,7 @@ These pages are the rest of the Config group: data the cluster stores, and the r
 | Volume Mounts | Volume Mounts | `/#/config/VolumeMounts` | Volume Mount List | `volumeMountName` |
 | Runtime Classes | Runtime Classes | `/#/config/RuntimeClasses` | Runtime Classes | `runtimeClassName` |
 
-Volume mounts, models, knowledge, and runtime classes share the attach pattern. The detail panel lists **Linked Fog Nodes**, and ![Attach icon](images/icons/attach.svg) **Attach** / ![Detach icon](images/icons/detach.svg) **Detach** change that list.
+Volume mounts, models, knowledge, and runtime classes share the attach pattern. The detail panel lists **Linked Edgelets**, and ![Attach icon](images/icons/attach.svg) **Attach** / ![Detach icon](images/icons/detach.svg) **Detach** change that list.
 
 ## Config Maps
 
@@ -125,7 +125,7 @@ A volume mount binds a secret or a config map to Edgelet nodes so microservices 
 
 **Volume Mount Details:** **Name**, **Secret Name** (link to Secrets), **Config Map Name** (link to Config Maps), **uuid**, **Version**.
 
-**Linked Fog Nodes** lists each attached Edgelet node as a link to Edgelet List, or **No fog nodes linked**.
+**Linked Edgelets** lists each attached Edgelet node as a link to Edgelet List, or **No Edgelets linked**.
 
 The Edgelet node detail panel links back to this volume mount by name.
 
@@ -142,6 +142,8 @@ A runtime class names a handler an Edgelet node can use. Microservices pin a run
 
 ### Runtime class detail panel
 
+![Runtime class detail](images/config-runtime-class-slideover.png)
+
 | Icon | Name | What happens |
 | --- | --- | --- |
 | ![Attach icon](images/icons/attach.svg) | Attach | **Attach** plus the name. Toast **Runtime Class Attached**. |
@@ -152,7 +154,7 @@ A runtime class names a handler an Edgelet node can use. Microservices pin a run
 
 **Runtime Class Details:** **Name**, **Handler**.
 
-**Linked Fog Nodes** links each node to Edgelet List.
+**Linked Edgelets** links each node to Edgelet List.
 
 ![Runtime class attach](images/config-runtime-class-attach.png)
 

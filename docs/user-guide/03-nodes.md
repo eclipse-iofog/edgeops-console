@@ -14,7 +14,7 @@ The Nodes group is how you see Edgelet nodes and how they connect. Declare a nod
 | Edgelet Map | `/#/nodes/Map` | See Edgelet nodes that reported a location |
 | Mesh Graph | `/#/nodes/mesh-graph` | See router and NATS links |
 
-The detail panel is the same on the list, the map, and the mesh graph. It is documented once, after the three pages. The panel title is the Edgelet node name, or **Agent Details**.
+The detail panel is the same on the list, the map, and the mesh graph. It is documented once, after the three pages. The panel title is the Edgelet node name, or **Edgelet details**.
 
 ## Edgelet List
 
@@ -59,7 +59,7 @@ Host metric bars are inventory. They are not an Edge Guard attestation. The deta
 
 ### What you can do
 
-- **Select an agent...** chooses an Edgelet node, flies the map to it, and opens the detail panel. Clear the selector to dismiss that choice.
+- **Select an Edgelet...** chooses an Edgelet node, flies the map to it, and opens the detail panel. Clear the selector to dismiss that choice.
 - Scroll to zoom. Drag to pan. The map opens framed on all markers, or on the Controller location when no markers have coordinates.
 - Click a marker to select it and zoom in. A card at the bottom shows the name, ID, and location.
 - **Detail** on that card opens the detail panel. Clicking the marker alone does not.
@@ -100,14 +100,14 @@ The graph does not use the main list poll. Use **Refresh**, or leave and come ba
 Each layer keeps its own filters.
 
 - Role counts, from the full layer, sit on the first row.
-- `{n} degraded` counts topology nodes tied to an Edgelet node whose daemon is not Running. Otherwise the line says **All agents running**.
+- `{n} degraded` counts topology nodes tied to an Edgelet node whose daemon is not Running. Otherwise the line says **All Edgelets running**.
 - **Neighborhood focus** means a node is selected and the graph highlights its neighborhood. **Survey mode · select a node to focus** means nothing is selected.
 - The legend names link colors:
   - Router: **Interior ↔ Interior**, **Edge → Interior**, **Interior → Hub**, **Edge → Hub**
   - Message Fabric: **Cluster** and **Leaf**
 - Role chips toggle which roles stay visible. Router roles are **default**, **edge**, and **interior**. Message Fabric roles are **hub**, **leaf**, and **server**.
-- **Type fog name, press Space or Enter…** adds a fog-name badge. Matching is a case-insensitive prefix of the fog name or the display name.
-- **Focus** (crosshair) centers the graph on the fog-name matches.
+- **Type an Edgelet name, then press Space or Enter** adds a name badge. Matching is a case-insensitive prefix of the Edgelet name or the display name.
+- **Focus** (crosshair) centers the graph on the name matches.
 - **Reset view** clears the selection and the filters.
 - **Clear filters** clears filters and leaves the selection behavior to reset separately when you use that control.
 - The count line reads **Showing `{visible}` / `{total}` nodes · `{connections}` connections**.
@@ -153,7 +153,7 @@ Title is the display name, or **Topology Node**. While the detail is loading, th
 | Deployment | Where this node is deployed |
 | Host | Host, or **N/A** |
 | Connections | `{n} upstream · {n} downstream` |
-| Agent | When the node is tied to an Edgelet node: a link to Edgelet List that opens that node. The label is the fog name, or the id. |
+| Edgelet | When the node is tied to an Edgelet node: a link to Edgelet List that opens that node. The label is the Edgelet name, or the id. |
 
 Router nodes can also show **Messaging port**, **Edge router port**, and **Inter-router port**.
 
@@ -167,7 +167,7 @@ Opened from Edgelet List, Edgelet Map (**Detail** or the selector), and Mesh Gra
 
 ![Edgelet node detail panel](images/nodes-agent-slideover.png)
 
-Title is the Edgelet node name, or **Agent Details**.
+Title is the Edgelet node name, or **Edgelet details**.
 
 ### Header icons
 
@@ -177,7 +177,7 @@ Title is the Edgelet node name, or **Agent Details**.
 | ![Logs icon](images/icons/logs.svg) | Logs | **Configure Log Viewing**, then a log stream for this Edgelet node. |
 | ![Provision Key icon](images/icons/provision-key.svg) | Provision Key | **Provision Key** for this Edgelet node. |
 | ![Clean icon](images/icons/clean.svg) | Clean | Confirm prune. |
-| ![Edit icon](images/icons/edit.svg) | Edit | YAML tab titled `AgentConfig YAML:` plus the node name. Save updates the Edgelet node. |
+| ![Edit icon](images/icons/edit.svg) | Edit | YAML tab titled `Edgelet config YAML:` plus the node name. Save updates the Edgelet node. |
 | ![Version change icon](images/icons/version-change.svg) | Version change | **Version Change**. |
 | ![Restart icon](images/icons/restart.svg) | Restart | Confirm, then reboot the Edgelet node. |
 | ![Delete icon](images/icons/delete.svg) | Delete | Confirm, then delete the Edgelet node. |
@@ -191,14 +191,14 @@ Sections, in order:
 
 1. Identity and health: uuid, **Status**, **Manual sync**, **Setup status**, **Last Error**, **Generation**, **Last Transition**, **Conditions**, **Security Status**, **Security Violation Info**, **Warning Message**, **Last Active**, **Description**, **Up Time**
 2. **Platform infrastructure** continues those platform fields where the layout groups them
-3. **Agent Details**: **Host**, **Version**, **Mode** (`System` or `Node`), **Deployment Type**, **Container Engine**, **Architecture**, **IP Address**, **IP Address External**, **Tags**, **Created**
+3. **Edgelet details**: **Host**, **Version**, **Mode** (`System` or `Node`), **Deployment Type**, **Container Engine**, **Architecture**, **IP Address**, **IP Address External**, **Tags**, **Created**
 4. **Host**: **Logical CPUs**, **Host OS**, **OS version**, **Kernel** (Linux only; otherwise **N/A**), **Host CPU usage**, **Host memory**, **Host disk (FS)**. Footnote: *Host fields are informational inventory, not Edge Guard attestation.*
 5. **Edgelet stack**: **Edgelet CPU usage**, **CPU violation**, **Edgelet memory usage**, **Memory violation**, **Data directory**, **Data directory path**, **Disk violation**. Footnote: *Data directory usage is Edgelet policy storage, not the host filesystem totals above.*
 6. **Volume Mounts**
 7. **Applied Runtime Classes**
 8. **AI model status**
 9. **AI Knowledge status**
-10. **Status** (runtime): **Available Runtimes**, **Available CDI devices**, **Runtime Agent Phase**, **Control Plane Quiesced**, **GPS Status**, **Is Ready To Rollback**, **Is Ready To Upgrade**, **Last Status Time**
+10. **Status** (runtime): **Available Runtimes**, **Available CDI devices**, **Runtime Edgelet phase**, **Control Plane Quiesced**, **GPS Status**, **Is Ready To Rollback**, **Is Ready To Upgrade**, **Last Status Time**
 11. **Applications**
 12. **Microservices**
 13. **System Applications**
@@ -210,7 +210,7 @@ Sections, in order:
 
 ![Linked resources](images/nodes-agent-slideover-links.png)
 
-Empty sections say **No volume mounts…**, **No microservices available.**, or **No resource found for this Edgelet node.**
+Empty sections say **No volume mounts found on this Edgelet.**, **No microservices available.**, or **No `{resource}` found on this Edgelet.**
 
 | Section | Columns | Blue links open |
 | --- | --- | --- |
@@ -219,9 +219,9 @@ Empty sections say **No volume mounts…**, **No microservices available.**, or 
 | AI model status | Name, Source, State, Digest, Resolved Revision, Revision Floating, Total Bytes, Last Error | AI Model Catalog, when source is managed |
 | AI Knowledge status | Same shape as models | AI Knowledge Catalog, when source is managed |
 | Applications | Application Name, Status (`ACTIVE` / `INACTIVE`) | Application list, that application |
-| Microservices | Name, Status, Agent, Ports | Microservices list, that microservice |
+| Microservices | Name, Status, Application, Ports | Microservices list, that microservice |
 | System Applications | Application Name, Status | System Application list |
-| System Microservices | Name, Status, Agent, Ports | System Microservices list |
+| System Microservices | Name, Status, Application, Ports | System Microservices list |
 
 Ports in the microservice tables render as `internal:external/protocol`.
 
@@ -255,7 +255,9 @@ Close dismisses the dialog.
 - **Action:** Enable Exec Session or Disable Exec Session
 - **Debugger Image (optional)** when enabling, placeholder `e.g., <registry>/debugger:latest`
 
-Enable starts a bottom-drawer tab **Agent Shell:** plus the node name. Disable ends the exec session. The drawer is described in [Console shell](01-console-shell.md#bottom-drawer).
+Enable starts a bottom-drawer tab **Edgelet shell:** plus the node name. The shell opens once the Edgelet connects, which can take a few seconds.
+
+![Edgelet shell](images/nodes-exec-terminal.png) Disable ends the exec session. The drawer is described in [Console shell](01-console-shell.md#bottom-drawer).
 
 ![Log config](images/nodes-log-config.png)
 
@@ -267,10 +269,10 @@ Enable starts a bottom-drawer tab **Agent Shell:** plus the node name. Disable e
 - Presets: **Last 100 lines**, **Last 1000 lines**, **Last hour**, **All logs**
 - **View Logs** opens the stream in the bottom drawer
 
-**Restart** for the node uses the message *This action will restart the agent node.* Confirm with **Restart**.
+**Restart** for the node uses the message *This action restarts the Edgelet node.* Confirm with **Restart**.
 
-**Pruning Agent** confirms removal of unused images and local AI models and knowledge on that node. Fleet-managed copies are not removed. Confirm with **Prune**.
+**Pruning Edgelet** confirms removal of unused images and local AI models and knowledge on that node. Fleet-managed copies are not removed. Confirm with **Prune**.
 
-**Deleting Agent** warns that the Edgelet node and the microservices and applications on it will be removed. A system or controller Edgelet node adds: *Warning: This is a system or controller agent…* Confirm with **Delete**.
+**Deleting Edgelet** warns that the Edgelet node and the microservices and applications on it will be removed. A system or controller Edgelet node adds: *Warning: this Edgelet runs system or Controller workloads. Deleting it breaks the whole cluster.* Confirm with **Delete**.
 
 **Sync now** does not use that confirm dialog. It re-applies platform configuration and then refreshes the panel.

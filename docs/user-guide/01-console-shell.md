@@ -14,7 +14,7 @@ Every signed-in page sits in the same frame. A sidebar is on the left. Workbench
 
 ## Sidebar
 
-The sidebar starts collapsed. Move the pointer over it and it expands. Move away and it collapses again. **Pin Sidebar** keeps it open. **Unpin Sidebar** restores hover behavior. The logo at the top returns to **Overview**.
+The sidebar starts collapsed. Move the pointer over it and it expands. Move away and it collapses again. **Pin sidebar** keeps it open. **Unpin sidebar** restores hover behavior. The logo at the top returns to **Overview**.
 
 | Group | Pages | When it appears |
 | --- | --- | --- |
@@ -29,11 +29,20 @@ The sidebar starts collapsed. Move the pointer over it and it expands. Move away
 | My Account | My Account | Standalone item when identity is external |
 | Events | Events | Always, near the bottom |
 | Console Config | Polling settings | Always, near the bottom |
-| Logout | Ends the session | Always |
+| Light theme / Dark theme | Switches the colour theme | Always |
+| Sign out | Ends the session | Always |
 
 Choosing a page opens it as a workbench tab. Choosing it again focuses the tab you already have.
 
 With the sidebar expanded, the footer shows **Docs**, **GitHub**, **API**, and **License**. Docs, GitHub, and License open in a new browser window. **API** opens a pinned API reference tab inside the console. Under the links, the footer shows the Controller version and the EdgeOps Console version.
+
+## Colour theme
+
+The console opens in the dark theme. The **Light theme** / **Dark theme** item near the bottom of the sidebar switches between the dark and the light theme. Its label names the theme it switches to. The browser remembers your choice. The screenshots in this guide use the dark theme.
+
+![Overview in the light theme](images/overview-light.png)
+
+![Sidebar in the light theme](images/shell-sidebar-light.png)
 
 ![Workbench tabs](images/shell-workbench-tabs.png)
 
@@ -43,7 +52,7 @@ The console keeps up to **12** tabs.
 
 - A tab you open by browsing is a **preview**. Its title is italic. The next page you open replaces that preview, so casual browsing does not fill the bar.
 - A tab stays put once something treats it as pinned. The API tab opens pinned. Opening a resource link focuses or creates a tab for that page.
-- The active tab has a yellow underline. Click a tab to focus it. The address hash follows the active tab.
+- The active tab has a teal underline. Click a tab to focus it. The address hash follows the active tab.
 - **Close** (![Close icon](images/icons/close.svg)) is always visible on the active tab and appears on hover for the others.
 - At 12 tabs, opening another page closes the oldest unpinned tab. If every tab is pinned, a new page does not open.
 
@@ -51,7 +60,7 @@ The console keeps up to **12** tabs.
 
 ![Controller unreachable](images/shell-controller-unreachable.png)
 
-When the Controller cannot be reached, a red banner says `Controller unreachable — data refresh is paused while connectivity is restored.` Lists and open detail panels stop polling until the connection returns.
+When the Controller cannot be reached, a red banner says **The Controller is unreachable. Data refresh is paused until the connection is back.** Lists and open detail panels stop polling until the connection returns.
 
 ![External identity banner](images/shell-iam-external-banner.png)
 
@@ -125,7 +134,11 @@ Shells, logs, YAML editors, and template deploy forms share one drawer at the bo
 - Drag the top edge of the drawer to change its height.
 - Closing the last session collapses the drawer.
 
-Log viewing uses this same drawer. You choose tail length and follow mode in **Configure Log Viewing** before the stream starts. See [Nodes](03-nodes.md) and [Workloads](04-workloads.md) for the presets.
+Log viewing uses this same drawer. You choose tail length and follow mode in **Configure Log Viewing** before the stream starts. The drawer tab shows the connection status and the streamed lines.
+
+![Log drawer](images/shell-bottom-drawer-logs.png)
+
+The stream starts once the Edgelet connects, which can take a few seconds. Until then the tab says it is waiting for the connection. See [Nodes](03-nodes.md) and [Workloads](04-workloads.md) for the presets.
 
 ## Feedback
 

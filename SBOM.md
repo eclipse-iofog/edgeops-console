@@ -14,7 +14,7 @@ This file describes the **source tree** of the console: which npm packages `pack
 | optional | A development dependency: build, lint and test tooling. It is not shipped in the build. |
 | excluded | Not used here |
 
-Required 451, optional 426, excluded 0.
+Required 451, optional 424, excluded 0.
 
 ## Inventory
 
@@ -246,8 +246,8 @@ Required 451, optional 426, excluded 0.
 | dnd-core | 14.0.1 | MIT | npm |
 | dom-helpers | 5.2.1 | MIT | npm |
 | downshift | 9.0.6 | MIT | npm |
-| entities | 6.0.1 | BSD-2-Clause | npm |
 | entities | 7.0.1 | BSD-2-Clause | npm |
+| entities | 9.0.0 | BSD-2-Clause | npm |
 | error-ex | 1.3.4 | MIT | npm |
 | es-errors | 1.3.0 | MIT | npm |
 | escape-string-regexp | 4.0.0 | MIT | npm |
@@ -266,7 +266,7 @@ Required 451, optional 426, excluded 0.
 | hasown | 2.0.4 | MIT | npm |
 | hast-util-embedded | 3.0.0 | MIT | npm |
 | hast-util-format | 1.1.0 | MIT | npm |
-| hast-util-from-html | 2.0.3 | MIT | npm |
+| hast-util-from-html | 2.1.0 | MIT | npm |
 | hast-util-from-parse5 | 8.0.3 | MIT | npm |
 | hast-util-has-property | 3.0.0 | MIT | npm |
 | hast-util-is-body-ok-link | 3.0.1 | MIT | npm |
@@ -274,7 +274,7 @@ Required 451, optional 426, excluded 0.
 | hast-util-minify-whitespace | 1.0.1 | MIT | npm |
 | hast-util-parse-selector | 4.0.0 | MIT | npm |
 | hast-util-phrasing | 3.0.1 | MIT | npm |
-| hast-util-raw | 9.1.0 | MIT | npm |
+| hast-util-raw | 9.2.2 | MIT | npm |
 | hast-util-sanitize | 5.0.2 | MIT | npm |
 | hast-util-to-html | 9.0.5 | MIT | npm |
 | hast-util-to-mdast | 10.1.2 | MIT | npm |
@@ -367,7 +367,7 @@ Required 451, optional 426, excluded 0.
 | oxc-walker | 1.1.1 | MIT | npm |
 | parent-module | 1.0.1 | MIT | npm |
 | parse-json | 5.2.0 | MIT | npm |
-| parse5 | 7.3.0 | MIT | npm |
+| parse5 | 8.1.1 | MIT | npm |
 | path-parse | 1.0.7 | MIT | npm |
 | path-type | 4.0.0 | MIT | npm |
 | pathe | 2.0.3 | MIT | npm |
@@ -672,7 +672,6 @@ Required 451, optional 426, excluded 0.
 | electron-to-chromium | 1.5.430 | ISC | npm |
 | emoji-regex | 9.2.2 | MIT | npm |
 | enhanced-resolve | 5.26.0 | MIT | npm |
-| entities | 9.0.0 | BSD-2-Clause | npm |
 | es-abstract-get | 1.0.0 | MIT | npm |
 | es-abstract | 1.24.2 | MIT | npm |
 | es-define-property | 1.0.1 | MIT | npm |
@@ -819,7 +818,6 @@ Required 451, optional 426, excluded 0.
 | p-limit | 3.1.0 | MIT | npm |
 | p-locate | 5.0.0 | MIT | npm |
 | parse5-parser-stream | 8.1.1 | MIT | npm |
-| parse5 | 8.1.1 | MIT | npm |
 | path-exists | 4.0.0 | MIT | npm |
 | path-key | 3.1.1 | MIT | npm |
 | possible-typed-array-names | 1.1.0 | MIT | npm |

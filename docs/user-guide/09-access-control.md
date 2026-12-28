@@ -65,6 +65,8 @@ Loading overlay: **Fetching RoleBinding Details**.
 
 ### Role binding detail panel
 
+![Role binding detail](images/access-rolebinding-slideover.png)
+
 Title is the binding name.
 
 | Icon | Name | What happens |
@@ -97,6 +99,8 @@ Loading overlay: **Fetching ServiceAccount Details**.
 
 ### Service account detail panel
 
+![Service account detail](images/access-serviceaccount-slideover.png)
+
 Title is the application, a slash, and the name, or **ServiceAccount Details**.
 
 | Icon | Name | What happens |
@@ -122,6 +126,8 @@ An account rule is the policy applied when the platform ensures a NATS account f
 Loading overlay on the list: **Fetching NATS Account Rules**. The panel uses the row you clicked. It does not fetch a second record and it does not poll.
 
 ### Account rule detail panel
+
+![NATS account rule detail](images/access-nats-account-rule-slideover.png)
 
 | Icon | Name | What happens |
 | --- | --- | --- |
@@ -149,6 +155,8 @@ Same layout as account rules, for the policy applied to NATS users and MQTT bear
 | System | **Yes** or **No** |
 
 ### User rule detail panel
+
+![NATS user rule detail](images/access-nats-user-rule-slideover.png)
 
 Icons match account rules: Edit, Delete (hidden for built-in rules), Close.
 

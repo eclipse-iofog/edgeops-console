@@ -108,8 +108,8 @@ Title is the model name.
 
 | Icon | Name | What happens |
 | --- | --- | --- |
-| ![Attach icon](images/icons/attach.svg) | Attach | **Attach** plus the name. Multi-select **Select agent(s) to attach...**. Confirm **Attach**. Toast **Model Attached**. |
-| ![Detach icon](images/icons/detach.svg) | Detach | **Detach from** the name. **Select agent(s) to detach...**. Confirm **Detach**. Toast **Model Detached**. |
+| ![Attach icon](images/icons/attach.svg) | Attach | **Attach** plus the name. Multi-select **Select Edgelets to attach...**. Confirm **Attach**. Toast **Model Attached**. |
+| ![Detach icon](images/icons/detach.svg) | Detach | **Detach from** the name. **Select Edgelets to detach...**. Confirm **Detach**. Toast **Model Detached**. |
 | ![Edit icon](images/icons/edit.svg) | Edit | Model YAML. For a Hugging Face registry, the YAML includes the file list. |
 | ![Delete icon](images/icons/delete.svg) | Delete | **Deleting Model** plus the name. A model still bound to microservices can be refused. |
 | ![Close icon](images/icons/close.svg) | Close | Closes the panel. |
@@ -118,7 +118,7 @@ Title is the model name.
 
 **Files** lists files when the registry type is Hugging Face. Otherwise the value is `N/A — files apply when the registry type is Hugging Face`.
 
-**Linked Fog Nodes.** **No fog nodes linked**, or a count and a link per Edgelet node to Edgelet List.
+**Linked Edgelets.** **No Edgelets linked**, or a count and a link per Edgelet node to Edgelet List.
 
 ![Attach dialog](images/config-model-attach.png)
 
@@ -137,6 +137,8 @@ Same page shape as AI Model Catalog, for knowledge and document bundles. Any con
 
 ### Knowledge detail panel
 
+![Knowledge detail](images/config-knowledge-slideover.png)
+
 Title is the knowledge name. Icons match models: Attach, Detach, Edit, Delete, Close.
 
 Toasts: **Knowledge attached**, **Knowledge detached**. Delete is titled **Deleting Knowledge** plus the name.
@@ -145,7 +147,7 @@ Toasts: **Knowledge attached**, **Knowledge detached**. Delete is titled **Delet
 
 > Known values: markdown, pdf, jsonl, parquet, arrow, sqlite, faiss, chroma, lance. Any other text is stored as unknown. Empty means omitted.
 
-**Linked Fog Nodes** works the same way as on a model. Each node name opens Edgelet List.
+**Linked Edgelets** works the same way as on a model. Each node name opens Edgelet List.
 
 Attach and detach dialogs use the same placeholders as models.
 
@@ -187,7 +189,7 @@ The drawer title reads **Editing Deploy an application from** the template name 
 
 - **Application Name**, placeholder **Enter application name**. Help text: *Name for the deployed application instance*. Required.
 - Each template variable is a row: the key, its description, and an input.
-  - A variable that expects an Edgelet node is a **Select an agent** list of the cluster Edgelet nodes.
+  - A variable that expects an Edgelet node is a **Select an Edgelet** list of the cluster Edgelet nodes.
   - A boolean variable is **Select**, **true**, or **false**.
   - A read-only variable says **Variable** plus the key **is not configurable**.
 
@@ -207,6 +209,8 @@ A reusable microservice definition plus variables. Deploy creates one microservi
 
 ### Template detail panel
 
+![Microservice template detail](images/config-ms-template-slideover.png)
+
 Wide panel. **Microservice Template Details:** **Name**, **Description**, and **Created** / **Updated** when those timestamps exist. **Variables** uses the same Key / Description / Default Value table as application templates.
 
 | Icon | Name | What happens |
@@ -224,7 +228,7 @@ Drawer title: **Editing Deploy a microservice from** the template name **Templat
 
 - **Microservice Name**, placeholder **Enter instance name**
 - **Application.** **Select an application**, unless a variable already captures the application
-- **Agent.** **Select an agent**, unless a variable already captures the Edgelet node
+- **Edgelet.** **Select an Edgelet**, unless a variable already captures the Edgelet node
 - Remaining variables follow the application-template rules (Edgelet node picker, boolean, read-only)
 
 Deploy stays unavailable until the instance name, application, and Edgelet node are all set. Confirm **Deploy** plus the name. Success toast: **Microservice deployed!**.

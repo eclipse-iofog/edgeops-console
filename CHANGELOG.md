@@ -8,6 +8,21 @@ Releases before 1.1.0 are in the git tags and their commit history.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-28
+
+### Security
+
+- `parse5` updated to 8.1.1 to fix advisory GHSA-wp8c-jm64-5g84 (denial of service through crafted input). The API reference page uses it.
+
+### Fixed
+
+- The confirmation for Prune says Edgelet, not agent.
+- `sbom.spdx.json` uses the names that SPDX 2.3 defines for checksum algorithms and license texts. Strict SPDX tools rejected the old file.
+
+### Changed
+
+- User guide: every screenshot is retaken on 1.2.0. The text matches it: Edgelet wording, Sign out, the colour theme switch, MFA setup and the password step at first sign-in, and the Controller unreachable banner. New images show the log drawer, the Edgelet shell, the delete dialogs and the detail panels that had none.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added
@@ -112,7 +127,8 @@ Releases before 1.1.0 are in the git tags and their commit history.
 - The Edgelet node panel shows **Created** from the Controller's `createdAt`.
 - The bottom drawer labels a microservice template deploy correctly.
 
-[Unreleased]: https://github.com/Datasance/edgeops-console/compare/v1.2.0...develop
+[Unreleased]: https://github.com/Datasance/edgeops-console/compare/v1.2.1...develop
+[1.2.1]: https://github.com/Datasance/edgeops-console/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Datasance/edgeops-console/compare/v1.1.4...v1.2.0
 [1.1.4]: https://github.com/Datasance/edgeops-console/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Datasance/edgeops-console/compare/v1.1.2...v1.1.3

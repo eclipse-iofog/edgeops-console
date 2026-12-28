@@ -27,7 +27,7 @@ Dropdowns apply as soon as you change them. Text fields apply when you click **F
 | Filter | Choices or input |
 | --- | --- |
 | Event Type | All, HTTP, WebSocket Connect, WebSocket Disconnect |
-| Endpoint Type | All, User, Agent |
+| Endpoint Type | All, User, Edgelet |
 | Status | All, Success, Failed |
 | Method | HTTP method |
 | Limit | Page size, from 50 to 1000 (Max) |
@@ -74,7 +74,7 @@ Title: **Event Details** plus the event type. Header icon: ![Close icon](images/
 | ID | Event id |
 | Timestamp | Absolute time, with relative time underneath |
 | Event Type | HTTP, WebSocket connect, or WebSocket disconnect |
-| Endpoint Type | User or agent |
+| Endpoint Type | User or Edgelet |
 | Method | HTTP method, when this is an HTTP event |
 | Endpoint Path | Path that was called |
 | Status | Success or failed badge |

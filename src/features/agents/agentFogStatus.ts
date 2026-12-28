@@ -3,7 +3,7 @@ import { prettyBytes } from "@/lib/formatting";
 import { parseJsonArray } from "@/lib/parseJsonField";
 
 export const AGENT_PRUNE_CONFIRM_MESSAGE =
-  "This action will permanently delete unused container images, unused local AI models, and unused local Knowledge on the selected agent. Images not associated with a running microservice will be removed. Fleet (managed) models and fleet Knowledge are not removed by prune. Make sure all necessary images, local models, and local Knowledge are in use before proceeding.\n \nThis is not reversible!";
+  "This action will permanently delete unused container images, unused local AI models, and unused local Knowledge on the selected Edgelet. Images not associated with a running microservice will be removed. Fleet (managed) models and fleet Knowledge are not removed by prune. Make sure all necessary images, local models, and local Knowledge are in use before proceeding.\n \nThis is not reversible!";
 
 export function isManagedModelSource(source: unknown): boolean {
   return String(source ?? "").toLowerCase() === "managed";

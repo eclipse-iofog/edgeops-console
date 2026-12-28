@@ -17,7 +17,7 @@ Who can open the console depends on how the Controller is configured. Setup is i
 
 **Address:** `/#/login`
 
-Heading **Sign in**. The page explains that the console uses the Controller OAuth flow. One button, **Sign in**, sends you to the provider.
+Heading **Sign in**. The line under it reads *Continue to the Controller sign-in flow. Identity and MFA are handled by your configured auth mode.* One button, **Sign in**, sends you to the provider.
 
 If OAuth is not configured, the page says **OAuth sign-in is not configured...**. An error returned on the redirect is shown in an alert on this page.
 
@@ -34,19 +34,24 @@ When the built-in provider asks for credentials:
 
 ### Two-factor verification
 
-![MFA verify](images/auth-mfa.png)
+If you have already enrolled MFA, the next step is **Two-factor authentication**. Enter the **Verification code** from your authenticator app and choose **Verify**. **Back to sign in** leaves the step.
 
-Heading **Two-factor authentication**. Enter the **Verification code** and choose **Verify**. **Back to sign in** leaves the step.
+### First sign-in: MFA setup and new password
 
-If your group requires MFA and you have not enrolled, the flow continues with **Set up two-factor authentication**. That step shows a QR code, a secret key, a verification code field, **Confirm MFA** and **Cancel**.
+A new user signs in with the password an administrator set. Two steps can follow, in this order.
+
+1. **Set up two-factor authentication**, when the user's group requires MFA. Scan the QR code with an authenticator app, or enter the **Secret** shown under it. Then type the **Verification code** and choose **Confirm MFA**.
+2. **Change password**, when the account must change its password. Fill in **Current password**, **New password**, and **Confirm new password**. Then choose **Update password**.
 
 ![Set up MFA](images/auth-mfa-setup.png)
 
-![Set up MFA, second step](images/auth-mfa-setup-2.png)
+After MFA is confirmed, the console shows the recovery codes once, in a green box: **Save these recovery codes:** followed by the codes. Store them somewhere safe. In these screenshots, the QR code, the secret, and the codes are masked.
 
-### Required password change
+![Change password during sign-in](images/auth-force-password.png)
 
-![Force password change](images/auth-force-password.png)
+A user made with **Create user** starts with **Must change password** set to **Yes**. So the password step appears at that user's first sign-in. **Reset password** on the user's detail panel sets it again.
+
+### Required password change inside the console
 
 **Address:** `/#/account/force-password-change`
 
@@ -63,7 +68,7 @@ After a successful change you are signed out. **Back to sign in** returns to log
 
 ## My Account
 
-![My Account](images/identity-account.png)
+![My Account](images/identity-account-full.png)
 
 **Sidebar:** My Account (inside IAM when identity is built in, otherwise its own item)
 
@@ -143,6 +148,8 @@ Fields: **Email**, **User ID**, **Groups**, **MFA**, **Must change password**, *
 - **Password**, with **Generate random**. On create, the generated password can be copied before you close the dialog.
 - **Groups**, multi-select, placeholder **Select groups…**
 
+![Delete user dialog](images/identity-user-delete-confirm.png)
+
 **Delete user** warns: *This will permanently remove the user...* The account is removed, so you can create a user with that email again. The bootstrap user and the account you are signed in with cannot be deleted.
 
 **Password reset** says *Share this one-time credential...* and shows **Temporary password** and **Reset token** with copy. **Close** dismisses it.
@@ -185,4 +192,6 @@ Header ![Delete icon](images/icons/delete.svg) follows the same rule as the butt
 - **Name**
 - **Require MFA at login.** *When enabled, users in this group must enroll TOTP...*
 
-**Delete group** warns that members may lose access.
+![Delete group dialog](images/identity-group-delete-confirm.png)
+
+**Delete group** warns: *Users assigned to this group may lose access. This action cannot be undone.*
