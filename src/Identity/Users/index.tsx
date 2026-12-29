@@ -519,7 +519,7 @@ function IdentityUsersList() {
             <button
               type="button"
               onClick={handleGenerateCreatePassword}
-              className="text-xs text-ds-link hover:text-blue-800"
+              className="text-xs text-ds-link hover:text-ds-accent-strong"
               aria-label="Generate random password"
             >
               Generate random

@@ -8,6 +8,13 @@ Releases before 1.1.0 are in the git tags and their commit history.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-29
+
+### Fixed
+
+- Buttons that were hard or impossible to read are readable in both colour themes: Save in the AI Model Catalog and AI Knowledge Catalog sections of a microservice, Save registry on a catalog microservice, Fetch Creds on a NATS user, and Export on the Events page. On the Events page, button text also stays readable while the pointer is over a button.
+- The two-factor authentication badge on My Account is readable in the light theme, and the hover colour of Generate random in the user form is readable in the dark theme.
+
 ## [1.2.1] - 2026-12-28
 
 ### Security
@@ -127,7 +134,8 @@ Releases before 1.1.0 are in the git tags and their commit history.
 - The Edgelet node panel shows **Created** from the Controller's `createdAt`.
 - The bottom drawer labels a microservice template deploy correctly.
 
-[Unreleased]: https://github.com/Datasance/edgeops-console/compare/v1.2.1...develop
+[Unreleased]: https://github.com/Datasance/edgeops-console/compare/v1.2.2...develop
+[1.2.2]: https://github.com/Datasance/edgeops-console/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Datasance/edgeops-console/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Datasance/edgeops-console/compare/v1.1.4...v1.2.0
 [1.1.4]: https://github.com/Datasance/edgeops-console/compare/v1.1.3...v1.1.4

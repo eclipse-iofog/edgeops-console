@@ -932,13 +932,13 @@ function Events() {
                 </button>
                 <button
                   onClick={clearFilters}
-                  className="px-4 py-2 bg-ds-border-strong text-ds-text rounded hover:bg-gray-500 transition"
+                  className="px-4 py-2 bg-ds-border-strong text-ds-text rounded hover:bg-ds-border transition"
                 >
                   Clear Filters
                 </button>
                 <button
                   onClick={fetchEvents}
-                  className="px-4 py-2 bg-ds-success text-ds-text-on-brand rounded hover:bg-green-500 transition flex items-center gap-2"
+                  className="px-4 py-2 bg-ds-success text-ds-text-on-brand rounded hover:bg-ds-success/90 transition flex items-center gap-2"
                   title="Refresh events with current filters"
                 >
                   <RefreshIcon fontSize="small" />
@@ -948,7 +948,7 @@ function Events() {
                   <button
                     onClick={() => setShowExportMenu(!showExportMenu)}
                     disabled={exporting}
-                    className="px-4 py-2 bg-purple-600 text-ds-text rounded hover:bg-purple-500 transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 border border-ds-border-strong bg-ds-surface text-ds-text rounded hover:bg-ds-bg-subtle transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     title="Export events"
                   >
                     <GetAppIcon fontSize="small" />
@@ -989,7 +989,7 @@ function Events() {
                 </div>
                 <button
                   onClick={() => setShowDeleteModal(true)}
-                  className="px-4 py-2 bg-ds-error text-ds-text-on-brand rounded hover:bg-red-500 transition"
+                  className="px-4 py-2 bg-ds-error text-ds-text-on-brand rounded hover:bg-ds-error/90 transition"
                 >
                   Delete Old Events
                 </button>
@@ -1230,13 +1230,13 @@ function Events() {
               <div className="mt-4 flex justify-end space-x-2">
                 <button
                   onClick={() => setShowDeleteModal(false)}
-                  className="px-4 py-2 bg-ds-border-strong text-ds-text rounded hover:bg-gray-500 transition"
+                  className="px-4 py-2 bg-ds-border-strong text-ds-text rounded hover:bg-ds-border transition"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleDeleteEvents}
-                  className="px-4 py-2 bg-ds-error text-ds-text-on-brand rounded hover:bg-red-500 transition"
+                  className="px-4 py-2 bg-ds-error text-ds-text-on-brand rounded hover:bg-ds-error/90 transition"
                 >
                   Delete
                 </button>

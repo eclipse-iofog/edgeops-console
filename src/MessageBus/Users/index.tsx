@@ -457,7 +457,7 @@ function Users() {
       render: () => (
         <div className="space-y-2">
           <button
-            className="px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-700 text-ds-text text-xs"
+            className="px-3 py-2 rounded bg-ds-brand hover:bg-ds-brand/90 text-ds-text-on-brand text-xs"
             onClick={() =>
               fetchCreds(selectedUser?.name, appNameForUser(selectedUser!))
             }

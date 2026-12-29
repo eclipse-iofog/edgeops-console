@@ -206,7 +206,7 @@ function IdentityAccountPage() {
             </ProfileField>
             <ProfileField label="Two-factor authentication">
               {mfaEnabled ? (
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-900/50 text-green-200 border border-green-700/50">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-ds-success-bg text-ds-success border border-ds-success/30">
                   Enabled
                 </span>
               ) : (

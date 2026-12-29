@@ -76,7 +76,7 @@ export default function CatalogImageRegistryPicker({
         type="button"
         disabled={saving || !selectedId || !currentIsOci}
         onClick={() => onSave(selectedId)}
-        className="px-3 py-1.5 text-sm rounded bg-ds-brand hover:bg-ds-brand/90 disabled:opacity-50"
+        className="px-3 py-1.5 text-sm rounded bg-ds-brand hover:bg-ds-brand/90 text-ds-text-on-brand disabled:opacity-50"
       >
         {saving ? "Saving…" : "Save registry"}
       </button>
